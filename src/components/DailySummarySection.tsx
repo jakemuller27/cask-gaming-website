@@ -75,12 +75,15 @@ export function DailySummarySection({ sales, isLoading }: DailySummarySectionPro
   if (isLoading) {
     return (
       <section aria-label="ملخص اليوم" className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="flex flex-col gap-[2px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[10px]">
           {[1, 2, 3].map((idx) => (
-            <div key={idx} className="h-28 rounded-[16px] bg-[#E2E2E8] animate-pulse p-5" />
+            <div
+              key={idx}
+              className="slanted-summary-panel md:flex-1 h-24 bg-[#E5E7EB] animate-pulse"
+            />
           ))}
         </div>
-        <div className="h-24 rounded-[16px] bg-[#E2E2E8] animate-pulse p-5" />
+        <div className="h-24 rounded-[6px] bg-[#E5E7EB] animate-pulse" />
       </section>
     );
   }
@@ -88,53 +91,59 @@ export function DailySummarySection({ sales, isLoading }: DailySummarySectionPro
   return (
     <section aria-label="ملخص اليوم" className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-bold tracking-[-0.02em] text-[#2E2D3D]">ملخص دخل اليوم</h2>
-        <span className="text-xs font-medium text-[#696678] tabular-nums">
+        <h2 className="text-xl font-bold text-[#111827] leading-[1.2]">ملخص دخل اليوم</h2>
+        <span className="text-xs font-medium text-[#6B7280] tabular-nums">
           اليوم · {summary.todayCount} عملية بيع
         </span>
       </div>
 
-      {/* SENET KPI Cards: 1 column phone, 2 tablet, 3 PC */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div className="rounded-[16px] bg-[#292637] text-[#FFFFFF] p-6 border border-[#292637] shadow-[0_4px_24px_rgba(46,45,61,0.12)]">
-          <p className="text-xs font-semibold text-[#B4B0C0]">إجمالي اليوم</p>
+      {/* Style 4 Diagonal Slanted HUD Strip: 3 touching panels with 2px gap on desktop, stacked on mobile */}
+      <div className="flex flex-col gap-[2px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[10px]">
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#111827] py-[16px] px-[20px]">
+          <p className="text-[12px] font-semibold text-[#9CA3AF]">إجمالي اليوم</p>
           <p
             dir="ltr"
-            className="mt-2 text-3xl font-extrabold text-[#FFFFFF] font-mono tabular-nums text-right"
+            className="mt-1.5 text-[26px] font-extrabold text-[#FFFFFF] leading-[1.2] tabular-nums text-right"
           >
             {formatCurrency(summary.totalToday)}
           </p>
-          <p className="mt-2 text-xs text-[#B4B0C0]">كل مبيعات الألعاب والمشروبات والأصناف</p>
+          <p className="mt-1.5 text-xs font-normal text-[#9CA3AF]">
+            كل مبيعات الألعاب والمشروبات والأصناف
+          </p>
         </div>
 
-        <div className="rounded-[16px] border border-[#DFDFE6] bg-[#FFFFFF] p-6 shadow-[0_2px_12px_rgba(46,45,61,0.06)]">
-          <p className="text-xs font-semibold text-[#696678]">إجمالي الألعاب</p>
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#1F2937] py-[16px] px-[20px]">
+          <p className="text-[12px] font-semibold text-[#9CA3AF]">إجمالي الألعاب</p>
           <p
             dir="ltr"
-            className="mt-2 text-3xl font-extrabold text-[#2E2D3D] font-mono tabular-nums text-right"
+            className="mt-1.5 text-[26px] font-extrabold text-[#F59E0B] leading-[1.2] tabular-nums text-right"
           >
             {formatCurrency(summary.gamesTotal)}
           </p>
-          <p className="mt-2 text-xs text-[#696678]">دخل الأجهزة والطاولات اليوم</p>
+          <p className="mt-1.5 text-xs font-normal text-[#9CA3AF]">
+            دخل الأجهزة والطاولات اليوم
+          </p>
         </div>
 
-        <div className="rounded-[16px] border border-[#DFDFE6] bg-[#FFFFFF] p-6 shadow-[0_2px_12px_rgba(46,45,61,0.06)] md:col-span-2 lg:col-span-1">
-          <p className="text-xs font-semibold text-[#696678]">إجمالي المنتجات والمشروبات</p>
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#F59E0B] py-[16px] px-[20px]">
+          <p className="text-[12px] font-semibold text-[#111827]">إجمالي المنتجات والمشروبات</p>
           <p
             dir="ltr"
-            className="mt-2 text-3xl font-extrabold text-[#2E2D3D] font-mono tabular-nums text-right"
+            className="mt-1.5 text-[26px] font-extrabold text-[#111827] leading-[1.2] tabular-nums text-right"
           >
             {formatCurrency(summary.productsTotal)}
           </p>
-          <p className="mt-2 text-xs text-[#696678]">قهوة ومشروبات وسناكس</p>
+          <p className="mt-1.5 text-xs font-medium text-[#111827]/80">قهوة ومشروبات وسناكس</p>
         </div>
       </div>
 
       {/* Breakdown by device_type */}
-      <div className="rounded-[16px] border border-[#DFDFE6] bg-[#FFFFFF] p-6 shadow-[0_2px_12px_rgba(46,45,61,0.06)]">
-        <div className="flex items-baseline justify-between gap-2 pb-3.5 mb-4 border-b border-[#E2E2E8]">
-          <h3 className="text-sm font-bold text-[#2E2D3D]">تفصيل الدخل حسب نوع الجهاز</h3>
-          <span className="text-xs text-[#696678]">حساب اليوم</span>
+      <div className="rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5">
+        <div className="flex items-baseline justify-between gap-2 pb-3 mb-4 border-b border-[#E5E7EB]">
+          <h3 className="text-sm font-bold text-[#111827] leading-[1.2]">
+            تفصيل الدخل حسب نوع الجهاز
+          </h3>
+          <span className="text-xs font-medium text-[#6B7280]">حساب اليوم</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
@@ -146,20 +155,20 @@ export function DailySummarySection({ sales, isLoading }: DailySummarySectionPro
             return (
               <div
                 key={item.key}
-                className="flex flex-col justify-between pb-3 sm:pb-0 border-b sm:border-b-0 border-[#E2E2E8] last:border-b-0"
+                className="flex flex-col justify-between pb-3 sm:pb-0 border-b sm:border-b-0 border-[#E5E7EB] last:border-b-0"
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#555459]">{item.label}</span>
+                  <span className="text-xs font-semibold text-[#4B5563]">{item.label}</span>
                   <span
                     dir="ltr"
-                    className="text-sm font-bold text-[#2E2D3D] font-mono tabular-nums"
+                    className="text-sm font-bold text-[#111827] tabular-nums"
                   >
                     {formatCurrency(amount)}
                   </span>
                 </div>
-                <div className="mt-2.5 h-1.5 w-full rounded-full bg-[#F5F5FA] overflow-hidden">
+                <div className="mt-2.5 h-1.5 w-full bg-[#F3F4F6] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#DA0000] transition-all duration-300"
+                    className="h-full bg-[#F59E0B] transition-all duration-300"
                     style={{ width: `${sharePercent}%` }}
                   />
                 </div>

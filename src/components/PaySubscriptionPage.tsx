@@ -140,17 +140,17 @@ export function PaySubscriptionPage({
       : 'ما فيش اشتراك موقع مفعل للمحل هذا توا');
 
   return (
-    <div className="min-h-screen bg-[#F6F6FA] text-[#2E2D3D]">
-      <header className="border-b border-[#E2E2E8] bg-[#FFFFFF]">
+    <div className="min-h-screen bg-[#F9FAFB] text-[#111827]">
+      <header className="border-b border-[#E5E7EB] bg-[#FFFFFF]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src={safeLogo}
               alt={safeStoreName}
               referrerPolicy="no-referrer"
-              className="w-10 h-10 rounded-[12px] object-cover bg-[#292637] ring-1 ring-[#DFDFE6] shrink-0"
+              className="w-9 h-9 rounded-[6px] object-cover bg-[#111827] border border-[#E5E7EB] shrink-0"
             />
-            <span className="font-bold text-base text-[#2E2D3D] truncate whitespace-nowrap">
+            <span className="font-bold text-base text-[#111827] truncate whitespace-nowrap">
               {safeStoreName}
             </span>
           </div>
@@ -158,9 +158,9 @@ export function PaySubscriptionPage({
           <button
             type="button"
             onClick={onSignOut}
-            className="inline-flex items-center gap-2 px-5 py-2 min-h-[38px] rounded-[16px] border-2 border-[#DA0000] bg-transparent hover:bg-[#DA0000] text-xs sm:text-sm font-semibold text-[#DA0000] hover:text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-[6px] border border-[#D1D5DB] bg-[#FFFFFF] hover:border-[#111827] text-xs sm:text-sm font-semibold text-[#111827] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-4 h-4 text-[#F59E0B]" />
             <span>بدّل المحل</span>
           </button>
         </div>
@@ -170,33 +170,33 @@ export function PaySubscriptionPage({
         <div className="max-w-2xl mb-10">
           <div
             role="alert"
-            className="mb-4 rounded-[7px] border border-[#F3C9C9] bg-[#FDEEEE] px-4 py-3 text-sm font-semibold text-[#B50000]"
+            className="mb-4 rounded-[6px] border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
           >
             {blockedMessage}
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#2E2D3D] text-balance leading-[1.15]">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111827] text-balance">
             فعّل اشتراك لوحة التحكم لصالتك
           </h1>
-          <p className="mt-3 text-base text-[#555459] leading-[1.5]">
+          <p className="mt-3 text-base text-[#4B5563]">
             اختار باقة 30 يوم أو 90 يوم أو سنة كاملة لمحل{' '}
-            <span className="text-[#2E2D3D] font-bold">{safeStoreName}</span> بش تفتح متابعة الأجهزة
+            <span className="text-[#111827] font-bold">{safeStoreName}</span> بش تفتح متابعة الأجهزة
             لايف، المبيعات، الورديات، والفواتير.
           </p>
         </div>
 
         {statusMessage && (
-          <div className="mb-8 rounded-[16px] border border-[#DFDFE6] bg-[#FFFFFF] p-5 text-sm text-[#2E2D3D] shadow-[0_2px_12px_rgba(46,45,61,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="leading-relaxed font-medium text-[#555459]">{statusMessage}</p>
+          <div className="mb-8 rounded-[6px] border border-[#F59E0B] bg-[#FFFBEB] p-5 text-sm text-[#111827] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="font-medium text-[#111827]">{statusMessage}</p>
             <button
               type="button"
               onClick={handleVerifyNow}
               disabled={isVerifying}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-[16px] border-2 border-[#DA0000] bg-[#DA0000] text-[#FFFFFF] font-semibold text-sm hover:bg-[#F40000] hover:border-[#F40000] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[40px] rounded-[6px] bg-[#111827] text-[#FFFFFF] font-semibold text-sm hover:bg-[#1F2937] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {isVerifying ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#F59E0B]" />
               ) : (
-                <RefreshCw className="w-4 h-4" />
+                <RefreshCw className="w-4 h-4 text-[#F59E0B]" />
               )}
               <span>تأكد من الاشتراك توا</span>
             </button>
@@ -204,7 +204,7 @@ export function PaySubscriptionPage({
         )}
 
         {errorMessage && (
-          <div className="mb-8 rounded-[7px] border border-[#F3C9C9] bg-[#FDEEEE] p-4 text-sm text-[#B50000]">
+          <div className="mb-8 rounded-[6px] border border-red-200 bg-red-50 p-4 text-sm text-red-700">
             {errorMessage}
           </div>
         )}
@@ -215,31 +215,28 @@ export function PaySubscriptionPage({
             return (
               <div
                 key={plan.id}
-                className={`relative rounded-[16px] border p-6 sm:p-7 flex flex-col justify-between transition-all ${
+                className={`relative rounded-[6px] border p-6 flex flex-col justify-between transition-colors ${
                   plan.recommended
-                    ? 'bg-[#292637] border-[#292637] text-[#FFFFFF] shadow-[0_15px_30px_rgba(31,28,72,0.2)]'
-                    : 'bg-[#FFFFFF] border-[#DFDFE6] text-[#2E2D3D] shadow-[0_2px_12px_rgba(46,45,61,0.06)]'
+                    ? 'bg-[#111827] border-[#111827] text-[#FFFFFF]'
+                    : 'bg-[#FFFFFF] border-[#E5E7EB] text-[#111827]'
                 }`}
               >
-                {plan.recommended && (
-                  <span className="absolute -top-[1px] left-5 bg-[#9078FF] text-[#FFFFFF] px-3.5 py-1 rounded-b-[8px] text-[11px] font-bold tracking-[0.05em]">
-                    الأكثر توفيراً
-                  </span>
-                )}
-
                 <div>
-                  <div className="mb-1.5">
+                  <div className="flex items-baseline justify-between gap-2 mb-1.5">
                     <h2
-                      className={`text-xl font-bold tracking-[-0.02em] ${
-                        plan.recommended ? 'text-[#FFFFFF]' : 'text-[#2E2D3D]'
+                      className={`text-xl font-bold ${
+                        plan.recommended ? 'text-[#FFFFFF]' : 'text-[#111827]'
                       }`}
                     >
                       {plan.label}
                     </h2>
+                    {plan.recommended && (
+                      <span className="text-xs font-bold text-[#F59E0B]">الأكثر توفيراً</span>
+                    )}
                   </div>
                   <p
                     className={`text-sm mb-6 ${
-                      plan.recommended ? 'text-[#B4B0C0]' : 'text-[#696678]'
+                      plan.recommended ? 'text-[#9CA3AF]' : 'text-[#6B7280]'
                     }`}
                   >
                     {plan.audience}
@@ -247,21 +244,21 @@ export function PaySubscriptionPage({
 
                   <div
                     className={`pb-5 mb-5 border-b ${
-                      plan.recommended ? 'border-white/12' : 'border-[#E2E2E8]'
+                      plan.recommended ? 'border-[#374151]' : 'border-[#E5E7EB]'
                     }`}
                   >
                     <div className="flex items-baseline gap-2">
                       <span
                         dir="ltr"
-                        className={`text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums ${
-                          plan.recommended ? 'text-[#FFFFFF]' : 'text-[#2E2D3D]'
+                        className={`text-3xl font-extrabold tabular-nums ${
+                          plan.recommended ? 'text-[#F59E0B]' : 'text-[#111827]'
                         }`}
                       >
                         {plan.price}
                       </span>
                       <span
                         className={`text-xs ${
-                          plan.recommended ? 'text-[#B4B0C0]' : 'text-[#696678]'
+                          plan.recommended ? 'text-[#9CA3AF]' : 'text-[#6B7280]'
                         }`}
                       >
                         / {plan.durationDays} يوم
@@ -269,7 +266,7 @@ export function PaySubscriptionPage({
                     </div>
                     <p
                       className={`mt-1.5 text-xs ${
-                        plan.recommended ? 'text-[#B4B0C0]' : 'text-[#696678]'
+                        plan.recommended ? 'text-[#9CA3AF]' : 'text-[#6B7280]'
                       }`}
                     >
                       {plan.billingNote}
@@ -280,13 +277,13 @@ export function PaySubscriptionPage({
                     {plan.features.map((feat) => (
                       <li
                         key={feat}
-                        className={`flex items-start gap-2.5 text-sm leading-[1.5] ${
-                          plan.recommended ? 'text-[#DFDFE6]' : 'text-[#555459]'
+                        className={`flex items-start gap-2.5 text-sm ${
+                          plan.recommended ? 'text-[#E5E7EB]' : 'text-[#4B5563]'
                         }`}
                       >
                         <Check
                           className={`w-4 h-4 shrink-0 mt-0.5 ${
-                            plan.recommended ? 'text-[#16FF9E]' : 'text-[#DA0000]'
+                            plan.recommended ? 'text-[#22C55E]' : 'text-[#111827]'
                           }`}
                         />
                         <span>{feat}</span>
@@ -299,10 +296,10 @@ export function PaySubscriptionPage({
                   type="button"
                   disabled={isProcessing && isSelected}
                   onClick={() => handleSelectPlan(plan)}
-                  className={`w-full min-h-[46px] inline-flex items-center justify-center gap-2 rounded-[16px] border-2 px-6 py-2.5 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[6px] px-5 py-2.5 text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     plan.recommended
-                      ? 'border-[#DA0000] bg-[#DA0000] text-[#FFFFFF] hover:bg-[#F40000] hover:border-[#F40000] active:bg-[#B20000]'
-                      : 'border-[#DA0000] bg-transparent text-[#DA0000] hover:bg-[#DA0000] hover:text-[#FFFFFF] active:bg-[#B20000]'
+                      ? 'bg-[#F59E0B] text-[#111827] hover:bg-[#D97706]'
+                      : 'bg-[#111827] text-[#FFFFFF] hover:bg-[#1F2937]'
                   }`}
                 >
                   {isProcessing && isSelected ? (
@@ -317,20 +314,20 @@ export function PaySubscriptionPage({
           })}
         </div>
 
-        <div className="mt-10 pt-6 border-t border-[#DFDFE6] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-xs text-[#696678]">
+        <div className="mt-10 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="text-xs text-[#6B7280]">
             لو جددت اشتراكك خلاص، اضغط على إعادة التحقق بش تدخل طول بدون ما تسجل خروج.
           </p>
           <button
             type="button"
             onClick={handleVerifyNow}
             disabled={isVerifying}
-            className="inline-flex items-center gap-2 px-5 py-2 min-h-[38px] rounded-[16px] border-2 border-[#DA0000] bg-transparent hover:bg-[#DA0000] text-xs font-semibold text-[#DA0000] hover:text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-[6px] border border-[#D1D5DB] bg-[#FFFFFF] hover:border-[#111827] text-xs font-semibold text-[#111827] transition-colors cursor-pointer whitespace-nowrap"
           >
             {isVerifying ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#F59E0B]" />
             ) : (
-              <RefreshCw className="w-3.5 h-3.5" />
+              <RefreshCw className="w-3.5 h-3.5 text-[#F59E0B]" />
             )}
             <span>إعادة التحقق</span>
           </button>

@@ -72,10 +72,10 @@ export function LiveDevicesSection({
   if (isLoading) {
     return (
       <section aria-label="الأجهزة لايف" className="space-y-4">
-        <div className="h-7 w-48 rounded-[7px] bg-[#E2E2E8] animate-pulse" />
+        <div className="h-7 w-48 rounded-[6px] bg-[#E5E7EB] animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3, 4, 5, 6].map((idx) => (
-            <div key={idx} className="h-52 rounded-[16px] bg-[#E2E2E8] animate-pulse" />
+            <div key={idx} className="h-48 rounded-[6px] bg-[#E5E7EB] animate-pulse" />
           ))}
         </div>
       </section>
@@ -86,16 +86,16 @@ export function LiveDevicesSection({
     <section aria-label="الأجهزة لايف" className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold tracking-[-0.02em] text-[#2E2D3D]">
+          <h2 className="text-xl font-bold text-[#111827] leading-[1.2]">
             الأجهزة شغالة لايف
           </h2>
-          <p className="text-xs font-medium text-[#696678] tabular-nums mt-0.5">
+          <p className="text-xs font-medium text-[#6B7280] tabular-nums mt-0.5">
             {counts.playing} يلعب توا · {counts.available} فاضي · {counts.total} المجموع
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-1 p-1 rounded-[16px] bg-[#FFFFFF] border border-[#DFDFE6]">
+          <div className="inline-flex items-center gap-1 p-1 rounded-[6px] bg-[#FFFFFF] border border-[#E5E7EB]">
             {(
               [
                 { id: 'all', label: 'الكل' },
@@ -107,10 +107,10 @@ export function LiveDevicesSection({
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`px-3.5 py-1.5 min-h-[32px] text-xs font-semibold rounded-[12px] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-3.5 py-1.5 min-h-[32px] text-xs font-semibold rounded-[4px] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   statusFilter === tab.id
-                    ? 'bg-[#DA0000] text-[#FFFFFF]'
-                    : 'text-[#555459] hover:text-[#2E2D3D]'
+                    ? 'bg-[#111827] text-[#FFFFFF]'
+                    : 'text-[#4B5563] hover:text-[#111827]'
                 }`}
               >
                 {tab.label}
@@ -123,7 +123,7 @@ export function LiveDevicesSection({
               aria-label="تصفية حسب نوع الجهاز"
               value={typeFilter}
               onChange={(e) => setTypeFilter(sanitizeText(e.target.value, 50) || 'all')}
-              className="min-h-[40px] rounded-[7px] bg-[#F6F6FA] border border-[#DFDFE6] px-3 py-1.5 text-xs font-semibold text-[#2E2D3D] focus:border-[#6469BD] focus:outline-none"
+              className="min-h-[40px] rounded-[6px] bg-[#FFFFFF] border border-[#E5E7EB] px-3 py-1.5 text-xs font-semibold text-[#111827] focus:border-[#111827] focus:outline-none"
             >
               {deviceTypes.map((type) => (
                 <option key={type} value={type}>
@@ -136,22 +136,22 @@ export function LiveDevicesSection({
       </div>
 
       {error && (
-        <div className="rounded-[7px] border border-[#F3C9C9] bg-[#FDEEEE] p-4 text-sm text-[#B50000]">
+        <div className="rounded-[6px] border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#DC2626]">
           {sanitizeText(error, 200)}
         </div>
       )}
 
       {filteredDevices.length === 0 ? (
-        <div className="rounded-[16px] border border-[#DFDFE6] bg-[#FFFFFF] px-5 py-12 text-center shadow-[0_2px_12px_rgba(46,45,61,0.06)]">
-          <MonitorPlay className="w-6 h-6 text-[#918DA3] mx-auto mb-2" />
-          <p className="text-sm text-[#696678]">
+        <div className="rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] px-5 py-12 text-center">
+          <MonitorPlay className="w-6 h-6 text-[#9CA3AF] mx-auto mb-2" />
+          <p className="text-sm text-[#6B7280]">
             {devices.length === 0
               ? 'ما فيش أجهزة مسجلة للمحل هذا توا.'
               : 'ما فيش أجهزة مطابقة للتصفية.'}
           </p>
         </div>
       ) : (
-        /* Unboxed free-standing device icons with glowing perimeter progress path + SENET status badge + Time & Amount */
+        /* Unboxed free-standing device icons with perimeter progress path + Time & Amount */
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 py-2">
           {filteredDevices.map((device, idx) => {
             const metrics = computeDeviceSessionMetrics(device, nowMs, lastSyncAt);
@@ -172,21 +172,21 @@ export function LiveDevicesSection({
 
                 <div className="mt-2.5 space-y-2">
                   <div className="flex items-center justify-center gap-2 text-xs">
-                    <span className="font-bold text-[#2E2D3D]">{safeDeviceName}</span>
+                    <span className="font-bold text-[#111827]">{safeDeviceName}</span>
 
                     {metrics.isPlaying ? (
                       metrics.isTimeUp ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] border border-[#F3C9C9] bg-[#FDEEEE] text-[#B50000] text-[11px] font-bold">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] border border-[#FECACA] bg-[#FEF2F2] text-[#DC2626] text-[11px] font-bold">
                           انتهى الوقت
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#292637] text-[#16FF9E] text-[11px] font-bold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#16FF9E]" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#111827] text-[#22C55E] text-[11px] font-bold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" aria-hidden="true" />
                           <span>شغال</span>
                         </span>
                       )
                     ) : (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] border border-[#DFDFE6] bg-[#F5F5FA] text-[#696678] text-[11px] font-semibold">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] border border-[#E5E7EB] bg-[#F3F4F6] text-[#6B7280] text-[11px] font-semibold">
                         فاضي
                       </span>
                     )}
@@ -194,29 +194,29 @@ export function LiveDevicesSection({
 
                   <div className="flex items-baseline justify-center gap-4 pt-0.5">
                     <div>
-                      <span className="text-[11px] text-[#696678] block">الزمن</span>
+                      <span className="text-[11px] font-medium text-[#6B7280] block">الزمن</span>
                       <span
                         dir="ltr"
-                        className={`text-xl font-bold font-mono tabular-nums ${
+                        className={`text-xl font-extrabold tabular-nums ${
                           metrics.isPlaying
                             ? metrics.isTimeUp
-                              ? 'text-[#B50000]'
-                              : 'text-[#2E2D3D]'
-                            : 'text-[#918DA3]'
+                              ? 'text-[#DC2626]'
+                              : 'text-[#111827]'
+                            : 'text-[#9CA3AF]'
                         }`}
                       >
                         {metrics.timerDisplay}
                       </span>
                     </div>
 
-                    <div className="h-6 w-px bg-[#DFDFE6]" aria-hidden="true" />
+                    <div className="h-6 w-px bg-[#E5E7EB]" aria-hidden="true" />
 
                     <div>
-                      <span className="text-[11px] text-[#696678] block">المبلغ</span>
+                      <span className="text-[11px] font-medium text-[#6B7280] block">المبلغ</span>
                       <span
                         dir="ltr"
-                        className={`text-xl font-bold font-mono tabular-nums ${
-                          metrics.isPlaying ? 'text-[#DA0000]' : 'text-[#918DA3]'
+                        className={`text-xl font-extrabold tabular-nums ${
+                          metrics.isPlaying ? 'text-[#D97706]' : 'text-[#9CA3AF]'
                         }`}
                       >
                         {metrics.amountDisplay}

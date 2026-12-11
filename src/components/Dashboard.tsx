@@ -194,10 +194,10 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
   }, [storeName]);
 
   return (
-    <div className="min-h-screen bg-[#F6F6FA] text-[#2E2D3D]">
-      {/* SENET Header Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#E2E2E8] bg-[#FFFFFF]/95 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+    <div className="min-h-screen bg-[#F9FAFB] text-[#111827] overflow-x-hidden">
+      {/* Solid Flat Header Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-[#FFFFFF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
           {/* Zone 1: Store Logo + Name */}
           <button
             type="button"
@@ -208,9 +208,9 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
               src={resolvedLogo}
               alt={storeName}
               referrerPolicy="no-referrer"
-              className="w-10 h-10 rounded-[12px] object-cover bg-[#292637] ring-1 ring-[#DFDFE6] shrink-0"
+              className="w-10 h-10 rounded-[6px] object-cover bg-[#111827] border border-[#E5E7EB] shrink-0"
             />
-            <span className="font-bold text-base text-[#2E2D3D] truncate whitespace-nowrap">
+            <span className="font-bold text-base text-[#111827] truncate whitespace-nowrap">
               {storeName}
             </span>
           </button>
@@ -229,8 +229,8 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`h-full inline-flex items-center border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'text-[#2E2D3D] border-[#DA0000]'
-                      : 'text-[#555459] border-transparent hover:text-[#2E2D3D]'
+                      ? 'text-[#111827] border-[#F59E0B] font-bold'
+                      : 'text-[#6B7280] border-transparent hover:text-[#111827]'
                   }`}
                 >
                   {tab.label}
@@ -239,12 +239,12 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
             })}
           </nav>
 
-          {/* Zone 3: SENET Outlined Action Button */}
+          {/* Zone 3: Sign Out Action Button */}
           <div className="flex items-center shrink-0">
             <button
               type="button"
               onClick={onSignOut}
-              className="inline-flex items-center gap-2 px-5 py-2 min-h-[38px] rounded-[16px] border-2 border-[#DA0000] bg-transparent hover:bg-[#DA0000] active:bg-[#B20000] text-xs sm:text-sm font-semibold text-[#DA0000] hover:text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-[6px] border border-[#D1D5DB] bg-[#FFFFFF] hover:bg-[#111827] hover:border-[#111827] hover:text-[#FFFFFF] text-xs sm:text-sm font-semibold text-[#111827] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <LogOut className="w-4 h-4" />
               <span>تسجيل خروج</span>
@@ -256,7 +256,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
       {/* Mobile horizontal nav strip */}
       <nav
         aria-label="أقسام الموبايل"
-        className="md:hidden border-b border-[#E2E2E8] bg-[#FFFFFF] px-4 py-2.5 overflow-x-auto flex items-center gap-2"
+        className="md:hidden border-b border-[#E5E7EB] bg-[#FFFFFF] px-4 py-2.5 overflow-x-auto flex items-center gap-2"
       >
         {NAV_TABS.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -265,10 +265,10 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-1.5 min-h-[34px] rounded-[12px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`px-3.5 py-1.5 min-h-[34px] rounded-[6px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 isActive
-                  ? 'bg-[#292637] text-[#FFFFFF]'
-                  : 'text-[#555459] hover:text-[#2E2D3D] hover:bg-[#F5F5FA]'
+                  ? 'bg-[#111827] text-[#FFFFFF]'
+                  : 'text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6]'
               }`}
             >
               {tab.label}
@@ -279,16 +279,16 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
 
       {/* Main Content Workspace */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E2E2E8]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E5E7EB]">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#2E2D3D] text-balance leading-[1.15]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111827] text-balance leading-[1.2]">
               {activeTab === 'overview' && 'متابعة الصالة لايف'}
               {activeTab === 'devices' && 'الأجهزة والشاشات الشغالة'}
               {activeTab === 'sales' && 'حركة المبيعات واليومية'}
               {activeTab === 'invoices' && 'سجل الفواتير'}
               {activeTab === 'shifts' && 'الورديات والحضور'}
             </h1>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#696678] leading-[1.5]">
+            <p className="mt-1.5 text-xs sm:text-sm font-medium text-[#6B7280] leading-[1.4]">
               {storeName}
               {session.website_expiry
                 ? ` · ${session.is_trial ? 'فترة تجريبية' : 'اشتراك الموقع'} ساري لعند ${new Date(session.website_expiry).toLocaleDateString('en-US')}`
@@ -302,7 +302,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
             type="button"
             onClick={() => void fetchAllData('manual')}
             disabled={isRefreshing}
-            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2 min-h-[40px] rounded-[16px] border-2 border-[#DA0000] bg-[#DA0000] hover:bg-[#F40000] hover:border-[#F40000] active:bg-[#B20000] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2 min-h-[40px] rounded-[6px] bg-[#111827] hover:bg-[#1F2937] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>{isRefreshing ? 'جاري التحديث...' : 'تحديث البيانات'}</span>

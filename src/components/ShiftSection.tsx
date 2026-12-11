@@ -26,8 +26,8 @@ export function ShiftSection({ shifts, isLoading, error }: ShiftSectionProps) {
   if (isLoading) {
     return (
       <section aria-label="الورديات" className="space-y-4">
-        <div className="h-28 rounded-[16px] bg-[#E2E2E8] animate-pulse" />
-        <div className="h-56 rounded-[16px] bg-[#E2E2E8] animate-pulse" />
+        <div className="slanted-shift-bar h-24 bg-[#E5E7EB] animate-pulse" />
+        <div className="h-56 rounded-[6px] bg-[#E5E7EB] animate-pulse" />
       </section>
     );
   }
@@ -35,114 +35,112 @@ export function ShiftSection({ shifts, isLoading, error }: ShiftSectionProps) {
   return (
     <section aria-label="الورديات" className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-bold tracking-[-0.02em] text-[#2E2D3D]">
+        <h2 className="text-xl font-bold text-[#111827] leading-[1.2]">
           الوردية الحالية وسجل الحضور
         </h2>
-        <span className="text-xs font-medium text-[#696678] tabular-nums">
+        <span className="text-xs font-medium text-[#6B7280] tabular-nums">
           {shifts.length} سجل
         </span>
       </div>
 
       {error && (
-        <div className="rounded-[7px] border border-[#F3C9C9] bg-[#FDEEEE] p-4 text-sm text-[#B50000]">
+        <div className="rounded-[6px] border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#DC2626]">
           {sanitizeText(error, 200)}
         </div>
       )}
 
-      {/* SENET Night Highlight Card for Active Shift */}
-      <div className="rounded-[16px] bg-[#292637] text-[#FFFFFF] p-6 border border-[#292637] shadow-[0_4px_24px_rgba(46,45,61,0.12)]">
+      {/* Style 4 Diagonal Slanted Current Shift Bar */}
+      <div className="slanted-shift-bar bg-[#111827] text-[#FFFFFF] py-[16px] px-[22px]">
         {currentShift ? (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-[12px] bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-                <UserCheck className="w-5 h-5 text-[#16FF9E]" />
-              </div>
+            <div className="flex items-start gap-3">
+              <UserCheck className="w-5 h-5 text-[#22C55E] shrink-0 mt-1" />
               <div>
-                <p className="text-xs font-medium text-[#B4B0C0]">الموظف المستلم الوردية توا</p>
-                <p className="mt-0.5 text-lg font-bold text-[#FFFFFF]">
+                <p className="text-[12px] font-semibold text-[#9CA3AF]">
+                  الموظف المستلم الوردية توا
+                </p>
+                <p className="mt-0.5 text-lg font-bold text-[#FFFFFF] leading-[1.2]">
                   {sanitizeEmployeeName(currentShift.employee_name) || '—'}
                 </p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#DFDFE6]">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#D1D5DB]">
                   <span>بداية الوردية: {formatDateTime(currentShift.start_time)}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-[4px] bg-[#16FF9E]/15 border border-[#16FF9E]/35 text-[#16FF9E] font-semibold text-[11px]">
+                  <span className="text-[#22C55E] font-bold">
                     {sanitizeText(currentShift.status, 40) || 'شغال توا'}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="sm:text-left border-t sm:border-t-0 pt-3 sm:pt-0 border-white/12">
-              <p className="text-xs text-[#B4B0C0]">ساعات الشغل</p>
+            <div className="sm:text-left border-t sm:border-t-0 pt-3 sm:pt-0 border-[#1F2937]">
+              <p className="text-[12px] font-semibold text-[#9CA3AF]">ساعات الشغل</p>
               <p
                 dir="ltr"
-                className="mt-0.5 text-2xl font-extrabold text-[#FFFFFF] font-mono tabular-nums"
+                className="mt-0.5 text-[26px] font-extrabold text-[#FFFFFF] leading-[1.2] tabular-nums"
               >
                 {calculateShiftHours(currentShift.start_time, null, nowMs)}
               </p>
             </div>
           </div>
         ) : (
-          <div className="flex items-center gap-3 text-sm text-[#DFDFE6] py-1">
-            <Clock className="w-4 h-4 text-[#DA0000] shrink-0" />
+          <div className="flex items-center gap-3 text-sm text-[#E5E7EB] py-1">
+            <Clock className="w-4 h-4 text-[#F59E0B] shrink-0" />
             <span>ما فيش موظف مسجل دخول في وردية مفتوحة توا.</span>
           </div>
         )}
       </div>
 
-      {/* SENET Table Style */}
-      <div className="rounded-[16px] border border-[#DFDFE6] bg-[#FFFFFF] overflow-hidden shadow-[0_2px_12px_rgba(46,45,61,0.06)]">
-        <div className="px-5 py-3.5 bg-[#F5F5FA] border-b border-[#DFDFE6] flex items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#2E2D3D]">سجل الورديات السابقة</h3>
-          <span className="text-xs text-[#696678] tabular-nums">{shifts.length} سجل</span>
+      {/* Previous Shifts Table */}
+      <div className="rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] overflow-hidden">
+        <div className="px-5 py-3 bg-[#F3F4F6] border-b border-[#E5E7EB] flex items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-[#111827] leading-[1.2]">سجل الورديات السابقة</h3>
+          <span className="text-xs font-medium text-[#6B7280] tabular-nums">{shifts.length} سجل</span>
         </div>
 
         {shifts.length === 0 ? (
-          <div className="px-5 py-10 text-center text-sm text-[#696678]">
+          <div className="px-5 py-10 text-center text-sm text-[#6B7280]">
             ما فيش ورديات مسجلة للمحل هذا توا.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-right border-collapse">
               <thead>
-                <tr className="border-b border-[#DFDFE6] text-[12px] font-semibold text-[#555459] bg-[#F5F5FA]">
-                  <th className="py-3.5 px-5 font-semibold">الموظف</th>
-                  <th className="py-3.5 px-4 font-semibold">وقت الدخول</th>
-                  <th className="py-3.5 px-4 font-semibold">وقت الخروج</th>
-                  <th className="py-3.5 px-5 font-semibold text-left">الساعات</th>
+                <tr className="border-b border-[#E5E7EB] text-[12px] font-semibold text-[#4B5563] bg-[#F9FAFB]">
+                  <th className="py-3 px-5 font-semibold">الموظف</th>
+                  <th className="py-3 px-4 font-semibold">وقت الدخول</th>
+                  <th className="py-3 px-4 font-semibold">وقت الخروج</th>
+                  <th className="py-3 px-5 font-semibold text-left">الساعات</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E2E8] text-sm">
+              <tbody className="divide-y divide-[#E5E7EB] text-sm">
                 {shifts.map((shift, idx) => {
                   const isOpen = shift.end_time === null || shift.end_time === undefined;
                   return (
                     <tr
                       key={`${shift.employee_name ?? 'staff'}-${shift.start_time ?? idx}-${idx}`}
-                      className="hover:bg-[#F6F6FA] transition-colors"
+                      className="hover:bg-[#F9FAFB] transition-colors"
                     >
-                      <td className="py-3 px-5 font-semibold text-[#2E2D3D] whitespace-nowrap">
+                      <td className="py-3 px-5 font-semibold text-[#111827] whitespace-nowrap">
                         {sanitizeEmployeeName(shift.employee_name) || '—'}
                       </td>
                       <td
                         dir="ltr"
-                        className="py-3 px-4 text-[#555459] font-mono text-xs tabular-nums whitespace-nowrap text-right"
+                        className="py-3 px-4 text-[#4B5563] text-xs tabular-nums whitespace-nowrap text-right"
                       >
                         {formatDateTime(shift.start_time)}
                       </td>
                       <td className="py-3 px-4 text-xs tabular-nums whitespace-nowrap">
                         {isOpen ? (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-[4px] border border-[#0E9F6E]/25 bg-[#ECFDF5] text-[#047857] font-semibold text-[11px]">
-                            مازال شغال
-                          </span>
+                          <span className="text-[#16A34A] font-bold">مازال شغال</span>
                         ) : (
-                          <span dir="ltr" className="font-mono text-[#696678]">
+                          <span dir="ltr" className="text-[#6B7280]">
                             {formatTimeOnly(shift.end_time)}
                           </span>
                         )}
                       </td>
                       <td
                         dir="ltr"
-                        className="py-3 px-5 text-left font-mono text-xs font-bold text-[#2E2D3D] tabular-nums whitespace-nowrap"
+                        className="py-3 px-5 text-left text-xs font-bold text-[#111827] tabular-nums whitespace-nowrap"
                       >
                         {calculateShiftHours(shift.start_time, shift.end_time, nowMs)}
                       </td>

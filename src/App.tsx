@@ -100,22 +100,22 @@ export default function App() {
 
   if (!supabase || supabaseConfigError) {
     return (
-      <div className="min-h-screen bg-[#F6F6FA] text-[#2E2D3D] flex items-center justify-center px-4 py-10">
+      <div className="min-h-screen bg-[#F9FAFB] text-[#111827] flex items-center justify-center px-4 py-10">
         <div
           role="alert"
-          className="w-full max-w-md rounded-[16px] border border-[#F3C9C9] bg-[#FFFFFF] p-6 sm:p-8 shadow-[0_4px_24px_rgba(46,45,61,0.12)] space-y-4"
+          className="w-full max-w-md rounded-[6px] border border-red-200 bg-[#FFFFFF] p-6 space-y-3"
         >
           <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-[#DA0000] shrink-0 mt-0.5" />
+            <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
             <div>
-              <h1 className="text-lg font-bold text-[#2E2D3D]">Config missing</h1>
-              <p className="mt-1.5 text-sm text-[#555459] leading-[1.5]">
+              <h1 className="text-lg font-bold text-[#111827]">Config missing</h1>
+              <p className="mt-1.5 text-sm text-[#4B5563]">
                 إعدادات الربط غير متوفرة حالياً. تأكد من إضافة متغيرات البيئة{' '}
-                <code dir="ltr" className="font-mono text-xs bg-[#F5F5FA] px-1.5 py-0.5 rounded">
+                <code dir="ltr" className="text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded-[4px]">
                   VITE_SUPABASE_URL
                 </code>{' '}
                 و{' '}
-                <code dir="ltr" className="font-mono text-xs bg-[#F5F5FA] px-1.5 py-0.5 rounded">
+                <code dir="ltr" className="text-xs bg-[#F3F4F6] px-1.5 py-0.5 rounded-[4px]">
                   VITE_SUPABASE_ANON_KEY
                 </code>{' '}
                 قبل النشر.
@@ -129,9 +129,9 @@ export default function App() {
 
   if (view === 'booting') {
     return (
-      <div className="min-h-screen bg-[#F6F6FA] text-[#2E2D3D] flex flex-col items-center justify-center gap-3 px-4">
-        <Loader2 className="w-6 h-6 animate-spin text-[#DA0000]" />
-        <p className="text-sm font-medium text-[#696678]">جاري التحقق من اشتراك المحل...</p>
+      <div className="min-h-screen bg-[#F9FAFB] text-[#111827] flex flex-col items-center justify-center gap-3 px-4">
+        <Loader2 className="w-6 h-6 animate-spin text-[#111827]" />
+        <p className="text-sm font-medium text-[#6B7280]">جاري التحقق من اشتراك المحل...</p>
       </div>
     );
   }

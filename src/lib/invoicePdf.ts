@@ -107,7 +107,7 @@ async function buildInvoicePdfDoc(
   const safeCustomer = sanitizeCustomerName(invoice.customer_name) || 'زبون مباشر';
   const safeEmployee = sanitizeEmployeeName(invoice.employee_name) || 'موظف الصالة';
 
-  // High-DPI A4 canvas (1240 x 1754) styled in SENET palette & typography
+  // High-DPI A4 canvas (1240 x 1754) styled with #F9FAFB / #111827 / #F59E0B and Changa typography
   const width = 1240;
   const height = 1754;
   const canvas = document.createElement('canvas');
@@ -123,26 +123,26 @@ async function buildInvoicePdfDoc(
     await document.fonts.ready;
   }
 
-  // Soft SENET #F6F6FA backdrop
-  ctx.fillStyle = '#F6F6FA';
+  // Flat #F9FAFB backdrop
+  ctx.fillStyle = '#F9FAFB';
   ctx.fillRect(0, 0, width, height);
 
-  // Outer #DFDFE6 hairline frame
-  ctx.strokeStyle = '#DFDFE6';
+  // Outer #E5E7EB hairline frame
+  ctx.strokeStyle = '#E5E7EB';
   ctx.lineWidth = 2;
-  drawRoundedRect(ctx, 40, 40, width - 80, height - 80, 16);
+  drawRoundedRect(ctx, 40, 40, width - 80, height - 80, 6);
   ctx.stroke();
 
-  // Header #292637 night block
-  ctx.fillStyle = '#292637';
-  drawRoundedRect(ctx, 64, 64, width - 128, 212, 16);
+  // Header #111827 solid block
+  ctx.fillStyle = '#111827';
+  drawRoundedRect(ctx, 64, 64, width - 128, 212, 6);
   ctx.fill();
 
-  // SENET #DA0000 accent strip
-  ctx.fillStyle = '#DA0000';
+  // #F59E0B accent strip
+  ctx.fillStyle = '#F59E0B';
   ctx.fillRect(64, 270, width - 128, 6);
 
-  // Load Store Logo or User Logo
+  // Load Store Logo or Default Logo
   let logoImg: HTMLImageElement | null = null;
   if (logoUrl) {
     logoImg = await loadImageElement(logoUrl);
@@ -153,62 +153,62 @@ async function buildInvoicePdfDoc(
 
   if (logoImg) {
     ctx.save();
-    drawRoundedRect(ctx, width - 244, 92, 152, 152, 16);
+    drawRoundedRect(ctx, width - 244, 92, 152, 152, 6);
     ctx.clip();
-    ctx.fillStyle = '#292637';
+    ctx.fillStyle = '#111827';
     ctx.fillRect(width - 244, 92, 152, 152);
     ctx.drawImage(logoImg, width - 244, 92, 152, 152);
     ctx.restore();
   }
 
-  // RTL Header Typography
+  // RTL Header Typography (Changa)
   ctx.direction = 'rtl';
   ctx.textAlign = 'right';
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 42px "Montserrat", "Cairo", sans-serif';
+  ctx.font = '800 42px "Changa", "Cairo", sans-serif';
   ctx.fillText(safeStore, width - 276, 158);
 
-  ctx.fillStyle = '#B4B0C0';
-  ctx.font = '600 22px "Montserrat", "Cairo", sans-serif';
+  ctx.fillStyle = '#9CA3AF';
+  ctx.font = '600 22px "Changa", "Cairo", sans-serif';
   ctx.fillText('إيصال مبيعات صالة الألعاب · نظام البشتي', width - 276, 210);
 
   // Left-side Invoice ID & Date
   ctx.textAlign = 'left';
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '700 30px "Montserrat", monospace';
+  ctx.font = '800 30px "Changa", "Cairo", sans-serif';
   ctx.fillText(`#${safeId}`, 98, 152);
 
-  ctx.fillStyle = '#B4B0C0';
-  ctx.font = '500 20px "Montserrat", "Cairo", sans-serif';
+  ctx.fillStyle = '#9CA3AF';
+  ctx.font = '500 20px "Changa", "Cairo", sans-serif';
   ctx.fillText(formatDateTime(invoice.created_at), 98, 204);
 
   // Details Card
   ctx.fillStyle = '#FFFFFF';
-  drawRoundedRect(ctx, 64, 316, width - 128, 146, 16);
+  drawRoundedRect(ctx, 64, 316, width - 128, 146, 6);
   ctx.fill();
-  ctx.strokeStyle = '#DFDFE6';
+  ctx.strokeStyle = '#E5E7EB';
   ctx.lineWidth = 2;
   ctx.stroke();
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#696678';
-  ctx.font = '600 20px "Montserrat", "Cairo", sans-serif';
+  ctx.fillStyle = '#6B7280';
+  ctx.font = '600 20px "Changa", "Cairo", sans-serif';
   ctx.fillText('اسم الزبون', width - 104, 366);
   ctx.fillText('الكاشير / الموظف', width / 2 + 60, 366);
   ctx.textAlign = 'left';
   ctx.fillText('تاريخ الفاتورة', 104, 366);
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#2E2D3D';
-  ctx.font = '700 26px "Montserrat", "Cairo", sans-serif';
+  ctx.fillStyle = '#111827';
+  ctx.font = '700 26px "Changa", "Cairo", sans-serif';
   ctx.fillText(safeCustomer, width - 104, 420);
   ctx.fillText(safeEmployee, width / 2 + 60, 420);
   ctx.textAlign = 'left';
-  ctx.font = '600 22px "Montserrat", monospace';
+  ctx.font = '600 22px "Changa", "Cairo", sans-serif';
   ctx.fillText(formatDateTime(invoice.created_at), 104, 420);
 
-  // SENET Table Container
+  // Flat Table Container
   const rows = parseInvoiceItems(invoice);
   const tableStartY = 502;
   const headerH = 62;
@@ -217,29 +217,29 @@ async function buildInvoicePdfDoc(
   const tableTotalH = headerH + visibleRows.length * rowH;
 
   ctx.fillStyle = '#FFFFFF';
-  drawRoundedRect(ctx, 64, tableStartY, width - 128, tableTotalH, 16);
+  drawRoundedRect(ctx, 64, tableStartY, width - 128, tableTotalH, 6);
   ctx.fill();
-  ctx.strokeStyle = '#DFDFE6';
+  ctx.strokeStyle = '#E5E7EB';
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // Table Header (#F5F5FA)
+  // Table Header (#F3F4F6)
   ctx.save();
-  drawRoundedRect(ctx, 64, tableStartY, width - 128, headerH, 16);
+  drawRoundedRect(ctx, 64, tableStartY, width - 128, headerH, 6);
   ctx.clip();
-  ctx.fillStyle = '#F5F5FA';
+  ctx.fillStyle = '#F3F4F6';
   ctx.fillRect(64, tableStartY, width - 128, headerH);
   ctx.restore();
 
-  ctx.strokeStyle = '#DFDFE6';
+  ctx.strokeStyle = '#E5E7EB';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(64, tableStartY + headerH);
   ctx.lineTo(width - 64, tableStartY + headerH);
   ctx.stroke();
 
-  ctx.fillStyle = '#555459';
-  ctx.font = '600 21px "Montserrat", "Cairo", sans-serif';
+  ctx.fillStyle = '#4B5563';
+  ctx.font = '600 21px "Changa", "Cairo", sans-serif';
   ctx.textAlign = 'right';
   ctx.fillText('الصنف / الخدمة', width - 104, tableStartY + 40);
   ctx.textAlign = 'center';
@@ -251,7 +251,7 @@ async function buildInvoicePdfDoc(
   let rowY = tableStartY + headerH;
   visibleRows.forEach((row, index) => {
     if (index > 0) {
-      ctx.strokeStyle = '#E2E2E8';
+      ctx.strokeStyle = '#E5E7EB';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(64, rowY);
@@ -259,45 +259,45 @@ async function buildInvoicePdfDoc(
       ctx.stroke();
     }
 
-    ctx.fillStyle = '#2E2D3D';
-    ctx.font = '600 22px "Montserrat", "Cairo", sans-serif';
+    ctx.fillStyle = '#111827';
+    ctx.font = '600 22px "Changa", "Cairo", sans-serif';
     ctx.textAlign = 'right';
     ctx.fillText(row.description.slice(0, 38), width - 104, rowY + 42);
 
-    ctx.font = '600 22px "Montserrat", monospace';
+    ctx.font = '600 22px "Changa", "Cairo", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#555459';
+    ctx.fillStyle = '#4B5563';
     ctx.fillText(row.qty, 520, rowY + 42);
     ctx.fillText(row.unitPrice, 330, rowY + 42);
 
-    ctx.fillStyle = '#2E2D3D';
-    ctx.font = '700 23px "Montserrat", monospace';
+    ctx.fillStyle = '#111827';
+    ctx.font = '700 23px "Changa", "Cairo", sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(row.amount, 104, rowY + 42);
 
     rowY += rowH;
   });
 
-  // Total Summary Block (#292637 + #DA0000 border)
+  // Total Summary Block (#111827 + #F59E0B border)
   const totalBoxY = Math.max(rowY + 36, height - 290);
-  ctx.fillStyle = '#292637';
-  drawRoundedRect(ctx, 64, totalBoxY, 440, 124, 16);
+  ctx.fillStyle = '#111827';
+  drawRoundedRect(ctx, 64, totalBoxY, 440, 124, 6);
   ctx.fill();
-  ctx.strokeStyle = '#DA0000';
+  ctx.strokeStyle = '#F59E0B';
   ctx.lineWidth = 3;
   ctx.stroke();
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#B4B0C0';
-  ctx.font = '600 22px "Montserrat", "Cairo", sans-serif';
+  ctx.fillStyle = '#9CA3AF';
+  ctx.font = '600 22px "Changa", "Cairo", sans-serif';
   ctx.fillText('الإجمالي الكلي المستحق', 474, totalBoxY + 44);
 
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 40px "Montserrat", monospace';
+  ctx.fillStyle = '#F59E0B';
+  ctx.font = '800 40px "Changa", "Cairo", sans-serif';
   ctx.fillText(formatCurrency(invoice.total), 474, totalBoxY + 98);
 
   // Clean Footer
-  ctx.strokeStyle = '#DFDFE6';
+  ctx.strokeStyle = '#E5E7EB';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(64, height - 114);
@@ -305,8 +305,8 @@ async function buildInvoicePdfDoc(
   ctx.stroke();
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#696678';
-  ctx.font = '500 20px "Montserrat", "Cairo", sans-serif';
+  ctx.fillStyle = '#6B7280';
+  ctx.font = '500 20px "Changa", "Cairo", sans-serif';
   ctx.fillText(`${safeStore} · شكراً لزيارتكم ونتمنولكم وقت ممتع`, width / 2, height - 70);
 
   const doc = new jsPDF({

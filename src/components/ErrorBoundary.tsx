@@ -45,15 +45,15 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F6F6FA] text-[#2E2D3D] flex items-center justify-center px-4 py-10">
-          <div className="w-full max-w-lg rounded-[16px] border border-[#DFDFE6] bg-[#FFFFFF] p-6 sm:p-8 space-y-5 shadow-[0_4px_24px_rgba(46,45,61,0.12)]">
+        <div className="min-h-screen bg-[#F9FAFB] text-[#111827] flex items-center justify-center px-4 py-10">
+          <div className="w-full max-w-lg rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-6 space-y-5">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="w-5 h-5 text-[#DA0000] shrink-0 mt-0.5" />
+              <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
               <div className="min-w-0">
-                <h1 className="text-lg font-bold text-[#2E2D3D]">صارت مشكلة تقنية</h1>
+                <h1 className="text-lg font-bold text-[#111827]">صارت مشكلة تقنية</h1>
                 <p
                   dir="ltr"
-                  className="mt-2 text-xs text-[#B50000] break-words font-mono bg-[#FDEEEE] border border-[#F3C9C9] rounded-[7px] p-3 text-left"
+                  className="mt-2 text-xs text-red-700 break-words bg-red-50 border border-red-200 rounded-[4px] p-3 text-left"
                 >
                   {this.state.errorMessage}
                 </p>
@@ -64,15 +64,15 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="min-h-[42px] inline-flex items-center gap-2 rounded-[16px] border-2 border-[#DA0000] bg-[#DA0000] px-5 py-2 text-sm font-semibold text-[#FFFFFF] hover:bg-[#F40000] hover:border-[#F40000] active:bg-[#B20000] active:border-[#B20000] transition-colors cursor-pointer whitespace-nowrap"
+                className="min-h-[40px] inline-flex items-center gap-2 rounded-[6px] bg-[#111827] px-5 py-2 text-sm font-semibold text-[#FFFFFF] hover:bg-[#1F2937] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <RotateCcw className="w-4 h-4" />
+                <RotateCcw className="w-4 h-4 text-[#F59E0B]" />
                 <span>جرّب من جديد</span>
               </button>
               <button
                 type="button"
                 onClick={this.handleResetSession}
-                className="min-h-[42px] inline-flex items-center gap-2 rounded-[16px] border-2 border-[#DA0000] bg-transparent px-5 py-2 text-sm font-semibold text-[#DA0000] hover:bg-[#DA0000] hover:text-[#FFFFFF] active:bg-[#B20000] transition-colors cursor-pointer whitespace-nowrap"
+                className="min-h-[40px] inline-flex items-center gap-2 rounded-[6px] border border-[#D1D5DB] bg-[#FFFFFF] px-5 py-2 text-sm font-semibold text-[#111827] hover:border-[#111827] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>امسح الجلسة وحدّث الصفحة</span>
               </button>

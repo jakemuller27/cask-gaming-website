@@ -88,7 +88,7 @@ export function DeviceProgressIcon({
   const clampedProgress = isPlaying ? Math.max(0, Math.min(100, progressPercent)) : 0;
   const dashOffset = 100 - clampedProgress;
 
-  const activeStrokeColor = isTimeUp ? '#B50000' : '#DA0000';
+  const activeStrokeColor = isTimeUp ? '#DC2626' : '#F59E0B';
 
   return (
     <div className="relative w-44 h-36 flex items-center justify-center select-none">
@@ -98,8 +98,8 @@ export function DeviceProgressIcon({
         aria-hidden="true"
       >
         <defs>
-          <filter id={`glow-${uid}`} x="-35%" y="-35%" width="170%" height="170%">
-            <feGaussianBlur stdDeviation="2.8" result="blur" />
+          <filter id={`glow-${uid}`} x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="1.8" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -107,11 +107,11 @@ export function DeviceProgressIcon({
           </filter>
         </defs>
 
-        {/* SENET Night (#292637) vs Idle (#F5F5FA / #DFDFE6) icon body */}
+        {/* Solid #111827 active body vs #F3F4F6 idle body */}
         <path
           d={spec.path}
-          fill={isPlaying ? '#292637' : '#F5F5FA'}
-          stroke={isPlaying ? '#2E2D3D' : '#DFDFE6'}
+          fill={isPlaying ? '#111827' : '#F3F4F6'}
+          stroke={isPlaying ? '#1F2937' : '#D1D5DB'}
           strokeWidth="2.4"
           strokeLinejoin="round"
         />
@@ -122,40 +122,40 @@ export function DeviceProgressIcon({
             {/* DualSense Touchpad */}
             <path
               d="M 62 23 L 98 23 L 95 45 L 65 45 Z"
-              fill={isPlaying ? '#1F1C48' : '#E2E2E8'}
-              stroke={isPlaying ? '#DA0000' : '#B4B0C0'}
+              fill={isPlaying ? '#1F2937' : '#E5E7EB'}
+              stroke={isPlaying ? '#F59E0B' : '#9CA3AF'}
               strokeWidth="1.4"
               strokeLinejoin="round"
             />
             {/* Left D-Pad */}
             <path
               d="M 42 42 H 46 V 47 H 51 V 51 H 46 V 56 H 42 V 51 H 37 V 47 H 42 Z"
-              fill={isPlaying ? '#FFFFFF' : '#696678'}
+              fill={isPlaying ? '#FFFFFF' : '#6B7280'}
             />
             {/* Right PlayStation face buttons */}
-            <circle cx="116" cy="42" r="2.3" fill={isPlaying ? '#16FF9E' : '#696678'} />
-            <circle cx="123" cy="49" r="2.3" fill={isPlaying ? '#FFFFFF' : '#696678'} />
-            <circle cx="116" cy="56" r="2.3" fill={isPlaying ? '#FFFFFF' : '#696678'} />
-            <circle cx="109" cy="49" r="2.3" fill={isPlaying ? '#FFFFFF' : '#696678'} />
+            <circle cx="116" cy="42" r="2.3" fill={isPlaying ? '#22C55E' : '#6B7280'} />
+            <circle cx="123" cy="49" r="2.3" fill={isPlaying ? '#FFFFFF' : '#6B7280'} />
+            <circle cx="116" cy="56" r="2.3" fill={isPlaying ? '#FFFFFF' : '#6B7280'} />
+            <circle cx="109" cy="49" r="2.3" fill={isPlaying ? '#FFFFFF' : '#6B7280'} />
             {/* Dual Analog Sticks */}
             <circle
               cx="60"
               cy="60"
               r="7.5"
-              fill={isPlaying ? '#2E2D3D' : '#DFDFE6'}
-              stroke={isPlaying ? '#696678' : '#918DA3'}
+              fill={isPlaying ? '#1F2937' : '#E5E7EB'}
+              stroke={isPlaying ? '#6B7280' : '#9CA3AF'}
               strokeWidth="1.5"
             />
             <circle
               cx="100"
               cy="60"
               r="7.5"
-              fill={isPlaying ? '#2E2D3D' : '#DFDFE6'}
-              stroke={isPlaying ? '#696678' : '#918DA3'}
+              fill={isPlaying ? '#1F2937' : '#E5E7EB'}
+              stroke={isPlaying ? '#6B7280' : '#9CA3AF'}
               strokeWidth="1.5"
             />
             {/* Center badge dot */}
-            <circle cx="80" cy="59" r="2.4" fill={isPlaying ? '#DA0000' : '#918DA3'} />
+            <circle cx="80" cy="59" r="2.4" fill={isPlaying ? '#F59E0B' : '#9CA3AF'} />
           </g>
         )}
 
@@ -167,17 +167,17 @@ export function DeviceProgressIcon({
               cy="56"
               r="18"
               fill="#FFFFFF"
-              stroke={isPlaying ? '#DA0000' : '#B4B0C0'}
+              stroke={isPlaying ? '#F59E0B' : '#9CA3AF'}
               strokeWidth="1.6"
             />
             <text
               x="70"
               y="63"
               textAnchor="middle"
-              fill="#2E2D3D"
+              fill="#111827"
               fontSize="20"
               fontWeight="800"
-              fontFamily="Montserrat, sans-serif"
+              fontFamily="Changa, Cairo, sans-serif"
             >
               8
             </text>
@@ -199,25 +199,25 @@ export function DeviceProgressIcon({
               width="98"
               height="54"
               rx="6"
-              fill={isPlaying ? '#1F1C48' : '#E2E2E8'}
-              stroke={isPlaying ? '#555459' : '#B4B0C0'}
+              fill={isPlaying ? '#1F2937' : '#E5E7EB'}
+              stroke={isPlaying ? '#4B5563' : '#9CA3AF'}
               strokeWidth="1.4"
             />
             <path
               d="M 55 51 L 67 39 L 79 49 L 95 36"
               fill="none"
-              stroke={isPlaying ? '#16FF9E' : '#696678'}
+              stroke={isPlaying ? '#22C55E' : '#6B7280'}
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle cx="95" cy="36" r="3" fill={isPlaying ? '#DA0000' : '#696678'} />
+            <circle cx="95" cy="36" r="3" fill={isPlaying ? '#F59E0B' : '#6B7280'} />
             <line
               x1="46"
               y1="65"
               x2="104"
               y2="65"
-              stroke={isPlaying ? '#696678' : '#B4B0C0'}
+              stroke={isPlaying ? '#6B7280' : '#9CA3AF'}
               strokeWidth="2"
               strokeLinecap="round"
             />
@@ -231,7 +231,7 @@ export function DeviceProgressIcon({
               y1="24"
               x2="80"
               y2="96"
-              stroke={isPlaying ? '#696678' : '#B4B0C0'}
+              stroke={isPlaying ? '#6B7280' : '#9CA3AF'}
               strokeWidth="2"
               strokeDasharray="4 4"
             />
@@ -240,20 +240,20 @@ export function DeviceProgressIcon({
               cy="60"
               r="14"
               fill="none"
-              stroke={isPlaying ? '#696678' : '#B4B0C0'}
+              stroke={isPlaying ? '#6B7280' : '#9CA3AF'}
               strokeWidth="2"
             />
             <circle
               cx="50"
               cy="60"
               r="9"
-              fill={isPlaying ? '#DA0000' : '#696678'}
+              fill={isPlaying ? '#F59E0B' : '#6B7280'}
             />
             <circle
               cx="106"
               cy="52"
               r="5.5"
-              fill={isPlaying ? '#FFFFFF' : '#555459'}
+              fill={isPlaying ? '#FFFFFF' : '#4B5563'}
             />
           </g>
         )}
@@ -264,8 +264,8 @@ export function DeviceProgressIcon({
               cx="70"
               cy="52"
               r="30"
-              fill={isPlaying ? '#DA0000' : '#DFDFE6'}
-              opacity={isPlaying ? 0.92 : 1}
+              fill={isPlaying ? '#F59E0B' : '#E5E7EB'}
+              opacity={isPlaying ? 0.95 : 1}
             />
             <rect
               x="64"
@@ -273,14 +273,14 @@ export function DeviceProgressIcon({
               width="12"
               height="20"
               rx="3"
-              fill={isPlaying ? '#555459' : '#B4B0C0'}
+              fill={isPlaying ? '#4B5563' : '#9CA3AF'}
             />
             <circle
               cx="96"
               cy="32"
               r="7.5"
               fill="#FFFFFF"
-              stroke="#2E2D3D"
+              stroke="#111827"
               strokeWidth="1.5"
             />
           </g>
@@ -293,12 +293,12 @@ export function DeviceProgressIcon({
               cy="60"
               r="22"
               fill="none"
-              stroke={isPlaying ? '#DA0000' : '#696678'}
+              stroke={isPlaying ? '#F59E0B' : '#6B7280'}
               strokeWidth="3"
             />
             <polygon
               points="64,50 82,60 64,70"
-              fill={isPlaying ? '#FFFFFF' : '#696678'}
+              fill={isPlaying ? '#FFFFFF' : '#6B7280'}
             />
           </g>
         )}
@@ -307,12 +307,12 @@ export function DeviceProgressIcon({
         <path
           d={spec.path}
           fill="none"
-          stroke={isPlaying ? 'rgba(218, 0, 0, 0.22)' : 'rgba(46, 45, 61, 0.10)'}
+          stroke={isPlaying ? 'rgba(245, 158, 11, 0.24)' : 'rgba(17, 24, 39, 0.10)'}
           strokeWidth="4"
           strokeLinejoin="round"
         />
 
-        {/* Glowing progress path moving from Start Point until returning to touch Start Point */}
+        {/* Progress path moving from Start Point until returning to touch Start Point */}
         {isPlaying && (
           <path
             d={spec.path}
@@ -336,8 +336,8 @@ export function DeviceProgressIcon({
           cx={spec.startX}
           cy={spec.startY}
           r={isPlaying ? 4.4 : 3.2}
-          fill={isPlaying ? '#FFFFFF' : '#B4B0C0'}
-          stroke={isPlaying ? activeStrokeColor : '#DFDFE6'}
+          fill={isPlaying ? '#FFFFFF' : '#9CA3AF'}
+          stroke={isPlaying ? activeStrokeColor : '#D1D5DB'}
           strokeWidth="2"
         />
       </svg>

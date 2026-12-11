@@ -107,11 +107,11 @@ export function PaySubscriptionPage({
       }
 
       setStatusMessage(
-        `اخترت باقة ${plan.durationLabel} (${plan.priceAmount} د.ل). الدفع كاش عند البشتي باسم المحل "${safeStoreName}"، وبعد التجديد اضغط على "تأكد من الاشتراك توا".`
+        `اخترت باقة ${plan.durationLabel} (${plan.priceAmount} د.ل). الدفع كاش أو حوالة مصرفية باسم المحل "${safeStoreName}"، وبعد التجديد اضغط على "تأكد من الاشتراك توا".`
       );
     } catch {
       setStatusMessage(
-        `اخترت باقة ${plan.durationLabel} (${plan.priceAmount} د.ل). الدفع كاش عند البشتي باسم المحل "${safeStoreName}"، وبعد التجديد اضغط على "تأكد من الاشتراك توا".`
+        `اخترت باقة ${plan.durationLabel} (${plan.priceAmount} د.ل). الدفع كاش أو حوالة مصرفية باسم المحل "${safeStoreName}"، وبعد التجديد اضغط على "تأكد من الاشتراك توا".`
       );
     } finally {
       setIsProcessing(false);
@@ -277,7 +277,7 @@ export function PaySubscriptionPage({
         </div>
 
         <p className="mt-6 text-center text-sm sm:text-base font-bold text-[#111827]">
-          الدفع كاش عند البشتي، جدد اشتراكك في المحل
+          الدفع كاش أو حوالة مصرفية، جدد اشتراكك
         </p>
 
         <div className="mt-8 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

@@ -58,6 +58,10 @@
   clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
 }
 
+.slanted-plan-panel {
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

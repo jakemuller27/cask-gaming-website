@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { Check, CreditCard, Loader2, LogOut, RefreshCw } from 'lucide-react';
+import { Loader2, LogOut, RefreshCw } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { formatDateOnly } from '../lib/formatters';
 import { sanitizeLicenseKey, sanitizeSafeUrl, sanitizeStoreName, sanitizeText } from '../lib/sanitize';
-import type { PlanOption } from '../types/dashboard';
 
 const BRAND_LOGO = '/assets/aistudio/Gemini_Generated_Image_95vt8t95vt8t95vt_3a4f76e9.png';
 
@@ -17,49 +16,49 @@ interface PaySubscriptionPageProps {
   onSignOut: () => void;
 }
 
-const SUBSCRIPTION_PLANS: PlanOption[] = [
+interface SlantedPlanOption {
+  id: '30_days' | '60_days' | '90_days' | '365_days';
+  durationLabel: string;
+  durationDays: number;
+  priceAmount: string;
+  subText: string;
+  perMonth: string;
+  isBestValue?: boolean;
+}
+
+const SUBSCRIPTION_PLANS: SlantedPlanOption[] = [
   {
     id: '30_days',
-    label: '30 يوم',
+    durationLabel: '30 يوم',
     durationDays: 30,
-    audience: 'باقة شهرية مرنة',
-    price: '29 د.ل',
-    billingNote: 'تجدد كل 30 يوم',
-    features: [
-      'متابعة الأجهزة والوقت المتبقي لايف',
-      'سجل المبيعات الفوري وملخص الدخل اليومي',
-      'متابعة حضور وانصراف الموظفين والورديات',
-      'تحميل ومشاركة الفواتير بصيغة PDF',
-    ],
+    priceAmount: '150',
+    subText: 'اشتراك شهر',
+    perMonth: '150 د.ل في الشهر',
+  },
+  {
+    id: '60_days',
+    durationLabel: '60 يوم',
+    durationDays: 60,
+    priceAmount: '270',
+    subText: 'وفّر 30 د.ل',
+    perMonth: '135 د.ل في الشهر',
   },
   {
     id: '90_days',
-    label: '90 يوم',
+    durationLabel: '90 يوم',
     durationDays: 90,
-    audience: 'الأفضل للصالات النشطة',
-    price: '75 د.ل',
-    billingNote: 'وفر 14% · صلاحية 90 يوم كاملة',
-    recommended: true,
-    features: [
-      'كل مميزات باقة الـ 30 يوم',
-      'تحديث لحظي بدون ريفرش على الموبايل والكمبيوتر',
-      'مشاركة سريعة للفواتير عبر واتساب والهاتف',
-      'أولوية في الدعم وتجديد المفتاح',
-    ],
+    priceAmount: '380',
+    subText: 'وفّر 70 د.ل',
+    perMonth: '126 د.ل في الشهر',
   },
   {
-    id: '1_year',
-    label: 'سنة كاملة',
+    id: '365_days',
+    durationLabel: '365 يوم',
     durationDays: 365,
-    audience: 'للصالات الكبيرة والمستقرة',
-    price: '249 د.ل',
-    billingNote: 'وفر 28% · ترخيص سنوي 365 يوم',
-    features: [
-      'سنة كاملة متواصلة بدون انقطاع',
-      'متابعة من التابلت والموبايل والكمبيوتر في أي وقت',
-      'أرشيف كامل للورديات والفواتير اليومية',
-      'أقل تكلفة شهرية لصاحب الصالة',
-    ],
+    priceAmount: '1500',
+    subText: 'وفّر 300 د.ل - ادفع 10 شهور وخوذ شهرين مجانا',
+    perMonth: '125 د.ل في الشهر',
+    isBestValue: true,
   },
 ];
 
@@ -72,7 +71,7 @@ export function PaySubscriptionPage({
   onRefreshSubscription,
   onSignOut,
 }: PaySubscriptionPageProps) {
-  const [selectedPlan, setSelectedPlan] = useState<PlanOption | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<SlantedPlanOption | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -81,7 +80,7 @@ export function PaySubscriptionPage({
   const safeStoreName = sanitizeStoreName(storeName);
   const safeLogo = sanitizeSafeUrl(logoUrl) || BRAND_LOGO;
 
-  const handleSelectPlan = async (plan: PlanOption) => {
+  const handleSelectPlan = async (plan: SlantedPlanOption) => {
     setSelectedPlan(plan);
     setErrorMessage(null);
     setStatusMessage(null);
@@ -108,11 +107,11 @@ export function PaySubscriptionPage({
       }
 
       setStatusMessage(
-        `اخترت باقة ${plan.label} (${plan.price}). كمل الدفع مع إدارة نظام البشتي باسم المحل "${safeStoreName}"، وبعدها اضغط على "تأكد من الاشتراك توا".`
+        `اخترت باقة ${plan.durationLabel} (${plan.priceAmount} د.ل). الدفع كاش عند البشتي باسم المحل "${safeStoreName}"، وبعد التجديد اضغط على "تأكد من الاشتراك توا".`
       );
     } catch {
       setStatusMessage(
-        `اخترت باقة ${plan.label} (${plan.price}). كمل الدفع مع إدارة نظام البشتي باسم المحل "${safeStoreName}"، وبعدها اضغط على "تأكد من الاشتراك توا".`
+        `اخترت باقة ${plan.durationLabel} (${plan.priceAmount} د.ل). الدفع كاش عند البشتي باسم المحل "${safeStoreName}"، وبعد التجديد اضغط على "تأكد من الاشتراك توا".`
       );
     } finally {
       setIsProcessing(false);
@@ -140,7 +139,7 @@ export function PaySubscriptionPage({
       : 'ما فيش اشتراك موقع مفعل للمحل هذا توا');
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-[#111827]">
+    <div className="min-h-screen bg-[#F9FAFB] text-[#111827] overflow-x-hidden">
       <header className="border-b border-[#E5E7EB] bg-[#FFFFFF]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
@@ -148,7 +147,7 @@ export function PaySubscriptionPage({
               src={safeLogo}
               alt={safeStoreName}
               referrerPolicy="no-referrer"
-              className="w-9 h-9 rounded-[6px] object-cover bg-[#111827] border border-[#E5E7EB] shrink-0"
+              className="w-9 h-9 object-cover bg-[#111827] shrink-0"
             />
             <span className="font-bold text-base text-[#111827] truncate whitespace-nowrap">
               {safeStoreName}
@@ -158,7 +157,7 @@ export function PaySubscriptionPage({
           <button
             type="button"
             onClick={onSignOut}
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-[6px] border border-[#D1D5DB] bg-[#FFFFFF] hover:border-[#111827] text-xs sm:text-sm font-semibold text-[#111827] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="slanted-plan-panel inline-flex items-center gap-2 px-5 py-2 min-h-[38px] bg-[#111827] hover:bg-[#1F2937] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <LogOut className="w-4 h-4 text-[#F59E0B]" />
             <span>بدّل المحل</span>
@@ -170,33 +169,34 @@ export function PaySubscriptionPage({
         <div className="max-w-2xl mb-10">
           <div
             role="alert"
-            className="mb-4 rounded-[6px] border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+            className="slanted-plan-panel mb-5 bg-[#DC2626] px-6 py-3 text-sm font-bold text-[#FFFFFF]"
           >
             {blockedMessage}
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111827] text-balance">
-            فعّل اشتراك لوحة التحكم لصالتك
+
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111827] text-balance leading-[1.2]">
+            جدّد اشتراك لوحة التحكم لصالتك
           </h1>
-          <p className="mt-3 text-base text-[#4B5563]">
-            اختار باقة 30 يوم أو 90 يوم أو سنة كاملة لمحل{' '}
+          <p className="mt-3 text-base text-[#4B5563] leading-[1.4]">
+            اختر الباقة المناسبة لمحل{' '}
             <span className="text-[#111827] font-bold">{safeStoreName}</span> بش تفتح متابعة الأجهزة
             لايف، المبيعات، الورديات، والفواتير.
           </p>
         </div>
 
         {statusMessage && (
-          <div className="mb-8 rounded-[6px] border border-[#F59E0B] bg-[#FFFBEB] p-5 text-sm text-[#111827] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="font-medium text-[#111827]">{statusMessage}</p>
+          <div className="slanted-plan-panel mb-8 bg-[#111827] px-6 py-4 text-sm text-[#FFFFFF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="font-medium text-[#FFFFFF]">{statusMessage}</p>
             <button
               type="button"
               onClick={handleVerifyNow}
               disabled={isVerifying}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[40px] rounded-[6px] bg-[#111827] text-[#FFFFFF] font-semibold text-sm hover:bg-[#1F2937] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="slanted-plan-panel inline-flex items-center justify-center gap-2 px-5 py-2 min-h-[38px] bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {isVerifying ? (
-                <Loader2 className="w-4 h-4 animate-spin text-[#F59E0B]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#111827]" />
               ) : (
-                <RefreshCw className="w-4 h-4 text-[#F59E0B]" />
+                <RefreshCw className="w-4 h-4 text-[#111827]" />
               )}
               <span>تأكد من الاشتراك توا</span>
             </button>
@@ -204,125 +204,91 @@ export function PaySubscriptionPage({
         )}
 
         {errorMessage && (
-          <div className="mb-8 rounded-[6px] border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <div className="slanted-plan-panel mb-8 bg-[#DC2626] px-6 py-3.5 text-sm font-semibold text-[#FFFFFF]">
             {errorMessage}
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        {/* 4 Slanted Plans in a Row (Desktop) / Stacked Vertically (Mobile) */}
+        <div className="flex flex-col gap-[4px] lg:flex-row lg:items-stretch lg:gap-0 lg:[&>*:not(:first-child)]:-ms-[10px]">
           {SUBSCRIPTION_PLANS.map((plan) => {
             const isSelected = selectedPlan?.id === plan.id;
-            return (
-              <div
-                key={plan.id}
-                className={`relative rounded-[6px] border p-6 flex flex-col justify-between transition-colors ${
-                  plan.recommended
-                    ? 'bg-[#111827] border-[#111827] text-[#FFFFFF]'
-                    : 'bg-[#FFFFFF] border-[#E5E7EB] text-[#111827]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-baseline justify-between gap-2 mb-1.5">
-                    <h2
-                      className={`text-xl font-bold ${
-                        plan.recommended ? 'text-[#FFFFFF]' : 'text-[#111827]'
-                      }`}
-                    >
-                      {plan.label}
-                    </h2>
-                    {plan.recommended && (
-                      <span className="text-xs font-bold text-[#F59E0B]">الأكثر توفيراً</span>
-                    )}
-                  </div>
-                  <p
-                    className={`text-sm mb-6 ${
-                      plan.recommended ? 'text-[#9CA3AF]' : 'text-[#6B7280]'
-                    }`}
-                  >
-                    {plan.audience}
-                  </p>
+            const isFirst = plan.id === '30_days';
+            const isBest = Boolean(plan.isBestValue);
 
-                  <div
-                    className={`pb-5 mb-5 border-b ${
-                      plan.recommended ? 'border-[#374151]' : 'border-[#E5E7EB]'
-                    }`}
-                  >
-                    <div className="flex items-baseline gap-2">
+            const bgClass = isBest
+              ? 'bg-[#F59E0B] hover:bg-[#D97706] text-[#111827]'
+              : isFirst
+                ? 'bg-[#111827] hover:bg-[#1F2937] text-[#FFFFFF]'
+                : 'bg-[#1F2937] hover:bg-[#111827] text-[#FFFFFF]';
+
+            const labelColor = isBest ? 'text-[#111827]' : 'text-[#9CA3AF]';
+            const numberColor = isBest ? 'text-[#111827]' : 'text-[#FFFFFF]';
+            const subTextColor = isBest ? 'text-[#111827]' : 'text-[#E5E7EB]';
+
+            return (
+              <button
+                key={plan.id}
+                type="button"
+                disabled={isProcessing && isSelected}
+                onClick={() => void handleSelectPlan(plan)}
+                className={`slanted-plan-panel min-w-0 text-center flex flex-col items-center justify-between transition-colors cursor-pointer ${
+                  isBest
+                    ? 'lg:flex-[1.24] px-[26px] py-[24px] lg:py-[28px] lg:-my-1.5'
+                    : 'lg:flex-1 px-[22px] py-[20px]'
+                } ${bgClass}`}
+              >
+                <div className="w-full space-y-2">
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <span className={`text-sm font-bold ${labelColor}`}>{plan.durationLabel}</span>
+                    {isBest && (
                       <span
                         dir="ltr"
-                        className={`text-3xl font-extrabold tabular-nums ${
-                          plan.recommended ? 'text-[#F59E0B]' : 'text-[#111827]'
-                        }`}
+                        className="slanted-plan-panel bg-[#111827] text-[#F59E0B] px-3 py-0.5 text-[11px] font-extrabold leading-[1.2]"
                       >
-                        {plan.price}
+                        BEST VALUE
                       </span>
-                      <span
-                        className={`text-xs ${
-                          plan.recommended ? 'text-[#9CA3AF]' : 'text-[#6B7280]'
-                        }`}
-                      >
-                        / {plan.durationDays} يوم
-                      </span>
-                    </div>
-                    <p
-                      className={`mt-1.5 text-xs ${
-                        plan.recommended ? 'text-[#9CA3AF]' : 'text-[#6B7280]'
-                      }`}
-                    >
-                      {plan.billingNote}
-                    </p>
+                    )}
                   </div>
 
-                  <ul className="space-y-3 mb-8">
-                    {plan.features.map((feat) => (
-                      <li
-                        key={feat}
-                        className={`flex items-start gap-2.5 text-sm ${
-                          plan.recommended ? 'text-[#E5E7EB]' : 'text-[#4B5563]'
-                        }`}
-                      >
-                        <Check
-                          className={`w-4 h-4 shrink-0 mt-0.5 ${
-                            plan.recommended ? 'text-[#22C55E]' : 'text-[#111827]'
-                          }`}
-                        />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div dir="ltr" className="flex items-baseline justify-center gap-1.5 pt-1">
+                    <span
+                      className={`font-extrabold tabular-nums leading-[1.2] ${
+                        isBest ? 'text-[34px]' : 'text-[30px]'
+                      } ${numberColor}`}
+                    >
+                      {plan.priceAmount}
+                    </span>
+                    <span className={`text-sm font-bold ${numberColor}`}>د.ل</span>
+                  </div>
+
+                  <p className={`text-xs font-semibold leading-[1.4] ${subTextColor}`}>
+                    {plan.subText}
+                  </p>
                 </div>
 
-                <button
-                  type="button"
-                  disabled={isProcessing && isSelected}
-                  onClick={() => handleSelectPlan(plan)}
-                  className={`w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[6px] px-5 py-2.5 text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                    plan.recommended
-                      ? 'bg-[#F59E0B] text-[#111827] hover:bg-[#D97706]'
-                      : 'bg-[#111827] text-[#FFFFFF] hover:bg-[#1F2937]'
-                  }`}
-                >
-                  {isProcessing && isSelected ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <CreditCard className="w-4 h-4" />
-                  )}
-                  <span>اختار باقة {plan.label}</span>
-                </button>
-              </div>
+                <div className="w-full mt-4 pt-3 border-t border-current/15 flex items-center justify-center gap-2">
+                  {isProcessing && isSelected && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  <span className={`text-xs font-bold ${labelColor}`}>{plan.perMonth}</span>
+                </div>
+              </button>
             );
           })}
         </div>
 
-        <div className="mt-10 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-xs text-[#6B7280]">
+        <p className="mt-6 text-center text-sm sm:text-base font-bold text-[#111827]">
+          الدفع كاش عند البشتي، جدد اشتراكك في المحل
+        </p>
+
+        <div className="mt-8 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="text-xs font-medium text-[#6B7280]">
             لو جددت اشتراكك خلاص، اضغط على إعادة التحقق بش تدخل طول بدون ما تسجل خروج.
           </p>
           <button
             type="button"
             onClick={handleVerifyNow}
             disabled={isVerifying}
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-[6px] border border-[#D1D5DB] bg-[#FFFFFF] hover:border-[#111827] text-xs font-semibold text-[#111827] transition-colors cursor-pointer whitespace-nowrap"
+            className="slanted-plan-panel inline-flex items-center gap-2 px-5 py-2 min-h-[38px] bg-[#111827] hover:bg-[#1F2937] text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
           >
             {isVerifying ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin text-[#F59E0B]" />

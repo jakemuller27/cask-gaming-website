@@ -1,0 +1,345 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { LogOut, RefreshCw } from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import { sanitizeSafeUrl, sanitizeStoreName } from '../lib/sanitize';
+import type {
+  InvoiceRecord,
+  LiveDevice,
+  SaleRecord,
+  ShiftRecord,
+  StoreSession,
+} from '../types/dashboard';
+import { DailySummarySection } from './DailySummarySection';
+import { ShiftSection } from './ShiftSection';
+import { LiveDevicesSection } from './LiveDevicesSection';
+import { LiveSalesSection } from './LiveSalesSection';
+import { InvoicesSection } from './InvoicesSection';
+
+const BRAND_LOGO = '/assets/aistudio/Gemini_Generated_Image_95vt8t95vt8t95vt_3a4f76e9.png';
+
+interface DashboardProps {
+  session: StoreSession;
+  onSignOut: () => void;
+}
+
+type DashboardTab = 'overview' | 'devices' | 'sales' | 'invoices' | 'shifts';
+
+const NAV_TABS: Array<{ id: DashboardTab; label: string }> = [
+  { id: 'overview', label: 'الكل' },
+  { id: 'devices', label: 'الأجهزة' },
+  { id: 'sales', label: 'المبيعات' },
+  { id: 'invoices', label: 'الفواتير' },
+  { id: 'shifts', label: 'الورديات' },
+];
+
+export function Dashboard({ session, onSignOut }: DashboardProps) {
+  const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
+
+  const [shifts, setShifts] = useState<ShiftRecord[]>([]);
+  const [devices, setDevices] = useState<LiveDevice[]>([]);
+  const [sales, setSales] = useState<SaleRecord[]>([]);
+  const [invoices, setInvoices] = useState<InvoiceRecord[]>([]);
+
+  const [lastDeviceSyncAt, setLastDeviceSyncAt] = useState<number>(() => Date.now());
+  const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const [shiftsError, setShiftsError] = useState<string | null>(null);
+  const [devicesError, setDevicesError] = useState<string | null>(null);
+  const [salesError, setSalesError] = useState<string | null>(null);
+  const [invoicesError, setInvoicesError] = useState<string | null>(null);
+
+  const storeName = sanitizeStoreName(session.store_name);
+  const resolvedLogo = sanitizeSafeUrl(session.logo_url) || BRAND_LOGO;
+
+  const isMissingColumnError = (err: { code?: string; message?: string } | null): boolean => {
+    if (!err) return false;
+    const msg = String(err.message ?? '').toLowerCase();
+    return err.code === '42703' || msg.includes('does not exist');
+  };
+
+  const fetchAllData = useCallback(
+    async (mode: 'initial' | 'manual' | 'silent' = 'initial') => {
+      if (!supabase || !storeName) {
+        setIsLoading(false);
+        setIsRefreshing(false);
+        return;
+      }
+
+      if (mode === 'manual') setIsRefreshing(true);
+      else if (mode === 'initial') setIsLoading(true);
+
+      try {
+        const [shiftsRes, devicesRes, salesRes, invoicesRes] = await Promise.all([
+          supabase
+            .from('shifts')
+            .select('*')
+            .eq('store_name', storeName)
+            .order('start_time', { ascending: false })
+            .limit(50),
+          supabase
+            .from('live_devices')
+            .select('*')
+            .eq('store_name', storeName)
+            .order('device_name', { ascending: true }),
+          supabase
+            .from('sales')
+            .select('*')
+            .eq('store_name', storeName)
+            .order('created_at', { ascending: false })
+            .limit(200),
+          supabase
+            .from('invoices')
+            .select('*')
+            .eq('store_name', storeName)
+            .order('created_at', { ascending: false })
+            .limit(100),
+        ]);
+
+        if (shiftsRes.error) {
+          if (isMissingColumnError(shiftsRes.error)) {
+            setShiftsError(null);
+            setShifts([]);
+          } else {
+            setShiftsError(shiftsRes.error.message);
+          }
+        } else {
+          setShiftsError(null);
+          setShifts(Array.isArray(shiftsRes.data) ? (shiftsRes.data as ShiftRecord[]) : []);
+        }
+
+        if (devicesRes.error) {
+          if (isMissingColumnError(devicesRes.error)) {
+            setDevicesError(null);
+            setDevices([]);
+          } else {
+            setDevicesError(devicesRes.error.message);
+          }
+        } else {
+          setDevicesError(null);
+          setDevices(Array.isArray(devicesRes.data) ? (devicesRes.data as LiveDevice[]) : []);
+          setLastDeviceSyncAt(Date.now());
+        }
+
+        if (salesRes.error) {
+          if (isMissingColumnError(salesRes.error)) {
+            setSalesError(null);
+            setSales([]);
+          } else {
+            setSalesError(salesRes.error.message);
+          }
+        } else {
+          setSalesError(null);
+          setSales(Array.isArray(salesRes.data) ? (salesRes.data as SaleRecord[]) : []);
+        }
+
+        if (invoicesRes.error) {
+          if (isMissingColumnError(invoicesRes.error)) {
+            setInvoicesError(null);
+            setInvoices([]);
+          } else {
+            setInvoicesError(invoicesRes.error.message);
+          }
+        } else {
+          setInvoicesError(null);
+          setInvoices(Array.isArray(invoicesRes.data) ? (invoicesRes.data as InvoiceRecord[]) : []);
+        }
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'تعذر تحميل بيانات المحل.';
+        setShiftsError(message);
+        setDevicesError(message);
+        setSalesError(message);
+        setInvoicesError(message);
+      } finally {
+        setIsLoading(false);
+        setIsRefreshing(false);
+      }
+    },
+    [storeName]
+  );
+
+  const refetchRef = useRef<() => void>(() => {});
+  refetchRef.current = () => {
+    void fetchAllData('silent');
+  };
+
+  useEffect(() => {
+    if (!supabase || !storeName) return;
+    void fetchAllData('initial');
+  }, [fetchAllData, storeName]);
+
+  useEffect(() => {
+    if (!supabase || !storeName) return;
+    const client = supabase;
+
+    const channel = client
+      .channel('live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'live_devices' }, () => {
+        refetchRef.current();
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'shifts' }, () => {
+        refetchRef.current();
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'sales' }, () => {
+        refetchRef.current();
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'invoices' }, () => {
+        refetchRef.current();
+      })
+      .subscribe();
+
+    return () => {
+      void client.removeChannel(channel);
+    };
+  }, [storeName]);
+
+  return (
+    <div className="min-h-screen bg-[#F6F6FA] text-[#2E2D3D]">
+      {/* SENET Header Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#E2E2E8] bg-[#FFFFFF]/95 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+          {/* Zone 1: Store Logo + Name */}
+          <button
+            type="button"
+            onClick={() => setActiveTab('overview')}
+            className="flex items-center gap-3 min-w-0 cursor-pointer text-right shrink-0"
+          >
+            <img
+              src={resolvedLogo}
+              alt={storeName}
+              referrerPolicy="no-referrer"
+              className="w-10 h-10 rounded-[12px] object-cover bg-[#292637] ring-1 ring-[#DFDFE6] shrink-0"
+            />
+            <span className="font-bold text-base text-[#2E2D3D] truncate whitespace-nowrap">
+              {storeName}
+            </span>
+          </button>
+
+          {/* Zone 2: Clean Single-Line Nav Links */}
+          <nav
+            aria-label="أقسام لوحة التحكم"
+            className="hidden md:flex items-center gap-7 text-sm font-semibold h-full"
+          >
+            {NAV_TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`h-full inline-flex items-center border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'text-[#2E2D3D] border-[#DA0000]'
+                      : 'text-[#555459] border-transparent hover:text-[#2E2D3D]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: SENET Outlined Action Button */}
+          <div className="flex items-center shrink-0">
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="inline-flex items-center gap-2 px-5 py-2 min-h-[38px] rounded-[16px] border-2 border-[#DA0000] bg-transparent hover:bg-[#DA0000] active:bg-[#B20000] text-xs sm:text-sm font-semibold text-[#DA0000] hover:text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <LogOut className="w-4 h-4" />
+              <span>تسجيل خروج</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile horizontal nav strip */}
+      <nav
+        aria-label="أقسام الموبايل"
+        className="md:hidden border-b border-[#E2E2E8] bg-[#FFFFFF] px-4 py-2.5 overflow-x-auto flex items-center gap-2"
+      >
+        {NAV_TABS.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-3.5 py-1.5 min-h-[34px] rounded-[12px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                isActive
+                  ? 'bg-[#292637] text-[#FFFFFF]'
+                  : 'text-[#555459] hover:text-[#2E2D3D] hover:bg-[#F5F5FA]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Main Content Workspace */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E2E2E8]">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#2E2D3D] text-balance leading-[1.15]">
+              {activeTab === 'overview' && 'متابعة الصالة لايف'}
+              {activeTab === 'devices' && 'الأجهزة والشاشات الشغالة'}
+              {activeTab === 'sales' && 'حركة المبيعات واليومية'}
+              {activeTab === 'invoices' && 'سجل الفواتير'}
+              {activeTab === 'shifts' && 'الورديات والحضور'}
+            </h1>
+            <p className="mt-1.5 text-xs sm:text-sm text-[#696678] leading-[1.5]">
+              {storeName}
+              {session.website_expiry
+                ? ` · ${session.is_trial ? 'فترة تجريبية' : 'اشتراك الموقع'} ساري لعند ${new Date(session.website_expiry).toLocaleDateString('en-US')}`
+                : session.is_trial
+                  ? ' · فترة تجريبية'
+                  : ''}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => void fetchAllData('manual')}
+            disabled={isRefreshing}
+            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2 min-h-[40px] rounded-[16px] border-2 border-[#DA0000] bg-[#DA0000] hover:bg-[#F40000] hover:border-[#F40000] active:bg-[#B20000] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+            <span>{isRefreshing ? 'جاري التحديث...' : 'تحديث البيانات'}</span>
+          </button>
+        </div>
+
+        {(activeTab === 'overview' || activeTab === 'shifts') && (
+          <ShiftSection shifts={shifts} isLoading={isLoading} error={shiftsError} />
+        )}
+
+        {(activeTab === 'overview' || activeTab === 'sales') && (
+          <DailySummarySection sales={sales} isLoading={isLoading} />
+        )}
+
+        {(activeTab === 'overview' || activeTab === 'devices') && (
+          <LiveDevicesSection
+            devices={devices}
+            lastSyncAt={lastDeviceSyncAt}
+            isLoading={isLoading}
+            error={devicesError}
+          />
+        )}
+
+        {(activeTab === 'overview' || activeTab === 'sales') && (
+          <LiveSalesSection sales={sales} isLoading={isLoading} error={salesError} />
+        )}
+
+        {(activeTab === 'overview' || activeTab === 'invoices') && (
+          <InvoicesSection
+            invoices={invoices}
+            storeName={storeName}
+            logoUrl={resolvedLogo}
+            isLoading={isLoading}
+            error={invoicesError}
+          />
+        )}
+      </main>
+    </div>
+  );
+}

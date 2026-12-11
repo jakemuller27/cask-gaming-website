@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Montserrat", "Cairo", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Montserrat", "Cairo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Montserrat", "Cairo", monospace;
+}
+
+:root {
+  --ink: #2e2d3d;
+  --body: #555459;
+  --mut: #696678;
+  --soft: #918da3;
+  --paper: #ffffff;
+  --panel: #f5f5fa;
+  --input-bg: #f6f6fa;
+  --line: #dfdfe6;
+  --line-soft: #e2e2e8;
+  --red: #da0000;
+  --red-hover: #f40000;
+  --red-dk: #b20000;
+  --red-bg: #fdeeee;
+  --red-line: #f3c9c9;
+  --night2: #292637;
+  --violet: #9078ff;
+  --mint: #16ff9e;
+  --focus: #6469bd;
+  --r-card: 16px;
+  --r-btn: 16px;
+  --r-input: 7px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f6f6fa;
+    color: #2e2d3d;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #2e2d3d;
+    letter-spacing: -0.02em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* SENET subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f5fa;
+}
+::-webkit-scrollbar-thumb {
+  background: #b4b0c0;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #696678;
+}

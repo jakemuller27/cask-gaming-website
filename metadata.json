@@ -1,0 +1,6 @@
+{
+  "name": "البشتي · لوحة تحكم صالة الألعاب",
+  "description": "لوحة متابعة لايف لأصحاب صالات الألعاب والترفيه - نظام البشتي للمبيعات والأجهزة والورديات والفواتير بالدينار الليبي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

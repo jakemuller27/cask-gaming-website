@@ -1,0 +1,146 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import {
+  supabase as rawSupabase,
+  supabaseConfigError as rawConfigError,
+} from '../supabaseClient.js';
+import type { LoginCheckResult } from '../types/dashboard';
+import {
+  sanitizeLicenseKey,
+  sanitizeSafeUrl,
+  sanitizeStoreName,
+  sanitizeText,
+} from './sanitize';
+
+export const supabase: SupabaseClient | null =
+  (rawSupabase as SupabaseClient | null) ?? null;
+export const supabaseConfigError: string | null = rawConfigError ?? null;
+
+export const STORAGE_STORE_NAME_KEY = 'store_name';
+export const STORAGE_LICENSE_KEY = 'license_key';
+
+export function saveStoreCredentials(storeName: string, licenseKey: string): void {
+  const cleanStore = sanitizeStoreName(storeName);
+  const cleanKey = sanitizeLicenseKey(licenseKey);
+  if (!cleanStore || !cleanKey) return;
+
+  try {
+    sessionStorage.setItem(STORAGE_STORE_NAME_KEY, cleanStore);
+    sessionStorage.setItem(STORAGE_LICENSE_KEY, cleanKey);
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+export function loadSavedStoreCredentials(): { storeName: string; licenseKey: string } | null {
+  try {
+    const storeName = sanitizeStoreName(sessionStorage.getItem(STORAGE_STORE_NAME_KEY));
+    const licenseKey = sanitizeLicenseKey(sessionStorage.getItem(STORAGE_LICENSE_KEY));
+    if (!storeName || !licenseKey) return null;
+    return { storeName, licenseKey };
+  } catch {
+    return null;
+  }
+}
+
+export function clearStoreCredentials(): void {
+  try {
+    sessionStorage.removeItem(STORAGE_STORE_NAME_KEY);
+    sessionStorage.removeItem(STORAGE_LICENSE_KEY);
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+
+  try {
+    localStorage.removeItem(STORAGE_STORE_NAME_KEY);
+    localStorage.removeItem(STORAGE_LICENSE_KEY);
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+/**
+ * Calls Supabase RPC `check_store_login` with `{ license_key, store_name }`
+ * and reads `res_store_name`, `res_website_expiry`, `res_website_active`,
+ * `res_is_trial`, `res_allowed`, `res_reason`.
+ */
+export async function checkStoreLogin(
+  storeName: string,
+  licenseKey: string
+): Promise<LoginCheckResult> {
+  if (!supabase) {
+    throw new Error('Config missing');
+  }
+
+  const trimmedStore = sanitizeStoreName(storeName);
+  const trimmedKey = sanitizeLicenseKey(licenseKey);
+
+  if (!trimmedStore || !trimmedKey) {
+    throw new Error('بالله عليك اكتب اسم المحل ومفتاح الترخيص.');
+  }
+
+  const { data, error } = await supabase.rpc('check_store_login', {
+    license_key: trimmedKey,
+    store_name: trimmedStore,
+  });
+
+  if (error) {
+    throw new Error(error.message || 'Unable to verify store login.');
+  }
+
+  if (!data || (Array.isArray(data) && data.length === 0)) {
+    return {
+      found: false,
+      allowed: false,
+      reason: null,
+      storeName: trimmedStore,
+      licenseKey: trimmedKey,
+      websiteExpiry: null,
+      websiteActive: false,
+      isTrial: false,
+      logoUrl: null,
+      message: 'المحل مش موجود',
+    };
+  }
+
+  const record = Array.isArray(data) ? data[0] : data;
+
+  if (!record || typeof record !== 'object') {
+    return {
+      found: false,
+      allowed: false,
+      reason: null,
+      storeName: trimmedStore,
+      licenseKey: trimmedKey,
+      websiteExpiry: null,
+      websiteActive: false,
+      isTrial: false,
+      logoUrl: null,
+      message: 'المحل مش موجود',
+    };
+  }
+
+  const row = record as Record<string, unknown>;
+
+  const resolvedStoreName = sanitizeStoreName(row.res_store_name) || trimmedStore;
+
+  const resolvedWebsiteExpiry =
+    typeof row.res_website_expiry === 'string' ? row.res_website_expiry : null;
+
+  const resolvedWebsiteActive = Boolean(row.res_website_active);
+  const resolvedIsTrial = Boolean(row.res_is_trial);
+  const resolvedAllowed = Boolean(row.res_allowed);
+  const resolvedReasonRaw = sanitizeText(row.res_reason, 240);
+  const resolvedReason = resolvedReasonRaw || null;
+
+  return {
+    found: true,
+    allowed: resolvedAllowed,
+    reason: resolvedReason,
+    storeName: resolvedStoreName,
+    licenseKey: trimmedKey,
+    websiteExpiry: resolvedWebsiteExpiry,
+    websiteActive: resolvedWebsiteActive,
+    isTrial: resolvedIsTrial,
+    logoUrl: sanitizeSafeUrl(row.logo_url),
+  };
+}

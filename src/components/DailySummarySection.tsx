@@ -75,7 +75,7 @@ export function DailySummarySection({ sales, isLoading }: DailySummarySectionPro
   if (isLoading) {
     return (
       <section aria-label="ملخص اليوم" className="space-y-4">
-        <div className="flex flex-col gap-[2px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[10px]">
+        <div className="flex flex-col gap-[4px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[21px]">
           {[1, 2, 3].map((idx) => (
             <div
               key={idx}
@@ -97,43 +97,36 @@ export function DailySummarySection({ sales, isLoading }: DailySummarySectionPro
         </span>
       </div>
 
-      {/* Style 4 Diagonal Slanted HUD Strip: 3 touching panels with 2px gap on desktop, stacked on mobile */}
-      <div className="flex flex-col gap-[2px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[10px]">
-        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#111827] py-[16px] px-[20px]">
+      {/* Style 4 Diagonal Slanted Panels (exact silhouette & centered HUD typography) */}
+      <div className="flex flex-col gap-[4px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[21px]">
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#111827] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
           <p className="text-[12px] font-semibold text-[#9CA3AF]">إجمالي اليوم</p>
           <p
             dir="ltr"
-            className="mt-1.5 text-[26px] font-extrabold text-[#FFFFFF] leading-[1.2] tabular-nums text-right"
+            className="mt-1 text-[26px] font-extrabold text-[#FFFFFF] leading-[1.2] tabular-nums"
           >
             {formatCurrency(summary.totalToday)}
           </p>
-          <p className="mt-1.5 text-xs font-normal text-[#9CA3AF]">
-            كل مبيعات الألعاب والمشروبات والأصناف
-          </p>
         </div>
 
-        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#1F2937] py-[16px] px-[20px]">
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#1F2937] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
           <p className="text-[12px] font-semibold text-[#9CA3AF]">إجمالي الألعاب</p>
           <p
             dir="ltr"
-            className="mt-1.5 text-[26px] font-extrabold text-[#F59E0B] leading-[1.2] tabular-nums text-right"
+            className="mt-1 text-[26px] font-extrabold text-[#F59E0B] leading-[1.2] tabular-nums"
           >
             {formatCurrency(summary.gamesTotal)}
           </p>
-          <p className="mt-1.5 text-xs font-normal text-[#9CA3AF]">
-            دخل الأجهزة والطاولات اليوم
-          </p>
         </div>
 
-        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#F59E0B] py-[16px] px-[20px]">
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#F59E0B] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
           <p className="text-[12px] font-semibold text-[#111827]">إجمالي المنتجات والمشروبات</p>
           <p
             dir="ltr"
-            className="mt-1.5 text-[26px] font-extrabold text-[#111827] leading-[1.2] tabular-nums text-right"
+            className="mt-1 text-[26px] font-extrabold text-[#111827] leading-[1.2] tabular-nums"
           >
             {formatCurrency(summary.productsTotal)}
           </p>
-          <p className="mt-1.5 text-xs font-medium text-[#111827]/80">قهوة ومشروبات وسناكس</p>
         </div>
       </div>
 

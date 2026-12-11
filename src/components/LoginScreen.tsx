@@ -8,20 +8,23 @@ const BRAND_LOGO = '/assets/aistudio/Gemini_Generated_Image_95vt8t95vt8t95vt_3a4
 interface LoginScreenProps {
   initialStoreName?: string;
   initialLicenseKey?: string;
+  initialRememberMe?: boolean;
   isSubmitting: boolean;
   errorMessage: string | null;
-  onSubmit: (storeName: string, licenseKey: string) => Promise<void>;
+  onSubmit: (storeName: string, licenseKey: string, rememberMe: boolean) => Promise<void>;
 }
 
 export function LoginScreen({
   initialStoreName = '',
   initialLicenseKey = '',
+  initialRememberMe = false,
   isSubmitting,
   errorMessage,
   onSubmit,
 }: LoginScreenProps) {
   const [storeName, setStoreName] = useState(initialStoreName);
   const [licenseKey, setLicenseKey] = useState(initialLicenseKey);
+  const [rememberMe, setRememberMe] = useState(initialRememberMe);
   const [localError, setLocalError] = useState<string | null>(null);
   const [backdropFailed, setBackdropFailed] = useState(false);
 
@@ -29,6 +32,10 @@ export function LoginScreen({
     setStoreName(initialStoreName);
     setLicenseKey(initialLicenseKey);
   }, [initialStoreName, initialLicenseKey]);
+
+  useEffect(() => {
+    setRememberMe(initialRememberMe);
+  }, [initialRememberMe]);
 
   const handleFormSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -42,7 +49,7 @@ export function LoginScreen({
       return;
     }
 
-    await onSubmit(cleanStore, cleanKey);
+    await onSubmit(cleanStore, cleanKey, rememberMe);
   };
 
   const displayError = localError || errorMessage;
@@ -164,6 +171,22 @@ export function LoginScreen({
                     className="w-full h-[46px] bg-[#F9FAFB] border border-[#D1D5DB] focus:border-[#111827] focus:bg-[#FFFFFF] focus:outline-none rounded-[6px] pr-10 pl-4 text-sm text-left text-[#111827] placeholder:text-[#9CA3AF] transition-colors"
                   />
                 </div>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <label
+                  htmlFor="remember-me"
+                  className="inline-flex items-center gap-2.5 cursor-pointer select-none"
+                >
+                  <input
+                    id="remember-me"
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="w-4 h-4 rounded-[4px] border border-[#D1D5DB] accent-[#111827] cursor-pointer"
+                  />
+                  <span className="text-xs font-semibold text-[#111827]">تذكرني</span>
+                </label>
               </div>
 
               {displayError && (

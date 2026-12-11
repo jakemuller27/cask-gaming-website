@@ -26,7 +26,7 @@ export function ShiftSection({ shifts, isLoading, error }: ShiftSectionProps) {
   if (isLoading) {
     return (
       <section aria-label="الورديات" className="space-y-4">
-        <div className="slanted-shift-bar h-24 bg-[#E5E7EB] animate-pulse" />
+        <div className="slanted-shift-bar h-14 bg-[#E5E7EB] animate-pulse" />
         <div className="h-56 rounded-[6px] bg-[#E5E7EB] animate-pulse" />
       </section>
     );
@@ -49,41 +49,41 @@ export function ShiftSection({ shifts, isLoading, error }: ShiftSectionProps) {
         </div>
       )}
 
-      {/* Style 4 Diagonal Slanted Current Shift Bar */}
-      <div className="slanted-shift-bar bg-[#111827] text-[#FFFFFF] py-[16px] px-[22px]">
+      {/* Style 4 Diagonal Slanted Current Shift Ribbon Bar */}
+      <div className="slanted-shift-bar bg-[#111827] text-[#FFFFFF] py-[14px] px-[28px]">
         {currentShift ? (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <UserCheck className="w-5 h-5 text-[#22C55E] shrink-0 mt-1" />
-              <div>
-                <p className="text-[12px] font-semibold text-[#9CA3AF]">
-                  الموظف المستلم الوردية توا
-                </p>
-                <p className="mt-0.5 text-lg font-bold text-[#FFFFFF] leading-[1.2]">
-                  {sanitizeEmployeeName(currentShift.employee_name) || '—'}
-                </p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#D1D5DB]">
-                  <span>بداية الوردية: {formatDateTime(currentShift.start_time)}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="text-[#22C55E] font-bold">
-                    {sanitizeText(currentShift.status, 40) || 'شغال توا'}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="sm:text-left border-t sm:border-t-0 pt-3 sm:pt-0 border-[#1F2937]">
-              <p className="text-[12px] font-semibold text-[#9CA3AF]">ساعات الشغل</p>
-              <p
-                dir="ltr"
-                className="mt-0.5 text-[26px] font-extrabold text-[#FFFFFF] leading-[1.2] tabular-nums"
-              >
-                {calculateShiftHours(currentShift.start_time, null, nowMs)}
-              </p>
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9CA3AF]">
+              <UserCheck className="w-4 h-4 text-[#22C55E] shrink-0" />
+              <span>الوردية الحالية</span>
+            </span>
+            <span aria-hidden="true" className="text-[#4B5563]">
+              •
+            </span>
+            <span className="text-sm sm:text-base font-bold text-[#FFFFFF]">
+              {sanitizeEmployeeName(currentShift.employee_name) || '—'}
+            </span>
+            <span className="text-xs sm:text-sm font-bold text-[#22C55E]">
+              {sanitizeText(currentShift.status, 40) || 'شغال توا'}
+            </span>
+            <span aria-hidden="true" className="text-[#4B5563]">
+              •
+            </span>
+            <span dir="ltr" className="text-xs font-medium text-[#D1D5DB] tabular-nums">
+              {formatDateTime(currentShift.start_time)}
+            </span>
+            <span aria-hidden="true" className="text-[#4B5563]">
+              •
+            </span>
+            <span
+              dir="ltr"
+              className="text-base sm:text-lg font-extrabold text-[#FFFFFF] leading-[1.2] tabular-nums"
+            >
+              {calculateShiftHours(currentShift.start_time, null, nowMs)}
+            </span>
           </div>
         ) : (
-          <div className="flex items-center gap-3 text-sm text-[#E5E7EB] py-1">
+          <div className="flex items-center justify-center gap-2.5 text-sm text-[#E5E7EB]">
             <Clock className="w-4 h-4 text-[#F59E0B] shrink-0" />
             <span>ما فيش موظف مسجل دخول في وردية مفتوحة توا.</span>
           </div>

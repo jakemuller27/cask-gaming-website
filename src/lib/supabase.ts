@@ -17,6 +17,8 @@ export const supabaseConfigError: string | null = rawConfigError ?? null;
 
 export const STORAGE_STORE_NAME_KEY = 'store_name';
 export const STORAGE_LICENSE_KEY = 'license_key';
+export const STORAGE_REMEMBER_ME_KEY = 'remember_me';
+export const STORAGE_REMEMBERED_STORE_KEY = 'remembered_store_name';
 
 export function saveStoreCredentials(storeName: string, licenseKey: string): void {
   const cleanStore = sanitizeStoreName(storeName);
@@ -39,6 +41,35 @@ export function loadSavedStoreCredentials(): { storeName: string; licenseKey: st
     return { storeName, licenseKey };
   } catch {
     return null;
+  }
+}
+
+export function saveRememberMePreference(remember: boolean, storeName?: string): void {
+  try {
+    if (remember) {
+      localStorage.setItem(STORAGE_REMEMBER_ME_KEY, '1');
+      const cleanStore = sanitizeStoreName(storeName);
+      if (cleanStore) {
+        localStorage.setItem(STORAGE_REMEMBERED_STORE_KEY, cleanStore);
+      }
+    } else {
+      localStorage.removeItem(STORAGE_REMEMBER_ME_KEY);
+      localStorage.removeItem(STORAGE_REMEMBERED_STORE_KEY);
+    }
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
+
+export function loadRememberMePreference(): { rememberMe: boolean; rememberedStoreName: string } {
+  try {
+    const rememberMe = localStorage.getItem(STORAGE_REMEMBER_ME_KEY) === '1';
+    const rememberedStoreName = rememberMe
+      ? sanitizeStoreName(localStorage.getItem(STORAGE_REMEMBERED_STORE_KEY))
+      : '';
+    return { rememberMe, rememberedStoreName };
+  } catch {
+    return { rememberMe: false, rememberedStoreName: '' };
   }
 }
 

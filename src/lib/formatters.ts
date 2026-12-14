@@ -194,14 +194,29 @@ export function computeDeviceSessionMetrics(
   };
 }
 
-export function isTodayLocal(iso: string | null | undefined): boolean {
-  if (!iso) return false;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return false;
+export function extractSqlDate(ts: string | null | undefined): string | null {
+  if (!ts) return null;
+  const trimmed = String(ts).trim();
+  const match = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (match) return match[1];
+  const d = new Date(trimmed);
+  if (Number.isNaN(d.getTime())) return null;
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+export function getCurrentSqlDate(): string {
   const now = new Date();
-  return (
-    d.getFullYear() === now.getFullYear() &&
-    d.getMonth() === now.getMonth() &&
-    d.getDate() === now.getDate()
-  );
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+export function isTodayLocal(iso: string | null | undefined): boolean {
+  const rowDate = extractSqlDate(iso);
+  if (!rowDate) return false;
+  return rowDate === getCurrentSqlDate();
 }

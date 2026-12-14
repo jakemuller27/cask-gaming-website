@@ -89,9 +89,9 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
           supabase
             .from('sales')
             .select('*')
-            .eq('store_name', storeName)
+            .ilike('store_name', `%${escapedStorePattern}%`)
             .order('created_at', { ascending: false })
-            .limit(200),
+            .range(0, 999),
           supabase
             .from('invoices')
             .select('*')
@@ -161,7 +161,31 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
           }
         } else {
           setSalesError(null);
-          setSales(Array.isArray(salesRes.data) ? (salesRes.data as SaleRecord[]) : []);
+          let allSalesRows: SaleRecord[] = Array.isArray(salesRes.data)
+            ? (salesRes.data as SaleRecord[])
+            : [];
+
+          // Paginate if store has >= 1000 sales rows so SUM(total) is exact
+          let offset = 1000;
+          while (allSalesRows.length === offset && offset < 5000) {
+            const nextPage = await supabase
+              .from('sales')
+              .select('*')
+              .ilike('store_name', `%${escapedStorePattern}%`)
+              .order('created_at', { ascending: false })
+              .range(offset, offset + 999);
+            if (nextPage.error || !Array.isArray(nextPage.data) || nextPage.data.length === 0) {
+              break;
+            }
+            allSalesRows = allSalesRows.concat(nextPage.data as SaleRecord[]);
+            offset += 1000;
+          }
+
+          setSales(
+            allSalesRows.filter(
+              (row) => String(row.store_name ?? '').trim().toLowerCase() === normalizedStore
+            )
+          );
         }
 
         if (invoicesRes.error) {

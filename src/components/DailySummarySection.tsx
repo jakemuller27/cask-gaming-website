@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { SaleRecord } from '../types/dashboard';
 import { formatCurrency, isTodayLocal } from '../lib/formatters';
 
@@ -7,70 +7,164 @@ interface DailySummarySectionProps {
   isLoading: boolean;
 }
 
-const DEVICE_TYPES: Array<{ key: string; label: string }> = [
-  { key: 'PS5', label: 'بلاي ستيشن 5' },
-  { key: 'PC', label: 'كمبيوتر PC' },
-  { key: 'Pool', label: 'بلياردو' },
-  { key: 'Air Hockey', label: 'إير هوكي' },
-  { key: 'Table Tennis', label: 'تنس طاولة' },
+const DEFAULT_DEVICE_TYPES: string[] = [
+  'بلايستيشن 5',
+  'بلياردو / سنوكر',
+  'كمبيوتر PC',
+  'إير هوكي',
+  'تنس طاولة',
 ];
 
-function normalizeDeviceType(raw: string | null | undefined): string | null {
+function normalizeDeviceType(
+  deviceType: string | null | undefined,
+  saleType: string | null | undefined
+): string | null {
+  const dev = typeof deviceType === 'string' ? deviceType.trim() : '';
+  const typ = typeof saleType === 'string' ? saleType.trim() : '';
+  const raw = dev || typ;
   if (!raw) return null;
-  const cleaned = raw.trim().toLowerCase().replace(/[_-]+/g, ' ');
-  if (cleaned === 'ps5' || cleaned === 'playstation 5' || cleaned === 'بلاي ستيشن 5') return 'PS5';
-  if (cleaned === 'pc' || cleaned === 'computer' || cleaned === 'كمبيوتر') return 'PC';
-  if (cleaned === 'pool' || cleaned === 'billiards' || cleaned === 'بلياردو') return 'Pool';
-  if (cleaned === 'air hockey' || cleaned === 'airhockey' || cleaned === 'إير هوكي') {
-    return 'Air Hockey';
+
+  const cleaned = raw.toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+  if (
+    cleaned === 'ps4' ||
+    cleaned === 'playstation 4' ||
+    cleaned === 'بلايستيشن 4' ||
+    cleaned === 'بلاي ستيشن 4'
+  ) {
+    return 'بلايستيشن 4';
   }
-  if (cleaned === 'table tennis' || cleaned === 'ping pong' || cleaned === 'تنس طاولة') {
-    return 'Table Tennis';
+
+  if (
+    cleaned === 'ps5' ||
+    cleaned === 'playstation' ||
+    cleaned === 'playstation 5' ||
+    cleaned === 'بلايستيشن 5' ||
+    cleaned === 'بلاي ستيشن 5' ||
+    cleaned === 'بلايستيشن' ||
+    cleaned === 'بلاي ستيشن' ||
+    cleaned.includes('ps5') ||
+    cleaned.includes('playstation') ||
+    cleaned.includes('بلايستيشن') ||
+    cleaned.includes('بلاي ستيشن')
+  ) {
+    return 'بلايستيشن 5';
   }
-  return raw.trim();
+
+  if (
+    cleaned.includes('pool') ||
+    cleaned.includes('billiard') ||
+    cleaned.includes('snooker') ||
+    cleaned.includes('بلياردو') ||
+    cleaned.includes('سنوكر')
+  ) {
+    return 'بلياردو / سنوكر';
+  }
+
+  if (
+    cleaned === 'pc' ||
+    cleaned === 'computer' ||
+    cleaned === 'gaming pc' ||
+    cleaned === 'كمبيوتر' ||
+    cleaned === 'كمبيوتر pc' ||
+    cleaned.includes('كمبيوتر')
+  ) {
+    return 'كمبيوتر PC';
+  }
+
+  if (cleaned.includes('hockey') || cleaned.includes('هوكي')) {
+    return 'إير هوكي';
+  }
+
+  if (cleaned.includes('tennis') || cleaned.includes('ping') || cleaned.includes('تنس')) {
+    return 'تنس طاولة';
+  }
+
+  if (
+    cleaned === 'canteen' ||
+    cleaned === 'cafeteria' ||
+    cleaned === 'buffet' ||
+    cleaned === 'كانتين' ||
+    cleaned === 'بوفية' ||
+    cleaned === 'مقصف'
+  ) {
+    return 'canteen';
+  }
+
+  // Keep Arabic as is; normalize pure ASCII to lowercase trimmed
+  return /[\u0600-\u06FF]/.test(raw) ? raw.trim() : cleaned;
 }
 
 export function DailySummarySection({ sales, isLoading }: DailySummarySectionProps) {
+  const [breakdownScope, setBreakdownScope] = useState<'all' | 'today'>('all');
+
   const summary = useMemo(() => {
-    const todaySales = sales.filter((sale) => isTodayLocal(sale.created_at));
+    const todayCompletedSales = sales.filter((sale) => {
+      const amt = Number(sale.total);
+      return Number.isFinite(amt) && amt > 0 && isTodayLocal(sale.created_at);
+    });
 
     let totalToday = 0;
     let gamesTotal = 0;
     let productsTotal = 0;
 
-    const byDeviceType: Record<string, number> = {
-      PS5: 0,
-      PC: 0,
-      Pool: 0,
-      'Air Hockey': 0,
-      'Table Tennis': 0,
-    };
-
-    for (const sale of todaySales) {
-      const amount = Number(sale.total) || 0;
+    for (const sale of todayCompletedSales) {
+      const amount = Number(sale.total);
       totalToday += amount;
 
-      const saleType = String(sale.type || '').toLowerCase();
-      if (saleType === 'game') {
-        gamesTotal += amount;
-      } else if (saleType === 'product' || saleType === 'food') {
+      const saleType = String(sale.type || '').trim().toLowerCase();
+      const norm = normalizeDeviceType(sale.device_type, sale.type);
+      if (saleType === 'product' || saleType === 'food' || norm === 'canteen') {
         productsTotal += amount;
-      }
-
-      const normalizedDevice = normalizeDeviceType(sale.device_type);
-      if (normalizedDevice && normalizedDevice in byDeviceType) {
-        byDeviceType[normalizedDevice] += amount;
+      } else {
+        gamesTotal += amount;
       }
     }
+
+    const breakdownSource =
+      breakdownScope === 'today'
+        ? todayCompletedSales
+        : sales.filter((sale) => {
+            const amt = Number(sale.total);
+            return Number.isFinite(amt) && amt > 0;
+          });
+
+    const statsMap = new Map<string, { total: number; count: number }>();
+    for (const key of DEFAULT_DEVICE_TYPES) {
+      statsMap.set(key, { total: 0, count: 0 });
+    }
+
+    let breakdownGrandTotal = 0;
+
+    for (const sale of breakdownSource) {
+      const amount = Number(sale.total);
+      if (!Number.isFinite(amount) || amount <= 0) continue;
+
+      breakdownGrandTotal += amount;
+      const groupKey = normalizeDeviceType(sale.device_type, sale.type) || 'أخرى';
+      const current = statsMap.get(groupKey) ?? { total: 0, count: 0 };
+      statsMap.set(groupKey, {
+        total: current.total + amount,
+        count: current.count + 1,
+      });
+    }
+
+    const deviceRows = Array.from(statsMap.entries()).map(([label, stats]) => ({
+      label,
+      total: stats.total,
+      count: stats.count,
+    }));
 
     return {
       totalToday,
       gamesTotal,
       productsTotal,
-      todayCount: todaySales.length,
-      byDeviceType,
+      todayCount: todayCompletedSales.length,
+      breakdownCount: breakdownSource.length,
+      breakdownGrandTotal,
+      deviceRows,
     };
-  }, [sales]);
+  }, [sales, breakdownScope]);
 
   if (isLoading) {
     return (
@@ -97,7 +191,7 @@ export function DailySummarySection({ sales, isLoading }: DailySummarySectionPro
         </span>
       </div>
 
-      {/* Style 4 Diagonal Slanted Panels (exact silhouette & centered HUD typography) */}
+      {/* Style 4 Diagonal Slanted Panels */}
       <div className="flex flex-col gap-[4px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[21px]">
         <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#111827] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
           <p className="text-[12px] font-semibold text-[#9CA3AF]">إجمالي اليوم</p>
@@ -130,33 +224,70 @@ export function DailySummarySection({ sales, isLoading }: DailySummarySectionPro
         </div>
       </div>
 
-      {/* Breakdown by device_type */}
+      {/* Breakdown by normalized device_type from sales (SUM(total) & COUNT(*) FILTER (WHERE total > 0)) */}
       <div className="rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5">
-        <div className="flex items-baseline justify-between gap-2 pb-3 mb-4 border-b border-[#E5E7EB]">
-          <h3 className="text-sm font-bold text-[#111827] leading-[1.2]">
-            تفصيل الدخل حسب نوع الجهاز
-          </h3>
-          <span className="text-xs font-medium text-[#6B7280]">حساب اليوم</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-[#E5E7EB]">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827] leading-[1.2]">
+              تفصيل الدخل حسب نوع الجهاز
+            </h3>
+            <p className="text-xs font-medium text-[#6B7280] tabular-nums mt-0.5">
+              {summary.breakdownCount} عملية مكتملة
+            </p>
+          </div>
+
+          <div className="inline-flex items-center gap-1 p-1 rounded-[6px] bg-[#F9FAFB] border border-[#E5E7EB]">
+            <button
+              type="button"
+              onClick={() => setBreakdownScope('all')}
+              className={`px-3 py-1 text-xs font-semibold rounded-[4px] transition-colors cursor-pointer ${
+                breakdownScope === 'all'
+                  ? 'bg-[#111827] text-[#FFFFFF]'
+                  : 'text-[#4B5563] hover:text-[#111827]'
+              }`}
+            >
+              الكل
+            </button>
+            <button
+              type="button"
+              onClick={() => setBreakdownScope('today')}
+              className={`px-3 py-1 text-xs font-semibold rounded-[4px] transition-colors cursor-pointer ${
+                breakdownScope === 'today'
+                  ? 'bg-[#111827] text-[#FFFFFF]'
+                  : 'text-[#4B5563] hover:text-[#111827]'
+              }`}
+            >
+              اليوم
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-          {DEVICE_TYPES.map((item) => {
-            const amount = summary.byDeviceType[item.key] ?? 0;
+          {summary.deviceRows.map((item) => {
             const sharePercent =
-              summary.totalToday > 0 ? Math.min(100, (amount / summary.totalToday) * 100) : 0;
+              summary.breakdownGrandTotal > 0
+                ? Math.min(100, (item.total / summary.breakdownGrandTotal) * 100)
+                : 0;
 
             return (
               <div
-                key={item.key}
+                key={item.label}
                 className="flex flex-col justify-between pb-3 sm:pb-0 border-b sm:border-b-0 border-[#E5E7EB] last:border-b-0"
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#4B5563]">{item.label}</span>
+                  <div className="min-w-0">
+                    <span className="text-xs font-semibold text-[#111827] block truncate">
+                      {item.label}
+                    </span>
+                    <span className="text-[11px] font-medium text-[#6B7280] tabular-nums">
+                      {item.count} عملية
+                    </span>
+                  </div>
                   <span
                     dir="ltr"
-                    className="text-sm font-bold text-[#111827] tabular-nums"
+                    className="text-sm font-bold text-[#111827] tabular-nums shrink-0"
                   >
-                    {formatCurrency(amount)}
+                    {formatCurrency(item.total)}
                   </span>
                 </div>
                 <div className="mt-2.5 h-1.5 w-full bg-[#F3F4F6] overflow-hidden">

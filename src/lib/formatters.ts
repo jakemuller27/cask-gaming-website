@@ -17,6 +17,21 @@ export function formatTimeOnly(iso: string | null | undefined): string {
   return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 }
 
+export function formatTimeHHMM(iso: string | null | undefined): string {
+  if (!iso) return '--:--';
+  const trimmed = String(iso).trim();
+  if (!trimmed) return '--:--';
+  const timeOnlyMatch = trimmed.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if (timeOnlyMatch) {
+    return `${timeOnlyMatch[1].padStart(2, '0')}:${timeOnlyMatch[2]}`;
+  }
+  const date = new Date(trimmed);
+  if (Number.isNaN(date.getTime())) return trimmed;
+  const hh = String(date.getHours()).padStart(2, '0');
+  const mm = String(date.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
 export function formatDateTime(iso: string | null | undefined): string {
   if (!iso) return '—';
   const date = new Date(iso);

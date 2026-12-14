@@ -70,13 +70,17 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
       else if (mode === 'initial') setIsLoading(true);
 
       try {
+        const normalizedStore = storeName.trim().toLowerCase();
+        const escapedStorePattern = storeName.trim().replace(/[\\%_]/g, (ch) => `\\${ch}`);
+
         const [shiftsRes, devicesRes, salesRes, invoicesRes] = await Promise.all([
           supabase
             .from('shifts')
             .select('*')
-            .eq('store_name', storeName)
-            .order('start_time', { ascending: false })
-            .limit(50),
+            .ilike('store_name', `%${escapedStorePattern}%`)
+            .order('start_time', { ascending: false, nullsFirst: false })
+            .order('start_at', { ascending: false, nullsFirst: false })
+            .limit(100),
           supabase
             .from('live_devices')
             .select('*')
@@ -96,16 +100,43 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
             .limit(100),
         ]);
 
+        const sortShiftsByStart = (rows: ShiftRecord[]): ShiftRecord[] =>
+          rows
+            .filter(
+              (row) => String(row.store_name ?? '').trim().toLowerCase() === normalizedStore
+            )
+            .sort((a, b) => {
+              const aRaw = (a.start_time && a.start_time.trim()) || (a.start_at && a.start_at.trim()) || '';
+              const bRaw = (b.start_time && b.start_time.trim()) || (b.start_at && b.start_at.trim()) || '';
+              const aMs = aRaw ? new Date(aRaw).getTime() : 0;
+              const bMs = bRaw ? new Date(bRaw).getTime() : 0;
+              return (Number.isNaN(bMs) ? 0 : bMs) - (Number.isNaN(aMs) ? 0 : aMs);
+            });
+
         if (shiftsRes.error) {
           if (isMissingColumnError(shiftsRes.error)) {
-            setShiftsError(null);
-            setShifts([]);
+            const fallbackShiftsRes = await supabase
+              .from('shifts')
+              .select('*')
+              .ilike('store_name', `%${escapedStorePattern}%`)
+              .limit(100);
+            if (!fallbackShiftsRes.error && Array.isArray(fallbackShiftsRes.data)) {
+              setShiftsError(null);
+              setShifts(sortShiftsByStart(fallbackShiftsRes.data as ShiftRecord[]));
+            } else {
+              setShiftsError(null);
+              setShifts([]);
+            }
           } else {
             setShiftsError(shiftsRes.error.message);
           }
         } else {
           setShiftsError(null);
-          setShifts(Array.isArray(shiftsRes.data) ? (shiftsRes.data as ShiftRecord[]) : []);
+          setShifts(
+            Array.isArray(shiftsRes.data)
+              ? sortShiftsByStart(shiftsRes.data as ShiftRecord[])
+              : []
+          );
         }
 
         if (devicesRes.error) {

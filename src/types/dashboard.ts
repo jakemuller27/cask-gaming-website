@@ -24,10 +24,12 @@ export interface LoginCheckResult {
 
 export interface ShiftRecord {
   store_name: string;
-  employee_name: string;
-  start_time: string;
+  employee_name: string | null;
+  start_time: string | null;
   end_time: string | null;
-  status: string;
+  start_at?: string | null;
+  end_at?: string | null;
+  status?: string | null;
 }
 
 export type DeviceType = 'PS5' | 'PC' | 'Pool' | 'Air Hockey' | 'Table Tennis' | string;

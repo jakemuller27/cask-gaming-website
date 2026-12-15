@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import type { SaleRecord } from '../types/dashboard';
-import { formatCurrency, isTodayLocal } from '../lib/formatters';
+import { formatCurrency } from '../lib/formatters';
+import type { ActiveShiftWindow } from '../lib/shiftWindow';
 
 interface DailySummarySectionProps {
   sales: SaleRecord[];
+  shiftWindow: ActiveShiftWindow;
   isLoading: boolean;
 }
 
@@ -91,57 +93,42 @@ function normalizeDeviceType(
     return 'canteen';
   }
 
-  // Keep Arabic as is; normalize pure ASCII to lowercase trimmed
   return /[\u0600-\u06FF]/.test(raw) ? raw.trim() : cleaned;
 }
 
-export function DailySummarySection({ sales, isLoading }: DailySummarySectionProps) {
-  const [breakdownScope, setBreakdownScope] = useState<'all' | 'today'>('all');
-
+export function DailySummarySection({
+  sales,
+  shiftWindow,
+  isLoading,
+}: DailySummarySectionProps) {
   const summary = useMemo(() => {
-    const todayCompletedSales = sales.filter((sale) => {
+    const completedShiftSales = sales.filter((sale) => {
       const amt = Number(sale.total);
-      return Number.isFinite(amt) && amt > 0 && isTodayLocal(sale.created_at);
+      return Number.isFinite(amt) && amt > 0;
     });
 
-    let totalToday = 0;
+    let totalShift = 0;
     let gamesTotal = 0;
     let productsTotal = 0;
-
-    for (const sale of todayCompletedSales) {
-      const amount = Number(sale.total);
-      totalToday += amount;
-
-      const saleType = String(sale.type || '').trim().toLowerCase();
-      const norm = normalizeDeviceType(sale.device_type, sale.type);
-      if (saleType === 'product' || saleType === 'food' || norm === 'canteen') {
-        productsTotal += amount;
-      } else {
-        gamesTotal += amount;
-      }
-    }
-
-    const breakdownSource =
-      breakdownScope === 'today'
-        ? todayCompletedSales
-        : sales.filter((sale) => {
-            const amt = Number(sale.total);
-            return Number.isFinite(amt) && amt > 0;
-          });
 
     const statsMap = new Map<string, { total: number; count: number }>();
     for (const key of DEFAULT_DEVICE_TYPES) {
       statsMap.set(key, { total: 0, count: 0 });
     }
 
-    let breakdownGrandTotal = 0;
-
-    for (const sale of breakdownSource) {
+    for (const sale of completedShiftSales) {
       const amount = Number(sale.total);
-      if (!Number.isFinite(amount) || amount <= 0) continue;
+      totalShift += amount;
 
-      breakdownGrandTotal += amount;
+      const saleType = String(sale.type || '').trim().toLowerCase();
       const groupKey = normalizeDeviceType(sale.device_type, sale.type) || 'أخرى';
+
+      if (saleType === 'product' || saleType === 'food' || groupKey === 'canteen') {
+        productsTotal += amount;
+      } else {
+        gamesTotal += amount;
+      }
+
       const current = statsMap.get(groupKey) ?? { total: 0, count: 0 };
       statsMap.set(groupKey, {
         total: current.total + amount,
@@ -156,19 +143,17 @@ export function DailySummarySection({ sales, isLoading }: DailySummarySectionPro
     }));
 
     return {
-      totalToday,
+      totalShift,
       gamesTotal,
       productsTotal,
-      todayCount: todayCompletedSales.length,
-      breakdownCount: breakdownSource.length,
-      breakdownGrandTotal,
+      shiftCount: completedShiftSales.length,
       deviceRows,
     };
-  }, [sales, breakdownScope]);
+  }, [sales]);
 
   if (isLoading) {
     return (
-      <section aria-label="ملخص اليوم" className="space-y-4">
+      <section aria-label="ملخص الوردية" className="space-y-4">
         <div className="flex flex-col gap-[4px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[21px]">
           {[1, 2, 3].map((idx) => (
             <div
@@ -182,24 +167,30 @@ export function DailySummarySection({ sales, isLoading }: DailySummarySectionPro
     );
   }
 
+  const scopeBadge = shiftWindow.isOpen
+    ? 'الوردية الحالية'
+    : shiftWindow.shift
+      ? 'آخر وردية مغلقة'
+      : 'لا توجد ورديات';
+
   return (
-    <section aria-label="ملخص اليوم" className="space-y-4">
+    <section aria-label="ملخص الوردية" className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-bold text-[#111827] leading-[1.2]">ملخص دخل اليوم</h2>
+        <h2 className="text-xl font-bold text-[#111827] leading-[1.2]">ملخص دخل الوردية</h2>
         <span className="text-xs font-medium text-[#6B7280] tabular-nums">
-          اليوم · {summary.todayCount} عملية بيع
+          {scopeBadge} · {summary.shiftCount} عملية بيع
         </span>
       </div>
 
       {/* Style 4 Diagonal Slanted Panels */}
       <div className="flex flex-col gap-[4px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[21px]">
         <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#111827] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
-          <p className="text-[12px] font-semibold text-[#9CA3AF]">إجمالي اليوم</p>
+          <p className="text-[12px] font-semibold text-[#9CA3AF]">إجمالي الوردية</p>
           <p
             dir="ltr"
             className="mt-1 text-[26px] font-extrabold text-[#FFFFFF] leading-[1.2] tabular-nums"
           >
-            {formatCurrency(summary.totalToday)}
+            {formatCurrency(summary.totalShift)}
           </p>
         </div>
 
@@ -224,7 +215,7 @@ export function DailySummarySection({ sales, isLoading }: DailySummarySectionPro
         </div>
       </div>
 
-      {/* Breakdown by normalized device_type from sales (SUM(total) & COUNT(*) FILTER (WHERE total > 0)) */}
+      {/* Breakdown by normalized device_type within this shift window */}
       <div className="rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-[#E5E7EB]">
           <div>
@@ -232,41 +223,17 @@ export function DailySummarySection({ sales, isLoading }: DailySummarySectionPro
               تفصيل الدخل حسب نوع الجهاز
             </h3>
             <p className="text-xs font-medium text-[#6B7280] tabular-nums mt-0.5">
-              {summary.breakdownCount} عملية مكتملة
+              {summary.shiftCount} عملية مكتملة في {scopeBadge}
             </p>
           </div>
-
-          <div className="inline-flex items-center gap-1 p-1 rounded-[6px] bg-[#F9FAFB] border border-[#E5E7EB]">
-            <button
-              type="button"
-              onClick={() => setBreakdownScope('all')}
-              className={`px-3 py-1 text-xs font-semibold rounded-[4px] transition-colors cursor-pointer ${
-                breakdownScope === 'all'
-                  ? 'bg-[#111827] text-[#FFFFFF]'
-                  : 'text-[#4B5563] hover:text-[#111827]'
-              }`}
-            >
-              الكل
-            </button>
-            <button
-              type="button"
-              onClick={() => setBreakdownScope('today')}
-              className={`px-3 py-1 text-xs font-semibold rounded-[4px] transition-colors cursor-pointer ${
-                breakdownScope === 'today'
-                  ? 'bg-[#111827] text-[#FFFFFF]'
-                  : 'text-[#4B5563] hover:text-[#111827]'
-              }`}
-            >
-              اليوم
-            </button>
-          </div>
+          <span className="text-xs font-medium text-[#6B7280]">{scopeBadge}</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {summary.deviceRows.map((item) => {
             const sharePercent =
-              summary.breakdownGrandTotal > 0
-                ? Math.min(100, (item.total / summary.breakdownGrandTotal) * 100)
+              summary.totalShift > 0
+                ? Math.min(100, (item.total / summary.totalShift) * 100)
                 : 0;
 
             return (

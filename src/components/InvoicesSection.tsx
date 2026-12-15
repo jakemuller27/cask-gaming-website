@@ -86,7 +86,7 @@ export function InvoicesSection({
         <div>
           <h2 className="text-xl font-bold text-[#111827] leading-[1.2]">الفواتير</h2>
           <p className="text-xs font-medium text-[#6B7280] tabular-nums mt-0.5">
-            إيصالات PDF جاهزة للتحميل والمشاركة · {filteredInvoices.length} فاتورة
+            إيصالات PDF جاهزة للتحميل والمشاركة · {filteredInvoices.length} فاتورة في الوردية
           </p>
         </div>
 
@@ -129,7 +129,7 @@ export function InvoicesSection({
             <FileText className="w-6 h-6 text-[#9CA3AF] mx-auto mb-2" />
             <p className="text-sm text-[#6B7280]">
               {invoices.length === 0
-                ? 'ما فيش فواتير مسجلة للمحل هذا توا.'
+                ? 'ما فيش فواتير مسجلة في الوردية هذه توا.'
                 : 'ما فيش فواتير مطابقة للبحث.'}
             </p>
           </div>

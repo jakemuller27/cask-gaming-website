@@ -17,6 +17,17 @@ export function formatTimeOnly(iso: string | null | undefined): string {
   return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 }
 
+export function parseTimestampMs(iso: string | null | undefined): number | null {
+  if (!iso) return null;
+  const trimmed = String(iso).trim();
+  if (!trimmed) return null;
+  const normalized = /^\d{4}-\d{2}-\d{2} /.test(trimmed)
+    ? trimmed.replace(' ', 'T')
+    : trimmed;
+  const ms = new Date(normalized).getTime();
+  return Number.isNaN(ms) ? null : ms;
+}
+
 export function formatTimeHHMM(iso: string | null | undefined): string {
   if (!iso) return '--:--';
   const trimmed = String(iso).trim();
@@ -25,11 +36,39 @@ export function formatTimeHHMM(iso: string | null | undefined): string {
   if (timeOnlyMatch) {
     return `${timeOnlyMatch[1].padStart(2, '0')}:${timeOnlyMatch[2]}`;
   }
-  const date = new Date(trimmed);
+  const wallClockMatch = trimmed.match(/^\d{4}-\d{2}-\d{2}[T ](\d{2}):(\d{2})/);
+  if (wallClockMatch && !/[Zz]|[+-]\d{2}:?\d{2}$/.test(trimmed)) {
+    return `${wallClockMatch[1]}:${wallClockMatch[2]}`;
+  }
+  const normalized = /^\d{4}-\d{2}-\d{2} /.test(trimmed)
+    ? trimmed.replace(' ', 'T')
+    : trimmed;
+  const date = new Date(normalized);
   if (Number.isNaN(date.getTime())) return trimmed;
   const hh = String(date.getHours()).padStart(2, '0');
   const mm = String(date.getMinutes()).padStart(2, '0');
   return `${hh}:${mm}`;
+}
+
+export function formatDayMonthHHMM(iso: string | null | undefined): string {
+  if (!iso) return '--/-- --:--';
+  const trimmed = String(iso).trim();
+  if (!trimmed) return '--/-- --:--';
+  const wallClockMatch = trimmed.match(/^\d{4}-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+  if (wallClockMatch && !/[Zz]|[+-]\d{2}:?\d{2}$/.test(trimmed)) {
+    const [, month, day, hh, mm] = wallClockMatch;
+    return `${day}/${month} ${hh}:${mm}`;
+  }
+  const normalized = /^\d{4}-\d{2}-\d{2} /.test(trimmed)
+    ? trimmed.replace(' ', 'T')
+    : trimmed;
+  const date = new Date(normalized);
+  if (Number.isNaN(date.getTime())) return trimmed;
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const hh = String(date.getHours()).padStart(2, '0');
+  const mm = String(date.getMinutes()).padStart(2, '0');
+  return `${day}/${month} ${hh}:${mm}`;
 }
 
 export function formatDateTime(iso: string | null | undefined): string {
@@ -60,10 +99,9 @@ export function calculateShiftHours(
   endIso: string | null | undefined,
   nowMs: number = Date.now()
 ): string {
-  if (!startIso) return '0.00 س';
-  const start = new Date(startIso).getTime();
-  const end = endIso ? new Date(endIso).getTime() : nowMs;
-  if (Number.isNaN(start) || Number.isNaN(end) || end < start) return '0.00 س';
+  const start = parseTimestampMs(startIso);
+  const end = endIso ? parseTimestampMs(endIso) : nowMs;
+  if (start === null || end === null || end < start) return '0.00 س';
   const hours = (end - start) / (1000 * 60 * 60);
   return `${hours.toFixed(2)} س`;
 }

@@ -1,7 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LogOut, RefreshCw, WifiOff } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { extractSqlDate, parseTimestampMs } from '../lib/formatters';
 import { sanitizeSafeUrl, sanitizeStoreName } from '../lib/sanitize';
+import {
+  isWithinShiftWindow,
+  resolveShiftWindow,
+} from '../lib/shiftWindow';
 import type {
   InvoiceRecord,
   LiveDevice,
@@ -45,6 +50,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
   const [invoices, setInvoices] = useState<InvoiceRecord[]>([]);
 
   const [lastDeviceSyncAt, setLastDeviceSyncAt] = useState<number>(() => Date.now());
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [consecutiveFailures, setConsecutiveFailures] = useState(0);
@@ -170,7 +176,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
               .select('*')
               .eq('store_name', storeName)
               .order('created_at', { ascending: false })
-              .limit(100)
+              .limit(500)
               .abortSignal(controller.signal)
           ),
         ]);
@@ -188,9 +194,9 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
             .sort((a, b) => {
               const aRaw = (a.start_time && a.start_time.trim()) || (a.start_at && a.start_at.trim()) || '';
               const bRaw = (b.start_time && b.start_time.trim()) || (b.start_at && b.start_at.trim()) || '';
-              const aMs = aRaw ? new Date(aRaw).getTime() : 0;
-              const bMs = bRaw ? new Date(bRaw).getTime() : 0;
-              return (Number.isNaN(bMs) ? 0 : bMs) - (Number.isNaN(aMs) ? 0 : aMs);
+              const aMs = parseTimestampMs(aRaw) ?? 0;
+              const bMs = parseTimestampMs(bRaw) ?? 0;
+              return bMs - aMs;
             });
 
         // Shifts: only update on success or missing column; NEVER clear last good data on fetch error
@@ -500,6 +506,43 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
     };
   }, [storeName, scheduleCoalescedRefresh]);
 
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const shiftWindow = useMemo(() => resolveShiftWindow(shifts, nowMs), [shifts, nowMs]);
+
+  const shiftSales = useMemo(
+    () => sales.filter((sale) => isWithinShiftWindow(sale.created_at, shiftWindow)),
+    [sales, shiftWindow]
+  );
+
+  const shiftInvoices = useMemo(
+    () => invoices.filter((inv) => isWithinShiftWindow(inv.created_at, shiftWindow)),
+    [invoices, shiftWindow]
+  );
+
+  const shiftTotal = useMemo(
+    () =>
+      shiftSales.reduce((sum, sale) => {
+        const amt = Number(sale.total);
+        return Number.isFinite(amt) && amt > 0 ? sum + amt : sum;
+      }, 0),
+    [shiftSales]
+  );
+
+  const hasNextDaySales = useMemo(() => {
+    const startDate = extractSqlDate(shiftWindow.shiftStart);
+    if (!startDate) return false;
+    return shiftSales.some((sale) => {
+      const d = extractSqlDate(sale.created_at);
+      return Boolean(d && d !== startDate);
+    });
+  }, [shiftSales, shiftWindow.shiftStart]);
+
   return (
     <div className="min-h-screen bg-[#F9FAFB] text-[#111827] overflow-x-hidden">
       {/* Solid Flat Header Bar */}
@@ -647,11 +690,22 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
         </div>
 
         {(activeTab === 'overview' || activeTab === 'shifts') && (
-          <ShiftSection shifts={shifts} isLoading={isLoading} error={null} />
+          <ShiftSection
+            shifts={shifts}
+            shiftWindow={shiftWindow}
+            shiftTotal={shiftTotal}
+            hasNextDaySales={hasNextDaySales}
+            isLoading={isLoading}
+            error={null}
+          />
         )}
 
         {(activeTab === 'overview' || activeTab === 'sales') && (
-          <DailySummarySection sales={sales} isLoading={isLoading} />
+          <DailySummarySection
+            sales={shiftSales}
+            shiftWindow={shiftWindow}
+            isLoading={isLoading}
+          />
         )}
 
         {(activeTab === 'overview' || activeTab === 'devices') && (
@@ -664,12 +718,12 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
         )}
 
         {(activeTab === 'overview' || activeTab === 'sales') && (
-          <LiveSalesSection sales={sales} isLoading={isLoading} error={null} />
+          <LiveSalesSection sales={shiftSales} isLoading={isLoading} error={null} />
         )}
 
         {(activeTab === 'overview' || activeTab === 'invoices') && (
           <InvoicesSection
-            invoices={invoices}
+            invoices={shiftInvoices}
             storeName={storeName}
             logoUrl={resolvedLogo}
             isLoading={isLoading}

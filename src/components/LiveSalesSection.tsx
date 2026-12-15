@@ -34,7 +34,7 @@ export function LiveSalesSection({ sales, isLoading, error }: LiveSalesSectionPr
           حركة المبيعات لايف
         </h2>
         <span className="text-xs font-medium text-[#6B7280] tabular-nums">
-          الأحدث فوق · {sales.length} عملية
+          الأحدث فوق · {sales.length} عملية في الوردية
         </span>
       </div>
 
@@ -48,7 +48,7 @@ export function LiveSalesSection({ sales, isLoading, error }: LiveSalesSectionPr
         {sales.length === 0 ? (
           <div className="px-5 py-12 text-center">
             <ReceiptText className="w-6 h-6 text-[#9CA3AF] mx-auto mb-2" />
-            <p className="text-sm text-[#6B7280]">ما فيش مبيعات مسجلة للمحل هذا توا.</p>
+            <p className="text-sm text-[#6B7280]">ما فيش مبيعات مسجلة في الوردية هذه توا.</p>
           </div>
         ) : (
           <>

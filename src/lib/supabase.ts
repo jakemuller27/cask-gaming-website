@@ -115,7 +115,7 @@ export async function checkStoreLogin(
   });
 
   if (error) {
-    throw new Error(error.message || 'Unable to verify store login.');
+    throw new Error('تعذر التحقق من بيانات الدخول حالياً، حاول مرة ثانية.');
   }
 
   if (!data || (Array.isArray(data) && data.length === 0)) {

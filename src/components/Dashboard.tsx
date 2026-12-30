@@ -544,9 +544,9 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
   }, [shiftSales, shiftWindow.shiftStart]);
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-[#111827] overflow-x-hidden">
-      {/* Solid Flat Header Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-[#FFFFFF]">
+    <div className="min-h-screen system-backdrop text-[#F0F9FF] overflow-x-hidden">
+      {/* Holographic Top Command Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#38BDF8]/30 bg-[#050C1F]/92 backdrop-blur-md shadow-[0_6px_24px_-12px_rgba(14,165,233,0.45)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
           {/* Zone 1: Store Logo + Name */}
           <button
@@ -558,9 +558,9 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
               src={resolvedLogo}
               alt={storeName}
               referrerPolicy="no-referrer"
-              className="w-10 h-10 rounded-[6px] object-cover bg-[#111827] border border-[#E5E7EB] shrink-0"
+              className="w-10 h-10 object-cover bg-[#050B18] border border-[#38BDF8]/45 shrink-0"
             />
-            <span className="font-bold text-base text-[#111827] truncate whitespace-nowrap">
+            <span className="font-bold text-base text-[#F0F9FF] system-title-glow truncate whitespace-nowrap">
               {storeName}
             </span>
           </button>
@@ -579,8 +579,8 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`h-full inline-flex items-center border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'text-[#111827] border-[#F59E0B] font-bold'
-                      : 'text-[#6B7280] border-transparent hover:text-[#111827]'
+                      ? 'text-[#38BDF8] border-[#38BDF8] font-bold system-title-glow'
+                      : 'text-[#94A3B8] border-transparent hover:text-[#F0F9FF]'
                   }`}
                 >
                   {tab.label}
@@ -594,9 +594,9 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
             <button
               type="button"
               onClick={onSignOut}
-              className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-[6px] border border-[#D1D5DB] bg-[#FFFFFF] hover:bg-[#111827] hover:border-[#111827] hover:text-[#FFFFFF] text-xs sm:text-sm font-semibold text-[#111827] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="system-btn-secondary inline-flex items-center gap-2 px-4 py-2 min-h-[38px] text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-4 h-4 text-[#38BDF8]" />
               <span>تسجيل خروج</span>
             </button>
           </div>
@@ -606,7 +606,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
       {/* Mobile horizontal nav strip */}
       <nav
         aria-label="أقسام الموبايل"
-        className="md:hidden border-b border-[#E5E7EB] bg-[#FFFFFF] px-4 py-2.5 overflow-x-auto flex items-center gap-2"
+        className="md:hidden border-b border-[#38BDF8]/25 bg-[#050C1F]/90 px-4 py-2.5 overflow-x-auto flex items-center gap-2"
       >
         {NAV_TABS.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -615,10 +615,10 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-1.5 min-h-[34px] rounded-[6px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`px-3.5 py-1.5 min-h-[34px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
                 isActive
-                  ? 'bg-[#111827] text-[#FFFFFF]'
-                  : 'text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6]'
+                  ? 'bg-[#0EA5E9]/25 border-[#38BDF8] text-[#F0F9FF]'
+                  : 'border-transparent text-[#94A3B8] hover:text-[#F0F9FF]'
               }`}
             >
               {tab.label}
@@ -629,15 +629,15 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
 
       {/* Main Content Workspace */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-8">
-        {/* Non-blocking yellow reconnect banner (keeps last good data on screen, never shows red error box) */}
+        {/* Non-blocking amber reconnect banner (keeps last good data on screen, never shows red error box) */}
         {consecutiveFailures > 0 && (
           <div
             role="status"
             aria-live="polite"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[#F59E0B] bg-[#FEF3C7] px-4 py-2 text-xs font-semibold text-[#92400E]"
+            className="system-window-warning flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs font-semibold text-[#FDE68A]"
           >
             <div className="inline-flex items-center gap-2">
-              <WifiOff className="w-4 h-4 text-[#D97706] shrink-0" />
+              <WifiOff className="w-4 h-4 text-[#F59E0B] shrink-0" />
               <span>
                 {consecutiveFailures >= 3
                   ? 'تأكد من النت - جارٍ المحاولة...'
@@ -650,7 +650,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
                 type="button"
                 onClick={() => void fetchAllData('manual')}
                 disabled={isRefreshing}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] bg-[#111827] hover:bg-[#1F2937] text-[#FFFFFF] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                className="system-btn-primary inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold cursor-pointer whitespace-nowrap"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
                 <span>تحديث البيانات</span>
@@ -659,34 +659,39 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E5E7EB]">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111827] text-balance leading-[1.2]">
-              {activeTab === 'overview' && 'متابعة الصالة لايف'}
-              {activeTab === 'devices' && 'الأجهزة والشاشات الشغالة'}
-              {activeTab === 'sales' && 'حركة المبيعات واليومية'}
-              {activeTab === 'invoices' && 'سجل الفواتير'}
-              {activeTab === 'shifts' && 'الورديات والحضور'}
-            </h1>
-            <p className="mt-1.5 text-xs sm:text-sm font-medium text-[#6B7280] leading-[1.4]">
-              {storeName}
-              {session.website_expiry
-                ? ` · ${session.is_trial ? 'فترة تجريبية' : 'اشتراك الموقع'} ساري لعند ${new Date(session.website_expiry).toLocaleDateString('en-US')}`
-                : session.is_trial
-                  ? ' · فترة تجريبية'
-                  : ''}
-            </p>
-          </div>
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F0F9FF] system-title-glow text-balance leading-[1.2]">
+                {activeTab === 'overview' && 'متابعة الصالة لايف'}
+                {activeTab === 'devices' && 'الأجهزة والشاشات الشغالة'}
+                {activeTab === 'sales' && 'حركة المبيعات واليومية'}
+                {activeTab === 'invoices' && 'سجل الفواتير'}
+                {activeTab === 'shifts' && 'الورديات والحضور'}
+              </h1>
+              <p className="mt-1.5 text-xs sm:text-sm font-medium text-[#94A3B8] leading-[1.4]">
+                {storeName}
+                {session.website_expiry
+                  ? ` · ${session.is_trial ? 'فترة تجريبية' : 'اشتراك الموقع'} ساري لعند ${new Date(session.website_expiry).toLocaleDateString('en-US')}`
+                  : session.is_trial
+                    ? ' · فترة تجريبية'
+                    : ''}
+              </p>
+            </div>
 
-          <button
-            type="button"
-            onClick={() => void fetchAllData('manual')}
-            disabled={isRefreshing}
-            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2 min-h-[40px] rounded-[6px] bg-[#111827] hover:bg-[#1F2937] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span>{isRefreshing ? 'جاري التحديث...' : 'تحديث البيانات'}</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => void fetchAllData('manual')}
+              disabled={isRefreshing}
+              className="system-btn-primary self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2 min-h-[40px] text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <RefreshCw
+                className={`w-4 h-4 text-[#38BDF8] ${isRefreshing ? 'animate-spin' : ''}`}
+              />
+              <span>{isRefreshing ? 'جاري التحديث...' : 'تحديث البيانات'}</span>
+            </button>
+          </div>
+          <div className="system-divider" />
         </div>
 
         {(activeTab === 'overview' || activeTab === 'shifts') && (

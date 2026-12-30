@@ -10,3 +10,7 @@ build/
 coverage/
 .DS_Store
 *.log
+*.map
+*.pem
+*.key
+.vercel

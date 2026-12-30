@@ -72,10 +72,13 @@ export function LiveDevicesSection({
   if (isLoading) {
     return (
       <section aria-label="الأجهزة لايف" className="space-y-4">
-        <div className="h-7 w-48 rounded-[6px] bg-[#E5E7EB] animate-pulse" />
+        <div className="h-7 w-48 bg-[#0B1C38]/80 animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3, 4, 5, 6].map((idx) => (
-            <div key={idx} className="h-48 rounded-[6px] bg-[#E5E7EB] animate-pulse" />
+            <div
+              key={idx}
+              className="h-48 bg-[#08152E]/80 border border-[#38BDF8]/20 animate-pulse"
+            />
           ))}
         </div>
       </section>
@@ -86,16 +89,16 @@ export function LiveDevicesSection({
     <section aria-label="الأجهزة لايف" className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-[#111827] leading-[1.2]">
+          <h2 className="text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
             الأجهزة شغالة لايف
           </h2>
-          <p className="text-xs font-medium text-[#6B7280] tabular-nums mt-0.5">
+          <p className="text-xs font-medium text-[#7DD3FC] tabular-nums mt-0.5">
             {counts.playing} يلعب توا · {counts.available} فاضي · {counts.total} المجموع
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-1 p-1 rounded-[6px] bg-[#FFFFFF] border border-[#E5E7EB]">
+          <div className="inline-flex items-center gap-1 p-1 bg-[#061229] border border-[#38BDF8]/30">
             {(
               [
                 { id: 'all', label: 'الكل' },
@@ -107,10 +110,10 @@ export function LiveDevicesSection({
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`px-3.5 py-1.5 min-h-[32px] text-xs font-semibold rounded-[4px] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-3.5 py-1.5 min-h-[32px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
                   statusFilter === tab.id
-                    ? 'bg-[#111827] text-[#FFFFFF]'
-                    : 'text-[#4B5563] hover:text-[#111827]'
+                    ? 'bg-[#0EA5E9]/25 border-[#38BDF8] text-[#F0F9FF]'
+                    : 'border-transparent text-[#94A3B8] hover:text-[#F0F9FF]'
                 }`}
               >
                 {tab.label}
@@ -123,10 +126,10 @@ export function LiveDevicesSection({
               aria-label="تصفية حسب نوع الجهاز"
               value={typeFilter}
               onChange={(e) => setTypeFilter(sanitizeText(e.target.value, 50) || 'all')}
-              className="min-h-[40px] rounded-[6px] bg-[#FFFFFF] border border-[#E5E7EB] px-3 py-1.5 text-xs font-semibold text-[#111827] focus:border-[#111827] focus:outline-none"
+              className="system-input min-h-[40px] px-3 py-1.5 text-xs font-semibold cursor-pointer"
             >
               {deviceTypes.map((type) => (
-                <option key={type} value={type}>
+                <option key={type} value={type} className="bg-[#061229] text-[#F0F9FF]">
                   {type === 'all' ? 'كل الأنواع' : getArabicDeviceTypeLabel(type)}
                 </option>
               ))}
@@ -136,22 +139,22 @@ export function LiveDevicesSection({
       </div>
 
       {error && (
-        <div className="rounded-[6px] border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#DC2626]">
+        <div className="system-window-danger p-4 text-sm text-[#FECDD3]">
           {sanitizeText(error, 200)}
         </div>
       )}
 
       {filteredDevices.length === 0 ? (
-        <div className="rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] px-5 py-12 text-center">
-          <MonitorPlay className="w-6 h-6 text-[#9CA3AF] mx-auto mb-2" />
-          <p className="text-sm text-[#6B7280]">
+        <div className="system-window px-5 py-12 text-center">
+          <MonitorPlay className="w-6 h-6 text-[#38BDF8]/65 mx-auto mb-2" />
+          <p className="text-sm text-[#94A3B8]">
             {devices.length === 0
               ? 'ما فيش أجهزة مسجلة للمحل هذا توا.'
               : 'ما فيش أجهزة مطابقة للتصفية.'}
           </p>
         </div>
       ) : (
-        /* Unboxed free-standing device icons with perimeter progress path + Time & Amount */
+        /* Unboxed free-standing holographic device icons with glowing cyan perimeter track */
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 py-2">
           {filteredDevices.map((device, idx) => {
             const metrics = computeDeviceSessionMetrics(device, nowMs, lastSyncAt);
@@ -172,51 +175,54 @@ export function LiveDevicesSection({
 
                 <div className="mt-2.5 space-y-2">
                   <div className="flex items-center justify-center gap-2 text-xs">
-                    <span className="font-bold text-[#111827]">{safeDeviceName}</span>
-
+                    <span className="font-bold text-[#F0F9FF]">{safeDeviceName}</span>
+                    <span aria-hidden="true" className="text-[#38BDF8]/40">
+                      ·
+                    </span>
                     {metrics.isPlaying ? (
                       metrics.isTimeUp ? (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] border border-[#FECACA] bg-[#FEF2F2] text-[#DC2626] text-[11px] font-bold">
-                          انتهى الوقت
-                        </span>
+                        <span className="text-[#FB7185] text-[11px] font-bold">انتهى الوقت</span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#111827] text-[#22C55E] text-[11px] font-bold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1.5 text-[#34D399] text-[11px] font-bold">
+                          <span
+                            className="w-1.5 h-1.5 rounded-full bg-[#34D399] shadow-[0_0_6px_#34D399]"
+                            aria-hidden="true"
+                          />
                           <span>شغال</span>
                         </span>
                       )
                     ) : (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] border border-[#E5E7EB] bg-[#F3F4F6] text-[#6B7280] text-[11px] font-semibold">
-                        فاضي
-                      </span>
+                      <span className="text-[#64748B] text-[11px] font-semibold">فاضي</span>
                     )}
                   </div>
 
                   <div className="flex items-baseline justify-center gap-4 pt-0.5">
                     <div>
-                      <span className="text-[11px] font-medium text-[#6B7280] block">الزمن</span>
+                      <span className="text-[11px] font-medium text-[#94A3B8] block">الزمن</span>
                       <span
                         dir="ltr"
                         className={`text-xl font-extrabold tabular-nums ${
                           metrics.isPlaying
                             ? metrics.isTimeUp
-                              ? 'text-[#DC2626]'
-                              : 'text-[#111827]'
-                            : 'text-[#9CA3AF]'
+                              ? 'text-[#FB7185]'
+                              : 'text-[#F0F9FF] system-title-glow'
+                            : 'text-[#475569]'
                         }`}
                       >
                         {metrics.timerDisplay}
                       </span>
                     </div>
 
-                    <div className="h-6 w-px bg-[#E5E7EB]" aria-hidden="true" />
+                    <div className="h-6 w-px bg-[#38BDF8]/25" aria-hidden="true" />
 
                     <div>
-                      <span className="text-[11px] font-medium text-[#6B7280] block">المبلغ</span>
+                      <span className="text-[11px] font-medium text-[#94A3B8] block">المبلغ</span>
                       <span
                         dir="ltr"
                         className={`text-xl font-extrabold tabular-nums ${
-                          metrics.isPlaying ? 'text-[#D97706]' : 'text-[#9CA3AF]'
+                          metrics.isPlaying
+                            ? 'text-[#F59E0B] system-gold-glow'
+                            : 'text-[#475569]'
                         }`}
                       >
                         {metrics.amountDisplay}

@@ -74,8 +74,8 @@ export function InvoicesSection({
   if (isLoading) {
     return (
       <section aria-label="الفواتير" className="space-y-4">
-        <div className="h-7 w-44 rounded-[6px] bg-[#E5E7EB] animate-pulse" />
-        <div className="h-64 rounded-[6px] bg-[#E5E7EB] animate-pulse" />
+        <div className="h-7 w-44 bg-[#0B1C38]/80 animate-pulse" />
+        <div className="h-64 bg-[#08152E]/80 border border-[#38BDF8]/20 animate-pulse" />
       </section>
     );
   }
@@ -84,14 +84,16 @@ export function InvoicesSection({
     <section aria-label="الفواتير" className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-[#111827] leading-[1.2]">الفواتير</h2>
-          <p className="text-xs font-medium text-[#6B7280] tabular-nums mt-0.5">
+          <h2 className="text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
+            الفواتير
+          </h2>
+          <p className="text-xs font-medium text-[#7DD3FC] tabular-nums mt-0.5">
             إيصالات PDF جاهزة للتحميل والمشاركة · {filteredInvoices.length} فاتورة في الوردية
           </p>
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-[#6B7280] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#38BDF8]/75 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             maxLength={80}
@@ -99,35 +101,35 @@ export function InvoicesSection({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="دور برقم الفاتورة أو اسم الزبون..."
             aria-label="بحث في الفواتير"
-            className="w-full min-h-[42px] rounded-[6px] bg-[#FFFFFF] border border-[#D1D5DB] focus:border-[#111827] focus:outline-none focus:ring-1 focus:ring-[#111827] pr-10 pl-3 py-1.5 text-xs text-[#111827] placeholder:text-[#9CA3AF] transition-colors"
+            className="system-input w-full min-h-[42px] pr-10 pl-3 py-1.5 text-xs"
           />
         </div>
       </div>
 
       {error && (
-        <div className="rounded-[6px] border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#DC2626]">
+        <div className="system-window-danger p-4 text-sm text-[#FECDD3]">
           {sanitizeText(error, 200)}
         </div>
       )}
 
       {feedback && (
-        <div className="rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 text-xs text-[#111827] flex items-center justify-between gap-3">
+        <div className="system-window px-4 py-3 text-xs text-[#E0F2FE] flex items-center justify-between gap-3">
           <span>{feedback}</span>
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-[#111827] font-bold hover:underline cursor-pointer shrink-0"
+            className="text-[#38BDF8] font-bold hover:underline cursor-pointer shrink-0"
           >
             إخفاء
           </button>
         </div>
       )}
 
-      <div className="rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] overflow-hidden">
+      <div className="system-window overflow-hidden">
         {filteredInvoices.length === 0 ? (
           <div className="px-5 py-12 text-center">
-            <FileText className="w-6 h-6 text-[#9CA3AF] mx-auto mb-2" />
-            <p className="text-sm text-[#6B7280]">
+            <FileText className="w-6 h-6 text-[#38BDF8]/65 mx-auto mb-2" />
+            <p className="text-sm text-[#94A3B8]">
               {invoices.length === 0
                 ? 'ما فيش فواتير مسجلة في الوردية هذه توا.'
                 : 'ما فيش فواتير مطابقة للبحث.'}
@@ -136,7 +138,7 @@ export function InvoicesSection({
         ) : (
           <>
             {/* Mobile Cards */}
-            <div className="divide-y divide-[#E5E7EB] md:hidden">
+            <div className="divide-y divide-[#38BDF8]/12 md:hidden">
               {filteredInvoices.map((inv, idx) => {
                 const dlBusy = busyId === `dl-${inv.invoice_id}`;
                 const shBusy = busyId === `sh-${inv.invoice_id}`;
@@ -148,22 +150,22 @@ export function InvoicesSection({
                   <div key={`${cleanId}-${idx}`} className="p-4 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p dir="ltr" className="text-xs font-bold text-[#111827] text-right">
+                        <p dir="ltr" className="text-xs font-bold text-[#38BDF8] text-right">
                           #{cleanId}
                         </p>
-                        <p className="text-sm font-semibold text-[#111827] truncate mt-0.5">
+                        <p className="text-sm font-semibold text-[#F0F9FF] truncate mt-0.5">
                           {cleanCustomer}
                         </p>
                       </div>
                       <span
                         dir="ltr"
-                        className="text-sm font-bold text-[#111827] tabular-nums shrink-0"
+                        className="text-sm font-bold text-[#F59E0B] tabular-nums shrink-0"
                       >
                         {formatCurrency(inv.total)}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#6B7280]">
+                    <div className="flex flex-wrap items-center gap-x-2 text-xs text-[#94A3B8]">
                       <span dir="ltr" className="tabular-nums">
                         {formatDateTime(inv.created_at)}
                       </span>
@@ -176,7 +178,7 @@ export function InvoicesSection({
                         type="button"
                         disabled={dlBusy || shBusy}
                         onClick={() => handleDownload(inv)}
-                        className="min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-[#D1D5DB] bg-[#FFFFFF] hover:bg-[#F3F4F6] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors cursor-pointer whitespace-nowrap"
+                        className="system-btn-secondary min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap"
                       >
                         {dlBusy ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -190,7 +192,7 @@ export function InvoicesSection({
                         type="button"
                         disabled={dlBusy || shBusy}
                         onClick={() => handleShare(inv)}
-                        className="min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-[6px] bg-[#111827] hover:bg-[#1F2937] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
+                        className="system-btn-primary min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap"
                       >
                         {shBusy ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -209,7 +211,7 @@ export function InvoicesSection({
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="border-b border-[#E5E7EB] text-[12px] font-semibold text-[#4B5563] bg-[#F3F4F6]">
+                  <tr className="border-b border-[#38BDF8]/25 text-[12px] font-semibold text-[#7DD3FC] bg-[#061229]/85">
                     <th className="py-3 px-5 font-semibold">رقم الفاتورة</th>
                     <th className="py-3 px-4 font-semibold">الزبون</th>
                     <th className="py-3 px-4 font-semibold">الموظف</th>
@@ -218,7 +220,7 @@ export function InvoicesSection({
                     <th className="py-3 px-5 font-semibold text-left">إجراءات PDF</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E7EB] text-sm">
+                <tbody className="divide-y divide-[#38BDF8]/12 text-sm">
                   {filteredInvoices.map((inv, idx) => {
                     const dlBusy = busyId === `dl-${inv.invoice_id}`;
                     const shBusy = busyId === `sh-${inv.invoice_id}`;
@@ -229,27 +231,27 @@ export function InvoicesSection({
                     return (
                       <tr
                         key={`${cleanId}-${idx}`}
-                        className="hover:bg-[#F9FAFB] transition-colors"
+                        className="hover:bg-[#0EA5E9]/10 transition-colors"
                       >
                         <td
                           dir="ltr"
-                          className="py-3 px-5 text-xs font-bold text-[#111827] whitespace-nowrap text-right"
+                          className="py-3 px-5 text-xs font-bold text-[#38BDF8] whitespace-nowrap text-right"
                         >
                           #{cleanId}
                         </td>
-                        <td className="py-3 px-4 font-semibold text-[#111827] whitespace-nowrap">
+                        <td className="py-3 px-4 font-semibold text-[#F0F9FF] whitespace-nowrap">
                           {cleanCustomer}
                         </td>
-                        <td className="py-3 px-4 text-[#4B5563] whitespace-nowrap">{cleanEmp}</td>
+                        <td className="py-3 px-4 text-[#CBD5E1] whitespace-nowrap">{cleanEmp}</td>
                         <td
                           dir="ltr"
-                          className="py-3 px-4 text-xs text-[#6B7280] tabular-nums whitespace-nowrap text-right"
+                          className="py-3 px-4 text-xs text-[#94A3B8] tabular-nums whitespace-nowrap text-right"
                         >
                           {formatDateTime(inv.created_at)}
                         </td>
                         <td
                           dir="ltr"
-                          className="py-3 px-4 text-left text-sm font-bold text-[#111827] tabular-nums whitespace-nowrap"
+                          className="py-3 px-4 text-left text-sm font-bold text-[#F59E0B] tabular-nums whitespace-nowrap"
                         >
                           {formatCurrency(inv.total)}
                         </td>
@@ -259,7 +261,7 @@ export function InvoicesSection({
                               type="button"
                               disabled={dlBusy || shBusy}
                               onClick={() => handleDownload(inv)}
-                              className="min-h-[34px] inline-flex items-center gap-1.5 rounded-[6px] border border-[#D1D5DB] bg-[#FFFFFF] hover:bg-[#F3F4F6] px-3.5 py-1 text-xs font-semibold text-[#111827] transition-colors cursor-pointer whitespace-nowrap"
+                              className="system-btn-secondary min-h-[34px] inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-semibold cursor-pointer whitespace-nowrap"
                             >
                               {dlBusy ? (
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -273,7 +275,7 @@ export function InvoicesSection({
                               type="button"
                               disabled={dlBusy || shBusy}
                               onClick={() => handleShare(inv)}
-                              className="min-h-[34px] inline-flex items-center gap-1.5 rounded-[6px] bg-[#111827] hover:bg-[#1F2937] px-3.5 py-1 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
+                              className="system-btn-primary min-h-[34px] inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-semibold cursor-pointer whitespace-nowrap"
                             >
                               {shBusy ? (
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />

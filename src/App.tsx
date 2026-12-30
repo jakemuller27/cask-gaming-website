@@ -30,24 +30,26 @@ function FallbackConfigScreen() {
     let validUrl = false;
     try {
       const parsed = new URL(cleanedUrl);
-      validUrl = parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      const isLocal =
+        parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
+      validUrl = parsed.protocol === 'https:' || (parsed.protocol === 'http:' && isLocal);
     } catch {
       validUrl = false;
     }
 
     if (!validUrl) {
-      setConfigInputError('يرجى إدخال رابط Supabase صحيح يبدأ بـ https://');
+      setConfigInputError('يرجى إدخال رابط اتصال آمن يبدأ بـ https://');
       return;
     }
 
     if (!cleanedKey) {
-      setConfigInputError('يرجى إدخال Publishable / Anon Key.');
+      setConfigInputError('يرجى إدخال مفتاح الاتصال العام.');
       return;
     }
 
     const lowerKey = cleanedKey.toLowerCase();
     if (lowerKey.startsWith('sb_secret_') || lowerKey.includes('service_role')) {
-      setConfigInputError('ممنوع استخدام Secret Key هنا. استخدم Publishable Key فقط.');
+      setConfigInputError('ممنوع استخدام مفتاح سري هنا. استخدم المفتاح العام فقط.');
       return;
     }
 
@@ -56,18 +58,20 @@ function FallbackConfigScreen() {
       sessionStorage.setItem('VITE_SUPABASE_ANON_KEY', cleanedKey);
       window.location.reload();
     } catch {
-      setConfigInputError('تعذر الحفظ في sessionStorage.');
+      setConfigInputError('تعذر حفظ إعدادات الجلسة في المتصفح.');
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-[#111827] flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-6 sm:p-7 space-y-5">
-        <div className="flex items-start gap-3 border-b border-[#E5E7EB] pb-4">
+    <div className="min-h-screen system-backdrop text-[#F0F9FF] flex items-center justify-center px-4 py-10">
+      <div className="system-window w-full max-w-md p-6 sm:p-7 space-y-5">
+        <div className="flex items-start gap-3 border-b border-[#38BDF8]/25 pb-4">
           <AlertTriangle className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" />
           <div>
-            <h1 className="text-lg font-extrabold text-[#111827] leading-[1.2]">Config missing</h1>
-            <p className="mt-1 text-xs font-medium text-[#6B7280] leading-[1.4]">
+            <h1 className="text-lg font-extrabold text-[#F0F9FF] system-title-glow leading-[1.2]">
+              Config missing
+            </h1>
+            <p className="mt-1 text-xs font-medium text-[#94A3B8] leading-[1.4]">
               متغيرات البيئة غير مضبوطة في المعاينة. أدخل رابط المشروع ومفتاح Publishable مؤقتاً لهذه
               الجلسة:
             </p>
@@ -78,7 +82,7 @@ function FallbackConfigScreen() {
           <div>
             <label
               htmlFor="fallback-supabase-url"
-              className="block text-xs font-semibold text-[#111827] mb-1.5"
+              className="block text-xs font-semibold text-[#BAE6FD] mb-1.5"
             >
               Supabase URL
             </label>
@@ -86,19 +90,20 @@ function FallbackConfigScreen() {
               id="fallback-supabase-url"
               type="url"
               dir="ltr"
+              autoComplete="off"
               required
               maxLength={300}
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
               placeholder="https://your-project.supabase.co"
-              className="w-full min-h-[42px] rounded-[6px] border border-[#D1D5DB] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#111827] focus:outline-none focus:ring-1 focus:ring-[#111827]"
+              className="system-input w-full min-h-[42px] px-3.5 py-2 text-sm text-left"
             />
           </div>
 
           <div>
             <label
               htmlFor="fallback-supabase-key"
-              className="block text-xs font-semibold text-[#111827] mb-1.5"
+              className="block text-xs font-semibold text-[#BAE6FD] mb-1.5"
             >
               Publishable Key (Anon)
             </label>
@@ -106,19 +111,20 @@ function FallbackConfigScreen() {
               id="fallback-supabase-key"
               type="password"
               dir="ltr"
+              autoComplete="off"
               required
               maxLength={1024}
               value={keyInput}
               onChange={(e) => setKeyInput(e.target.value)}
               placeholder="sb_publishable_..."
-              className="w-full min-h-[42px] rounded-[6px] border border-[#D1D5DB] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#111827] focus:outline-none focus:ring-1 focus:ring-[#111827]"
+              className="system-input w-full min-h-[42px] px-3.5 py-2 text-sm text-left"
             />
           </div>
 
           {configInputError && (
             <div
               role="alert"
-              className="rounded-[6px] border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-medium text-[#DC2626]"
+              className="system-window-danger px-3.5 py-2.5 text-xs font-semibold text-[#FECDD3]"
             >
               {configInputError}
             </div>
@@ -126,7 +132,7 @@ function FallbackConfigScreen() {
 
           <button
             type="submit"
-            className="w-full min-h-[44px] rounded-[6px] bg-[#111827] hover:bg-[#1F2937] text-sm font-bold text-[#FFFFFF] transition-colors cursor-pointer"
+            className="system-btn-primary w-full min-h-[44px] text-sm font-bold cursor-pointer"
           >
             حفظ وتشغيل الموقع
           </button>
@@ -193,9 +199,13 @@ export default function App() {
           setView('dashboard');
         }
       } catch (err) {
-        setLoginError(
-          err instanceof Error ? err.message : 'تعذر الاتصال بالسيرفر للتحقق من المحل.'
-        );
+        const safeKnownMessage =
+          err instanceof Error &&
+          (err.message === 'بالله عليك اكتب اسم المحل ومفتاح الترخيص.' ||
+            err.message === 'تعذر التحقق من بيانات الدخول حالياً، حاول مرة ثانية.')
+            ? err.message
+            : 'تعذر الاتصال بالسيرفر للتحقق من المحل.';
+        setLoginError(safeKnownMessage);
         setView('login');
       } finally {
         setIsSubmitting(false);
@@ -244,9 +254,11 @@ export default function App() {
 
   if (view === 'booting') {
     return (
-      <div className="min-h-screen bg-[#F9FAFB] text-[#111827] flex flex-col items-center justify-center gap-3 px-4">
-        <Loader2 className="w-6 h-6 animate-spin text-[#111827]" />
-        <p className="text-sm font-medium text-[#6B7280]">جاري التحقق من اشتراك المحل...</p>
+      <div className="min-h-screen system-backdrop text-[#F0F9FF] flex flex-col items-center justify-center gap-4 px-4">
+        <div className="system-window px-8 py-6 flex flex-col items-center gap-3">
+          <Loader2 className="w-7 h-7 animate-spin text-[#38BDF8]" />
+          <p className="text-sm font-semibold text-[#BAE6FD]">جاري التحقق من اشتراك المحل...</p>
+        </div>
       </div>
     );
   }

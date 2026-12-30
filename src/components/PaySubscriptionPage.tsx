@@ -123,10 +123,8 @@ export function PaySubscriptionPage({
     setErrorMessage(null);
     try {
       await onRefreshSubscription();
-    } catch (err) {
-      setErrorMessage(
-        err instanceof Error ? err.message : 'الاشتراك مازال مش مفعل أو منتهي الصلاحية.'
-      );
+    } catch {
+      setErrorMessage('الاشتراك مازال مش مفعل أو منتهي الصلاحية.');
     } finally {
       setIsVerifying(false);
     }
@@ -139,17 +137,17 @@ export function PaySubscriptionPage({
       : 'ما فيش اشتراك موقع مفعل للمحل هذا توا');
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-[#111827] overflow-x-hidden">
-      <header className="border-b border-[#E5E7EB] bg-[#FFFFFF]">
+    <div className="min-h-screen system-backdrop text-[#F0F9FF] overflow-x-hidden">
+      <header className="border-b border-[#38BDF8]/30 bg-[#050C1F]/90 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src={safeLogo}
               alt={safeStoreName}
               referrerPolicy="no-referrer"
-              className="w-9 h-9 object-cover bg-[#111827] shrink-0"
+              className="w-9 h-9 object-cover bg-[#050B18] border border-[#38BDF8]/40 shrink-0"
             />
-            <span className="font-bold text-base text-[#111827] truncate whitespace-nowrap">
+            <span className="font-bold text-base text-[#F0F9FF] truncate whitespace-nowrap">
               {safeStoreName}
             </span>
           </div>
@@ -157,9 +155,9 @@ export function PaySubscriptionPage({
           <button
             type="button"
             onClick={onSignOut}
-            className="slanted-plan-panel inline-flex items-center gap-2 px-5 py-2 min-h-[38px] bg-[#111827] hover:bg-[#1F2937] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="slanted-plan-panel inline-flex items-center gap-2 px-5 py-2 min-h-[38px] bg-[#0B1B38] hover:bg-[#132A52] text-xs sm:text-sm font-semibold text-[#F0F9FF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <LogOut className="w-4 h-4 text-[#F59E0B]" />
+            <LogOut className="w-4 h-4 text-[#38BDF8]" />
             <span>بدّل المحل</span>
           </button>
         </div>
@@ -169,34 +167,34 @@ export function PaySubscriptionPage({
         <div className="max-w-2xl mb-10">
           <div
             role="alert"
-            className="slanted-plan-panel mb-5 bg-[#DC2626] px-6 py-3 text-sm font-bold text-[#FFFFFF]"
+            className="slanted-plan-panel mb-5 bg-[#BE123C] px-6 py-3 text-sm font-bold text-[#FFFFFF]"
           >
             {blockedMessage}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111827] text-balance leading-[1.2]">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#F0F9FF] system-title-glow text-balance leading-[1.2]">
             جدّد اشتراك لوحة التحكم لصالتك
           </h1>
-          <p className="mt-3 text-base text-[#4B5563] leading-[1.4]">
+          <p className="mt-3 text-base text-[#CBD5E1] leading-[1.4]">
             اختر الباقة المناسبة لمحل{' '}
-            <span className="text-[#111827] font-bold">{safeStoreName}</span> بش تفتح متابعة الأجهزة
+            <span className="text-[#38BDF8] font-bold">{safeStoreName}</span> بش تفتح متابعة الأجهزة
             لايف، المبيعات، الورديات، والفواتير.
           </p>
         </div>
 
         {statusMessage && (
-          <div className="slanted-plan-panel mb-8 bg-[#111827] px-6 py-4 text-sm text-[#FFFFFF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="font-medium text-[#FFFFFF]">{statusMessage}</p>
+          <div className="slanted-plan-panel mb-8 bg-[#0A1936] px-6 py-4 text-sm text-[#F0F9FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="font-medium text-[#E0F2FE]">{statusMessage}</p>
             <button
               type="button"
               onClick={handleVerifyNow}
               disabled={isVerifying}
-              className="slanted-plan-panel inline-flex items-center justify-center gap-2 px-5 py-2 min-h-[38px] bg-[#F59E0B] hover:bg-[#D97706] text-[#111827] font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="slanted-plan-panel inline-flex items-center justify-center gap-2 px-5 py-2 min-h-[38px] bg-[#F59E0B] hover:bg-[#D97706] text-[#050A18] font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {isVerifying ? (
-                <Loader2 className="w-4 h-4 animate-spin text-[#111827]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#050A18]" />
               ) : (
-                <RefreshCw className="w-4 h-4 text-[#111827]" />
+                <RefreshCw className="w-4 h-4 text-[#050A18]" />
               )}
               <span>تأكد من الاشتراك توا</span>
             </button>
@@ -204,27 +202,27 @@ export function PaySubscriptionPage({
         )}
 
         {errorMessage && (
-          <div className="slanted-plan-panel mb-8 bg-[#DC2626] px-6 py-3.5 text-sm font-semibold text-[#FFFFFF]">
+          <div className="slanted-plan-panel mb-8 bg-[#BE123C] px-6 py-3.5 text-sm font-semibold text-[#FFFFFF]">
             {errorMessage}
           </div>
         )}
 
         {/* 4 Slanted Plans in a Row (Desktop) / Stacked Vertically (Mobile) */}
-        <div className="flex flex-col gap-[4px] lg:flex-row lg:items-stretch lg:gap-0 lg:[&>*:not(:first-child)]:-ms-[10px]">
+        <div className="slanted-plan-wrap flex flex-col gap-[4px] lg:flex-row lg:items-stretch lg:gap-0 lg:[&>*:not(:first-child)]:-ms-[10px]">
           {SUBSCRIPTION_PLANS.map((plan) => {
             const isSelected = selectedPlan?.id === plan.id;
             const isFirst = plan.id === '30_days';
             const isBest = Boolean(plan.isBestValue);
 
             const bgClass = isBest
-              ? 'bg-[#F59E0B] hover:bg-[#D97706] text-[#111827]'
+              ? 'bg-[#F59E0B] hover:bg-[#FBBF24] text-[#050A18]'
               : isFirst
-                ? 'bg-[#111827] hover:bg-[#1F2937] text-[#FFFFFF]'
-                : 'bg-[#1F2937] hover:bg-[#111827] text-[#FFFFFF]';
+                ? 'bg-[#08152E] hover:bg-[#0D2147] text-[#F0F9FF]'
+                : 'bg-[#0D2040] hover:bg-[#132C57] text-[#F0F9FF]';
 
-            const labelColor = isBest ? 'text-[#111827]' : 'text-[#9CA3AF]';
-            const numberColor = isBest ? 'text-[#111827]' : 'text-[#FFFFFF]';
-            const subTextColor = isBest ? 'text-[#111827]' : 'text-[#E5E7EB]';
+            const labelColor = isBest ? 'text-[#050A18]' : 'text-[#7DD3FC]';
+            const numberColor = isBest ? 'text-[#050A18]' : 'text-[#FFFFFF]';
+            const subTextColor = isBest ? 'text-[#050A18]' : 'text-[#CBD5E1]';
 
             return (
               <button
@@ -244,7 +242,7 @@ export function PaySubscriptionPage({
                     {isBest && (
                       <span
                         dir="ltr"
-                        className="slanted-plan-panel bg-[#111827] text-[#F59E0B] px-3 py-0.5 text-[11px] font-extrabold leading-[1.2]"
+                        className="slanted-plan-panel bg-[#050A18] text-[#F59E0B] px-3 py-0.5 text-[11px] font-extrabold leading-[1.2]"
                       >
                         BEST VALUE
                       </span>
@@ -267,7 +265,7 @@ export function PaySubscriptionPage({
                   </p>
                 </div>
 
-                <div className="w-full mt-4 pt-3 border-t border-current/15 flex items-center justify-center gap-2">
+                <div className="w-full mt-4 pt-3 border-t border-current/20 flex items-center justify-center gap-2">
                   {isProcessing && isSelected && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span className={`text-xs font-bold ${labelColor}`}>{plan.perMonth}</span>
                 </div>
@@ -276,24 +274,26 @@ export function PaySubscriptionPage({
           })}
         </div>
 
-        <p className="mt-6 text-center text-sm sm:text-base font-bold text-[#111827]">
+        <p className="mt-7 text-center text-sm sm:text-base font-bold text-[#E0F2FE]">
           الدفع كاش أو حوالة مصرفية، جدد اشتراكك
         </p>
 
-        <div className="mt-8 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-xs font-medium text-[#6B7280]">
+        <div className="system-divider my-8" />
+
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="text-xs font-medium text-[#94A3B8]">
             لو جددت اشتراكك خلاص، اضغط على إعادة التحقق بش تدخل طول بدون ما تسجل خروج.
           </p>
           <button
             type="button"
             onClick={handleVerifyNow}
             disabled={isVerifying}
-            className="slanted-plan-panel inline-flex items-center gap-2 px-5 py-2 min-h-[38px] bg-[#111827] hover:bg-[#1F2937] text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer whitespace-nowrap"
+            className="slanted-plan-panel inline-flex items-center gap-2 px-5 py-2 min-h-[38px] bg-[#0B1B38] hover:bg-[#132A52] text-xs font-semibold text-[#F0F9FF] transition-colors cursor-pointer whitespace-nowrap"
           >
             {isVerifying ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#F59E0B]" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#38BDF8]" />
             ) : (
-              <RefreshCw className="w-3.5 h-3.5 text-[#F59E0B]" />
+              <RefreshCw className="w-3.5 h-3.5 text-[#38BDF8]" />
             )}
             <span>إعادة التحقق</span>
           </button>

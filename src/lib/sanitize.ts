@@ -39,8 +39,8 @@ export function sanitizeSearchQuery(value: unknown): string {
 export function sanitizeSafeUrl(value: unknown): string | null {
   if (typeof value !== 'string') return null;
   const trimmed = value.trim();
-  if (!trimmed) return null;
-  if (trimmed.startsWith('/assets/')) return trimmed;
+  if (!trimmed || CONTROL_CHARS_REGEX.test(trimmed)) return null;
+  if (trimmed.startsWith('/assets/') && !trimmed.includes('..')) return trimmed;
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol === 'https:') {

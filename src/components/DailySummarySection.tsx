@@ -158,11 +158,11 @@ export function DailySummarySection({
           {[1, 2, 3].map((idx) => (
             <div
               key={idx}
-              className="slanted-summary-panel md:flex-1 h-24 bg-[#E5E7EB] animate-pulse"
+              className="slanted-summary-panel md:flex-1 h-24 bg-[#0B1C38]/80 animate-pulse"
             />
           ))}
         </div>
-        <div className="h-24 rounded-[6px] bg-[#E5E7EB] animate-pulse" />
+        <div className="h-24 bg-[#08152E]/80 border border-[#38BDF8]/20 animate-pulse" />
       </section>
     );
   }
@@ -174,41 +174,43 @@ export function DailySummarySection({
       : 'لا توجد ورديات';
 
   return (
-    <section aria-label="ملخص الوردية" className="space-y-4">
+    <section aria-label="ملخص الوردية" className="space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-bold text-[#111827] leading-[1.2]">ملخص دخل الوردية</h2>
-        <span className="text-xs font-medium text-[#6B7280] tabular-nums">
+        <h2 className="text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
+          ملخص دخل الوردية
+        </h2>
+        <span className="text-xs font-medium text-[#7DD3FC] tabular-nums">
           {scopeBadge} · {summary.shiftCount} عملية بيع
         </span>
       </div>
 
-      {/* Style 4 Diagonal Slanted Panels */}
-      <div className="flex flex-col gap-[4px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[21px]">
-        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#111827] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
-          <p className="text-[12px] font-semibold text-[#9CA3AF]">إجمالي الوردية</p>
+      {/* Style 4 Diagonal Slanted Panels — Holographic Solo Leveling System Palette */}
+      <div className="slanted-summary-group flex flex-col gap-[4px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[21px]">
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#07152E] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
+          <p className="text-[12px] font-semibold text-[#7DD3FC]">إجمالي الوردية</p>
           <p
             dir="ltr"
-            className="mt-1 text-[26px] font-extrabold text-[#FFFFFF] leading-[1.2] tabular-nums"
+            className="mt-1 text-[26px] font-extrabold text-[#FFFFFF] system-title-glow leading-[1.2] tabular-nums"
           >
             {formatCurrency(summary.totalShift)}
           </p>
         </div>
 
-        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#1F2937] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
-          <p className="text-[12px] font-semibold text-[#9CA3AF]">إجمالي الألعاب</p>
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#0D2347] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
+          <p className="text-[12px] font-semibold text-[#BAE6FD]">إجمالي الألعاب</p>
           <p
             dir="ltr"
-            className="mt-1 text-[26px] font-extrabold text-[#F59E0B] leading-[1.2] tabular-nums"
+            className="mt-1 text-[26px] font-extrabold text-[#38BDF8] system-title-glow leading-[1.2] tabular-nums"
           >
             {formatCurrency(summary.gamesTotal)}
           </p>
         </div>
 
         <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#F59E0B] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
-          <p className="text-[12px] font-semibold text-[#111827]">إجمالي المنتجات والمشروبات</p>
+          <p className="text-[12px] font-semibold text-[#050A18]">إجمالي المنتجات والمشروبات</p>
           <p
             dir="ltr"
-            className="mt-1 text-[26px] font-extrabold text-[#111827] leading-[1.2] tabular-nums"
+            className="mt-1 text-[26px] font-extrabold text-[#050A18] leading-[1.2] tabular-nums"
           >
             {formatCurrency(summary.productsTotal)}
           </p>
@@ -216,17 +218,17 @@ export function DailySummarySection({
       </div>
 
       {/* Breakdown by normalized device_type within this shift window */}
-      <div className="rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-[#E5E7EB]">
+      <div className="system-window p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b border-[#38BDF8]/25">
           <div>
-            <h3 className="text-sm font-bold text-[#111827] leading-[1.2]">
+            <h3 className="text-sm font-bold text-[#F0F9FF] leading-[1.2]">
               تفصيل الدخل حسب نوع الجهاز
             </h3>
-            <p className="text-xs font-medium text-[#6B7280] tabular-nums mt-0.5">
+            <p className="text-xs font-medium text-[#94A3B8] tabular-nums mt-0.5">
               {summary.shiftCount} عملية مكتملة في {scopeBadge}
             </p>
           </div>
-          <span className="text-xs font-medium text-[#6B7280]">{scopeBadge}</span>
+          <span className="text-xs font-medium text-[#7DD3FC]">{scopeBadge}</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
@@ -239,27 +241,27 @@ export function DailySummarySection({
             return (
               <div
                 key={item.label}
-                className="flex flex-col justify-between pb-3 sm:pb-0 border-b sm:border-b-0 border-[#E5E7EB] last:border-b-0"
+                className="flex flex-col justify-between pb-3 sm:pb-0 border-b sm:border-b-0 border-[#38BDF8]/15 last:border-b-0"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="text-xs font-semibold text-[#111827] block truncate">
+                    <span className="text-xs font-semibold text-[#F0F9FF] block truncate">
                       {item.label}
                     </span>
-                    <span className="text-[11px] font-medium text-[#6B7280] tabular-nums">
+                    <span className="text-[11px] font-medium text-[#94A3B8] tabular-nums">
                       {item.count} عملية
                     </span>
                   </div>
                   <span
                     dir="ltr"
-                    className="text-sm font-bold text-[#111827] tabular-nums shrink-0"
+                    className="text-sm font-bold text-[#38BDF8] tabular-nums shrink-0"
                   >
                     {formatCurrency(item.total)}
                   </span>
                 </div>
-                <div className="mt-2.5 h-1.5 w-full bg-[#F3F4F6] overflow-hidden">
+                <div className="mt-2.5 h-1.5 w-full bg-[#040D1F] border border-[#38BDF8]/20 overflow-hidden">
                   <div
-                    className="h-full bg-[#F59E0B] transition-all duration-300"
+                    className="h-full bg-[#38BDF8] shadow-[0_0_8px_rgba(56,189,248,0.65)] transition-all duration-300"
                     style={{ width: `${sharePercent}%` }}
                   />
                 </div>

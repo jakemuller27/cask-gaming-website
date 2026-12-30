@@ -252,9 +252,3 @@ export function getCurrentSqlDate(): string {
   const day = String(now.getDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
 }
-
-export function isTodayLocal(iso: string | null | undefined): boolean {
-  const rowDate = extractSqlDate(iso);
-  if (!rowDate) return false;
-  return rowDate === getCurrentSqlDate();
-}

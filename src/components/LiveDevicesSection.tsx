@@ -72,12 +72,12 @@ export function LiveDevicesSection({
   if (isLoading) {
     return (
       <section aria-label="الأجهزة لايف" className="space-y-4">
-        <div className="h-7 w-48 bg-[#0B1C38]/80 animate-pulse" />
+        <div className="h-7 w-48 bg-[#120A2C]/80 animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3, 4, 5, 6].map((idx) => (
             <div
               key={idx}
-              className="h-48 bg-[#08152E]/80 border border-[#38BDF8]/20 animate-pulse"
+              className="h-48 bg-[#0C081F]/80 border border-[#BAE6FD]/25 animate-pulse"
             />
           ))}
         </div>
@@ -91,17 +91,18 @@ export function LiveDevicesSection({
         <div>
           <div className="flex items-center gap-2.5">
             <span className="system-diamond-mark" aria-hidden="true" />
-            <h2 className="text-lg sm:text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
+            <h2 className="text-lg sm:text-xl font-bold text-[#FFFFFF] system-title-glow leading-[1.2]">
               الأجهزة شغالة لايف
             </h2>
           </div>
-          <p className="text-xs font-medium text-[#7DD3FC] tabular-nums mt-1">
-            {counts.playing} يلعب توا · {counts.available} فاضي · {counts.total} المجموع
+          <p className="text-xs font-medium text-[#BAE6FD] tabular-nums mt-1">
+            <span className="text-[#4ADE80] font-bold">{counts.playing} يلعب توا</span> ·{' '}
+            {counts.available} فاضي · {counts.total} المجموع
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto items-center gap-1 p-1 bg-[#061229] border border-[#38BDF8]/35">
+          <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto items-center gap-1 p-1 bg-[#08051A] border border-[#BAE6FD]/40">
             {(
               [
                 { id: 'all', label: 'الكل' },
@@ -115,8 +116,8 @@ export function LiveDevicesSection({
                 onClick={() => setStatusFilter(tab.id)}
                 className={`px-3.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 border active:scale-[0.97] ${
                   statusFilter === tab.id
-                    ? 'bg-[#0EA5E9]/28 border-[#00D4FF] text-[#F0F9FF] shadow-[inset_0_0_10px_-4px_#00D4FF]'
-                    : 'border-transparent text-[#94A3B8] hover:text-[#F0F9FF]'
+                    ? 'bg-[#A855F7]/30 border-[#BAE6FD] text-[#FFFFFF] shadow-[inset_0_0_10px_-3px_#C084FC]'
+                    : 'border-transparent text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
               >
                 {tab.label}
@@ -132,7 +133,7 @@ export function LiveDevicesSection({
               className="system-input w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-3 py-1.5 text-xs font-semibold cursor-pointer"
             >
               {deviceTypes.map((type) => (
-                <option key={type} value={type} className="bg-[#061229] text-[#F0F9FF]">
+                <option key={type} value={type} className="bg-[#08051A] text-[#F8FAFC]">
                   {type === 'all' ? 'كل الأنواع' : getArabicDeviceTypeLabel(type)}
                 </option>
               ))}
@@ -148,8 +149,8 @@ export function LiveDevicesSection({
       )}
 
       {filteredDevices.length === 0 ? (
-        <div className="system-window px-5 py-12 text-center">
-          <MonitorPlay className="w-6 h-6 text-[#38BDF8]/65 mx-auto mb-2" />
+        <div className="system-window my-2 px-5 py-12 text-center">
+          <MonitorPlay className="w-6 h-6 text-[#C084FC]/70 mx-auto mb-2" />
           <p className="text-sm text-[#94A3B8]">
             {devices.length === 0
               ? 'ما فيش أجهزة مسجلة للمحل هذا توا.'
@@ -157,7 +158,7 @@ export function LiveDevicesSection({
           </p>
         </div>
       ) : (
-        /* Unboxed free-standing holographic device icons with glowing cyan perimeter track */
+        /* Unboxed free-standing holographic device icons with violet reticle & glowing ice-cyan perimeter track */
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 py-2">
           {filteredDevices.map((device, idx) => {
             const metrics = computeDeviceSessionMetrics(device, nowMs, lastSyncAt);
@@ -178,17 +179,17 @@ export function LiveDevicesSection({
 
                 <div className="mt-2.5 space-y-2">
                   <div className="flex items-center justify-center gap-2 text-xs">
-                    <span className="font-bold text-[#F0F9FF]">{safeDeviceName}</span>
-                    <span aria-hidden="true" className="text-[#38BDF8]/40">
+                    <span className="font-bold text-[#F8FAFC]">{safeDeviceName}</span>
+                    <span aria-hidden="true" className="text-[#C084FC]/50">
                       ·
                     </span>
                     {metrics.isPlaying ? (
                       metrics.isTimeUp ? (
                         <span className="text-[#FB7185] text-[11px] font-bold">انتهى الوقت</span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 text-[#34D399] text-[11px] font-bold">
+                        <span className="inline-flex items-center gap-1.5 text-[#4ADE80] system-emerald-glow text-[11px] font-bold">
                           <span
-                            className="w-1.5 h-1.5 rounded-full bg-[#34D399] shadow-[0_0_6px_#34D399]"
+                            className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] shadow-[0_0_7px_#4ADE80]"
                             aria-hidden="true"
                           />
                           <span>شغال</span>
@@ -208,7 +209,7 @@ export function LiveDevicesSection({
                           metrics.isPlaying
                             ? metrics.isTimeUp
                               ? 'text-[#FB7185]'
-                              : 'text-[#F0F9FF] system-title-glow'
+                              : 'text-[#FFFFFF] system-title-glow'
                             : 'text-[#475569]'
                         }`}
                       >
@@ -216,7 +217,7 @@ export function LiveDevicesSection({
                       </span>
                     </div>
 
-                    <div className="h-6 w-px bg-[#38BDF8]/25" aria-hidden="true" />
+                    <div className="h-6 w-px bg-[#BAE6FD]/30" aria-hidden="true" />
 
                     <div>
                       <span className="text-[11px] font-medium text-[#94A3B8] block">المبلغ</span>

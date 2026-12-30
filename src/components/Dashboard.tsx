@@ -556,9 +556,9 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
   }, [shiftSales, shiftWindow.shiftStart]);
 
   return (
-    <div className="min-h-screen system-backdrop text-[#F0F9FF] overflow-x-hidden">
-      {/* Holographic Top Command Bar (compact native app bar on phones, 3-zone header on desktop) */}
-      <header className="sticky top-0 z-30 pt-safe border-b border-[#38BDF8]/35 bg-[#030A1C]/92 backdrop-blur-xl shadow-[0_8px_28px_-14px_rgba(0,212,255,0.5)]">
+    <div className="min-h-screen system-backdrop text-[#F8FAFC] overflow-x-clip">
+      {/* Shadow Monarch Top Command Bar */}
+      <header className="sticky top-0 z-30 pt-safe border-b border-[#A855F7]/50 bg-[#050314]/94 backdrop-blur-xl shadow-[0_8px_28px_-14px_rgba(168,85,247,0.65)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 md:h-16 flex items-center justify-between gap-4 md:gap-6">
           {/* Zone 1: Store Logo + Name */}
           <button
@@ -566,15 +566,15 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
             onClick={() => setActiveTab('overview')}
             className="flex items-center gap-2.5 md:gap-3 min-w-0 cursor-pointer text-right shrink-0"
           >
-            <div className="p-0.5 border border-[#38BDF8]/55 bg-[#050E22] shadow-[0_0_10px_-3px_rgba(0,212,255,0.65)] shrink-0">
+            <div className="p-0.5 border border-[#BAE6FD]/65 bg-[#060418] shadow-[0_0_12px_-3px_rgba(192,132,252,0.75)] shrink-0">
               <img
                 src={resolvedLogo}
                 alt={storeName}
                 referrerPolicy="no-referrer"
-                className="w-8 h-8 md:w-9 md:h-9 object-cover bg-[#030712]"
+                className="w-8 h-8 md:w-9 md:h-9 object-cover bg-[#03020A]"
               />
             </div>
-            <span className="font-bold text-sm md:text-base text-[#F0F9FF] system-title-glow truncate whitespace-nowrap max-w-[170px] sm:max-w-[260px]">
+            <span className="font-bold text-sm md:text-base text-[#F8FAFC] system-title-glow truncate whitespace-nowrap max-w-[170px] sm:max-w-[260px]">
               {storeName}
             </span>
           </button>
@@ -593,8 +593,8 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`relative h-full inline-flex items-center border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'text-[#7DD3FC] border-[#00D4FF] font-bold system-title-glow'
-                      : 'text-[#94A3B8] border-transparent hover:text-[#F0F9FF]'
+                      ? 'text-[#E0F2FE] border-[#C084FC] font-bold system-violet-glow'
+                      : 'text-[#94A3B8] border-transparent hover:text-[#F8FAFC]'
                   }`}
                 >
                   {tab.label}
@@ -618,7 +618,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
               aria-label="تسجيل خروج"
               className="system-btn-secondary inline-flex items-center justify-center gap-2 w-10 h-10 md:w-auto md:h-auto md:px-4 md:py-2 md:min-h-[38px] text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
             >
-              <LogOut className="w-4 h-4 text-[#38BDF8]" />
+              <LogOut className="w-4 h-4 text-[#C084FC]" />
               <span className="hidden md:inline">تسجيل خروج</span>
             </button>
           </div>
@@ -626,7 +626,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
       </header>
 
       {/* Main Content Workspace (extra bottom clearance for fixed mobile tab bar) */}
-      <main className="max-w-7xl mx-auto px-3.5 sm:px-6 pt-5 pb-28 md:py-9 space-y-7 md:space-y-8 system-appear">
+      <main className="max-w-7xl mx-auto px-3.5 sm:px-6 pt-5 pb-28 md:py-9 space-y-8 md:space-y-9 system-appear">
         {/* Non-blocking amber reconnect / offline banner */}
         {(!isOnline || consecutiveFailures > 0) && (
           <div
@@ -664,7 +664,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
             <div>
               <div className="flex items-center gap-2.5">
                 <span className="system-diamond-mark" aria-hidden="true" />
-                <h1 className="text-xl sm:text-3xl font-extrabold text-[#F0F9FF] system-title-glow text-balance leading-[1.2]">
+                <h1 className="text-xl sm:text-3xl font-extrabold text-[#FFFFFF] system-title-glow text-balance leading-[1.2]">
                   {activeTab === 'overview' && 'متابعة الصالة لايف'}
                   {activeTab === 'devices' && 'الأجهزة والشاشات الشغالة'}
                   {activeTab === 'sales' && 'حركة المبيعات واليومية'}
@@ -672,7 +672,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
                   {activeTab === 'shifts' && 'الورديات والحضور'}
                 </h1>
               </div>
-              <p className="mt-1.5 text-xs sm:text-sm font-medium text-[#94A3B8] leading-[1.4]">
+              <p className="mt-1.5 text-xs sm:text-sm font-medium text-[#CBD5E1] leading-[1.4]">
                 {storeName}
                 {session.website_expiry
                   ? ` · ${session.is_trial ? 'فترة تجريبية' : 'اشتراك الموقع'} ساري لعند ${new Date(session.website_expiry).toLocaleDateString('en-US')}`
@@ -689,7 +689,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
               className="system-btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] md:min-h-[40px] text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap shrink-0"
             >
               <RefreshCw
-                className={`w-4 h-4 text-[#7DD3FC] ${isRefreshing ? 'animate-spin' : ''}`}
+                className={`w-4 h-4 text-[#BAE6FD] ${isRefreshing ? 'animate-spin' : ''}`}
               />
               <span>{isRefreshing ? 'جاري التحديث...' : 'تحديث البيانات'}</span>
             </button>
@@ -743,7 +743,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
       {/* Native Fixed Mobile Bottom App Tab Bar (thumb-zone ergonomic navigation) */}
       <nav
         aria-label="تنقل التطبيق"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 pb-safe bg-[#030A1C]/95 backdrop-blur-xl border-t border-[#38BDF8]/40 shadow-[0_-8px_28px_-12px_rgba(0,212,255,0.45)]"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 pb-safe bg-[#050314]/95 backdrop-blur-xl border-t border-[#A855F7]/60 shadow-[0_-8px_28px_-12px_rgba(168,85,247,0.58)]"
       >
         <div className="grid grid-cols-5 items-stretch h-[60px]">
           {NAV_TABS.map((tab) => {
@@ -759,18 +759,18 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
                 }}
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative flex flex-col items-center justify-center gap-1 min-h-[48px] transition-colors cursor-pointer active:scale-[0.96] ${
-                  isActive ? 'text-[#00D4FF]' : 'text-[#64748B] hover:text-[#CBD5E1]'
+                  isActive ? 'text-[#BAE6FD]' : 'text-[#64748B] hover:text-[#CBD5E1]'
                 }`}
               >
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-0 left-3 right-3 h-[2px] bg-[#00D4FF] shadow-[0_0_10px_#00D4FF]"
+                    className="absolute top-0 left-2.5 right-2.5 h-[2px] bg-[#E0F2FE] shadow-[0_0_10px_#C084FC,0_0_16px_#A855F7]"
                   />
                 )}
                 <Icon
                   className={`w-5 h-5 ${
-                    isActive ? 'drop-shadow-[0_0_6px_rgba(0,212,255,0.75)]' : ''
+                    isActive ? 'drop-shadow-[0_0_7px_rgba(192,132,252,0.85)]' : ''
                   }`}
                 />
                 <span className="text-[11px] font-bold leading-none whitespace-nowrap">

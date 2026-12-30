@@ -49,8 +49,8 @@ export function ShiftSection({
   if (isLoading) {
     return (
       <section aria-label="الورديات" className="space-y-4">
-        <div className="slanted-shift-bar h-14 bg-[#0B1C38]/80 animate-pulse" />
-        <div className="h-56 bg-[#08152E]/80 border border-[#38BDF8]/20 animate-pulse" />
+        <div className="slanted-shift-bar h-14 bg-[#120A2C]/80 animate-pulse" />
+        <div className="h-56 bg-[#0C081F]/80 border border-[#BAE6FD]/25 animate-pulse" />
       </section>
     );
   }
@@ -75,15 +75,15 @@ export function ShiftSection({
     : '--:--';
 
   return (
-    <section aria-label="الورديات" className="space-y-4">
+    <section aria-label="الورديات" className="space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <span className="system-diamond-mark" aria-hidden="true" />
-          <h2 className="text-lg sm:text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
+          <h2 className="text-lg sm:text-xl font-bold text-[#FFFFFF] system-title-glow leading-[1.2]">
             الوردية الحالية وسجل الحضور
           </h2>
         </div>
-        <span className="text-xs font-medium text-[#7DD3FC] tabular-nums">
+        <span className="text-xs font-medium text-[#BAE6FD] tabular-nums">
           {sortedShifts.length} سجل
         </span>
       </div>
@@ -96,28 +96,28 @@ export function ShiftSection({
 
       {/* Style 4 Diagonal Slanted Current Shift Ribbon Bar */}
       <div className="slanted-shift-wrap">
-        <div className="slanted-shift-bar bg-gradient-to-b from-[#0E2854] to-[#071633] text-[#F0F9FF] py-[14px] px-[26px] border-y border-[#00D4FF]/60">
+        <div className="slanted-shift-bar bg-gradient-to-b from-[#170C38] to-[#0A051B] text-[#F8FAFC] py-[14px] px-[26px] border-y border-[#C084FC]/70">
           {shiftWindow.isOpen && shiftWindow.shift ? (
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
-              <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#F0F9FF]">
-                <UserCheck className="w-4 h-4 text-[#34D399] shrink-0" />
+              <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#FFFFFF]">
+                <UserCheck className="w-4 h-4 text-[#4ADE80] shrink-0" />
                 <span>الوردية الحالية: {shiftWindow.employeeName}</span>
               </span>
               <span className="text-xs sm:text-sm font-semibold text-[#BAE6FD] tabular-nums">
                 - من <span dir="ltr">{openStartText}</span> إلى الآن
               </span>
-              <span aria-hidden="true" className="text-[#38BDF8]/45">
+              <span aria-hidden="true" className="text-[#C084FC]/60">
                 •
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[#34D399]">
+              <span className="text-xs sm:text-sm font-bold text-[#4ADE80] system-emerald-glow">
                 {sanitizeText(shiftWindow.shift.status, 40) || 'شغال توا'}
               </span>
-              <span aria-hidden="true" className="text-[#38BDF8]/45">
+              <span aria-hidden="true" className="text-[#C084FC]/60">
                 •
               </span>
               <span
                 dir="ltr"
-                className="text-base sm:text-lg font-extrabold text-[#38BDF8] system-title-glow leading-[1.2] tabular-nums"
+                className="text-base sm:text-lg font-extrabold text-[#FFFFFF] system-title-glow leading-[1.2] tabular-nums"
               >
                 {calculateShiftHours(shiftWindow.shiftStart, null, nowMs)}
               </span>
@@ -130,7 +130,7 @@ export function ShiftSection({
               </span>
               {shiftWindow.shift && (
                 <>
-                  <span aria-hidden="true" className="text-[#38BDF8]/45">
+                  <span aria-hidden="true" className="text-[#C084FC]/60">
                     •
                   </span>
                   <span className="text-xs sm:text-sm font-semibold text-[#E0F2FE]">
@@ -143,7 +143,7 @@ export function ShiftSection({
                       {closedEndText}
                     </span>
                   </span>
-                  <span aria-hidden="true" className="text-[#38BDF8]/45">
+                  <span aria-hidden="true" className="text-[#C084FC]/60">
                     •
                   </span>
                   <span
@@ -159,36 +159,38 @@ export function ShiftSection({
         </div>
       </div>
 
-      {/* Previous Shifts Table inside Holographic System Window */}
-      <div className="system-window overflow-hidden">
-        <div className="px-4 sm:px-5 py-3 bg-[#0C2144]/75 border-b border-[#38BDF8]/30 flex items-center justify-between gap-2">
+      {/* Previous Shifts Table inside Shadow Monarch Status Window (no overflow-hidden so violet rails stay visible) */}
+      <div className="system-window my-2 p-3 sm:p-4 space-y-3">
+        <div className="system-status-plaque px-4 py-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <span className="system-crest-icon" aria-hidden="true">
-              <Clock className="w-3.5 h-3.5 text-[#38BDF8]" />
+              <Clock className="w-3.5 h-3.5 text-[#BAE6FD]" />
             </span>
-            <h3 className="text-sm font-bold text-[#F0F9FF] leading-[1.2]">سجل الورديات السابقة</h3>
+            <h3 className="text-sm font-bold text-[#FFFFFF] system-title-glow leading-[1.2]">
+              سجل الورديات السابقة
+            </h3>
           </div>
-          <span className="text-xs font-medium text-[#7DD3FC] tabular-nums">
+          <span className="text-xs font-medium text-[#BAE6FD] tabular-nums">
             {sortedShifts.length} سجل
           </span>
         </div>
 
         {sortedShifts.length === 0 ? (
-          <div className="px-5 py-10 text-center text-sm text-[#94A3B8]">
+          <div className="system-inner-frame px-5 py-10 text-center text-sm text-[#94A3B8]">
             ما فيش ورديات مسجلة للمحل هذا توا.
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="system-inner-frame table-scroll-x">
             <table className="w-full text-right border-collapse">
               <thead>
-                <tr className="border-b border-[#38BDF8]/20 text-[12px] font-semibold text-[#7DD3FC] bg-[#061229]/80">
+                <tr className="border-b border-[#BAE6FD]/25 text-[12px] font-semibold text-[#BAE6FD] bg-[#0C081F]/88">
                   <th className="py-3 px-5 font-semibold">الموظف</th>
                   <th className="py-3 px-4 font-semibold">وقت الدخول</th>
                   <th className="py-3 px-4 font-semibold">وقت الخروج</th>
                   <th className="py-3 px-5 font-semibold text-left">الساعات</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#38BDF8]/12 text-sm">
+              <tbody className="divide-y divide-[#BAE6FD]/12 text-sm">
                 {sortedShifts.map((shift, idx) => {
                   const startVal = getCoalescedShiftStart(shift);
                   const endVal = getCoalescedShiftEnd(shift);
@@ -204,9 +206,9 @@ export function ShiftSection({
                   return (
                     <tr
                       key={`${shift.employee_name ?? 'staff'}-${startVal ?? idx}-${idx}`}
-                      className="hover:bg-[#0EA5E9]/10 transition-colors"
+                      className="hover:bg-[#A855F7]/12 transition-colors"
                     >
-                      <td className="py-3 px-5 font-semibold text-[#F0F9FF] whitespace-nowrap">
+                      <td className="py-3 px-5 font-semibold text-[#F8FAFC] whitespace-nowrap">
                         {getShiftEmployeeName(shift)}
                       </td>
                       <td
@@ -219,7 +221,9 @@ export function ShiftSection({
                       </td>
                       <td className="py-3 px-4 text-xs tabular-nums whitespace-nowrap">
                         {isOpen ? (
-                          <span className="text-[#34D399] font-bold">مازال شغال</span>
+                          <span className="text-[#4ADE80] system-emerald-glow font-bold">
+                            مازال شغال
+                          </span>
                         ) : (
                           <span dir="ltr" className="text-[#94A3B8]">
                             {rowCrossesMidnight
@@ -230,7 +234,7 @@ export function ShiftSection({
                       </td>
                       <td
                         dir="ltr"
-                        className="py-3 px-5 text-left text-xs font-bold text-[#38BDF8] tabular-nums whitespace-nowrap"
+                        className="py-3 px-5 text-left text-xs font-bold text-[#BAE6FD] tabular-nums whitespace-nowrap"
                       >
                         {calculateShiftHours(startVal, isOpen ? null : endVal, nowMs)}
                       </td>

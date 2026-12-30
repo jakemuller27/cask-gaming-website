@@ -59,7 +59,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 onClick={this.handleRetry}
                 className="system-btn-primary min-h-[40px] inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold cursor-pointer whitespace-nowrap"
               >
-                <RotateCcw className="w-4 h-4 text-[#38BDF8]" />
+                <RotateCcw className="w-4 h-4 text-[#BAE6FD]" />
                 <span>جرّب من جديد</span>
               </button>
               <button

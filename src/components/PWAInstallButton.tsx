@@ -24,7 +24,7 @@ export function PWAInstallButton({ compact = false }: PWAInstallButtonProps) {
           compact ? 'w-10 h-10 p-0' : 'min-h-[38px] px-3.5 py-2 text-xs'
         }`}
       >
-        <Download className="w-4 h-4 text-[#38BDF8] shrink-0" />
+        <Download className="w-4 h-4 text-[#C084FC] shrink-0" />
         {!compact && <span>تثبيت التطبيق</span>}
       </button>
     );
@@ -41,7 +41,7 @@ export function PWAInstallButton({ compact = false }: PWAInstallButtonProps) {
             compact ? 'w-10 h-10 p-0' : 'min-h-[38px] px-3.5 py-2 text-xs'
           }`}
         >
-          <Download className="w-4 h-4 text-[#38BDF8] shrink-0" />
+          <Download className="w-4 h-4 text-[#C084FC] shrink-0" />
           {!compact && <span>تثبيت على iPhone</span>}
         </button>
 
@@ -50,7 +50,7 @@ export function PWAInstallButton({ compact = false }: PWAInstallButtonProps) {
             role="dialog"
             aria-modal="true"
             aria-label="تثبيت التطبيق على iPhone"
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#020612]/80 backdrop-blur-sm p-0 sm:p-4"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#03020A]/85 backdrop-blur-sm p-0 sm:p-4"
             onClick={() => setShowIOSGuide(false)}
           >
             <div
@@ -58,14 +58,14 @@ export function PWAInstallButton({ compact = false }: PWAInstallButtonProps) {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Drag handle for mobile bottom sheet feel */}
-              <div className="sm:hidden w-12 h-1 bg-[#38BDF8]/40 mx-auto -mt-2 mb-2" />
+              <div className="sm:hidden w-12 h-1 bg-[#C084FC]/50 mx-auto -mt-2 mb-2" />
 
-              <div className="flex items-start justify-between gap-3 border-b border-[#38BDF8]/25 pb-3">
+              <div className="system-status-plaque flex items-center justify-between gap-3 px-3.5 py-2.5">
                 <div className="flex items-center gap-2.5">
                   <span className="system-crest-icon" aria-hidden="true">
-                    <Download className="w-3.5 h-3.5 text-[#38BDF8]" />
+                    <Download className="w-3.5 h-3.5 text-[#BAE6FD]" />
                   </span>
-                  <h3 className="text-base font-extrabold text-[#F0F9FF] system-title-glow">
+                  <h3 className="text-base font-extrabold text-[#FFFFFF] system-title-glow">
                     تثبيت التطبيق على هاتفك
                   </h3>
                 </div>
@@ -73,7 +73,7 @@ export function PWAInstallButton({ compact = false }: PWAInstallButtonProps) {
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label="إغلاق"
-                  className="w-9 h-9 inline-flex items-center justify-center text-[#94A3B8] hover:text-[#F0F9FF] cursor-pointer"
+                  className="w-9 h-9 inline-flex items-center justify-center text-[#94A3B8] hover:text-[#FFFFFF] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -81,15 +81,15 @@ export function PWAInstallButton({ compact = false }: PWAInstallButtonProps) {
 
               <ol className="space-y-3 text-sm text-[#CBD5E1] leading-[1.6]">
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#38BDF8] font-extrabold tabular-nums">1.</span>
+                  <span className="text-[#C084FC] font-extrabold tabular-nums">1.</span>
                   <span>
-                    اضغط على زر <strong className="text-[#F0F9FF] inline-flex items-center gap-1">المشاركة <Share className="w-3.5 h-3.5 text-[#38BDF8] inline" /></strong> في شريط Safari.
+                    اضغط على زر <strong className="text-[#FFFFFF] inline-flex items-center gap-1">المشاركة <Share className="w-3.5 h-3.5 text-[#BAE6FD] inline" /></strong> في شريط Safari.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="text-[#38BDF8] font-extrabold tabular-nums">2.</span>
+                  <span className="text-[#C084FC] font-extrabold tabular-nums">2.</span>
                   <span>
-                    اختر <strong className="text-[#F0F9FF]">إضافة إلى الصفحة الرئيسية</strong> ليفتح معك كتطبيق كامل الشاشة.
+                    اختر <strong className="text-[#FFFFFF]">إضافة إلى الصفحة الرئيسية</strong> ليفتح معك كتطبيق كامل الشاشة.
                   </span>
                 </li>
               </ol>

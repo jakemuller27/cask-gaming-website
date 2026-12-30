@@ -158,11 +158,11 @@ export function DailySummarySection({
           {[1, 2, 3].map((idx) => (
             <div
               key={idx}
-              className="slanted-summary-panel md:flex-1 h-24 bg-[#0B1C38]/80 animate-pulse"
+              className="slanted-summary-panel md:flex-1 h-24 bg-[#120A2C]/80 animate-pulse"
             />
           ))}
         </div>
-        <div className="h-24 bg-[#08152E]/80 border border-[#38BDF8]/20 animate-pulse" />
+        <div className="h-24 bg-[#0C081F]/80 border border-[#BAE6FD]/25 animate-pulse" />
       </section>
     );
   }
@@ -174,23 +174,23 @@ export function DailySummarySection({
       : 'لا توجد ورديات';
 
   return (
-    <section aria-label="ملخص الوردية" className="space-y-5">
+    <section aria-label="ملخص الوردية" className="space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <span className="system-diamond-mark" aria-hidden="true" />
-          <h2 className="text-lg sm:text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
+          <h2 className="text-lg sm:text-xl font-bold text-[#FFFFFF] system-title-glow leading-[1.2]">
             ملخص دخل الوردية
           </h2>
         </div>
-        <span className="text-xs font-medium text-[#7DD3FC] tabular-nums">
+        <span className="text-xs font-medium text-[#BAE6FD] tabular-nums">
           {scopeBadge} · {summary.shiftCount} عملية بيع
         </span>
       </div>
 
-      {/* Style 4 Diagonal Slanted Panels — Holographic Solo Leveling System Palette */}
+      {/* Style 4 Diagonal Slanted Panels — Shadow Monarch Obsidian-Violet + Frost-Cyan + Gold */}
       <div className="slanted-summary-group flex flex-col gap-[5px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[21px]">
-        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-gradient-to-b from-[#0C254F] to-[#06132B] pt-[18px] pb-[22px] px-[28px] flex flex-col items-center justify-center text-center border-t border-[#38BDF8]/65">
-          <p className="text-[12px] font-semibold text-[#7DD3FC]">إجمالي الوردية</p>
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-gradient-to-b from-[#0D0720] to-[#060312] pt-[18px] pb-[22px] px-[28px] flex flex-col items-center justify-center text-center border-t border-[#BAE6FD]/65">
+          <p className="text-[12px] font-semibold text-[#BAE6FD]">إجمالي الوردية</p>
           <p
             dir="ltr"
             className="mt-1 text-[26px] font-extrabold text-[#FFFFFF] system-title-glow leading-[1.2] tabular-nums"
@@ -199,21 +199,21 @@ export function DailySummarySection({
           </p>
         </div>
 
-        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-gradient-to-b from-[#103063] to-[#081A3A] pt-[18px] pb-[22px] px-[28px] flex flex-col items-center justify-center text-center border-t border-[#00D4FF]/70">
-          <p className="text-[12px] font-semibold text-[#BAE6FD]">إجمالي الألعاب</p>
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-gradient-to-b from-[#190D3A] to-[#0B061D] pt-[18px] pb-[22px] px-[28px] flex flex-col items-center justify-center text-center border-t border-[#C084FC]/80">
+          <p className="text-[12px] font-semibold text-[#E9D5FF]">إجمالي الألعاب</p>
           <p
             dir="ltr"
-            className="mt-1 text-[26px] font-extrabold text-[#38BDF8] system-title-glow leading-[1.2] tabular-nums"
+            className="mt-1 text-[26px] font-extrabold text-[#BAE6FD] system-title-glow leading-[1.2] tabular-nums"
           >
             {formatCurrency(summary.gamesTotal)}
           </p>
         </div>
 
         <div className="slanted-summary-panel md:flex-1 min-w-0 bg-gradient-to-b from-[#FBBF24] to-[#D97706] pt-[18px] pb-[22px] px-[28px] flex flex-col items-center justify-center text-center border-t border-[#FEF3C7]/75">
-          <p className="text-[12px] font-bold text-[#030712]">إجمالي المنتجات والمشروبات</p>
+          <p className="text-[12px] font-bold text-[#03020A]">إجمالي المنتجات والمشروبات</p>
           <p
             dir="ltr"
-            className="mt-1 text-[26px] font-extrabold text-[#030712] leading-[1.2] tabular-nums"
+            className="mt-1 text-[26px] font-extrabold text-[#03020A] leading-[1.2] tabular-nums"
           >
             {formatCurrency(summary.productsTotal)}
           </p>
@@ -221,56 +221,58 @@ export function DailySummarySection({
       </div>
 
       {/* Breakdown by normalized device_type within this shift window */}
-      <div className="system-window p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-5 border-b border-[#38BDF8]/25">
+      <div className="system-window my-2 p-4 sm:p-6">
+        <div className="system-status-plaque flex flex-wrap items-center justify-between gap-3 px-4 py-3 mb-5">
           <div>
-            <h3 className="text-sm font-bold text-[#F0F9FF] leading-[1.2]">
+            <h3 className="text-sm font-bold text-[#FFFFFF] system-title-glow leading-[1.2]">
               تفصيل الدخل حسب نوع الجهاز
             </h3>
-            <p className="text-xs font-medium text-[#94A3B8] tabular-nums mt-0.5">
+            <p className="text-xs font-medium text-[#CBD5E1] tabular-nums mt-0.5">
               {summary.shiftCount} عملية مكتملة في {scopeBadge}
             </p>
           </div>
-          <span className="text-xs font-medium text-[#7DD3FC]">{scopeBadge}</span>
+          <span className="text-xs font-bold text-[#4ADE80] system-emerald-glow">{scopeBadge}</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-          {summary.deviceRows.map((item) => {
-            const sharePercent =
-              summary.totalShift > 0
-                ? Math.min(100, (item.total / summary.totalShift) * 100)
-                : 0;
+        <div className="system-inner-frame p-4 sm:p-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {summary.deviceRows.map((item) => {
+              const sharePercent =
+                summary.totalShift > 0
+                  ? Math.min(100, (item.total / summary.totalShift) * 100)
+                  : 0;
 
-            return (
-              <div
-                key={item.label}
-                className="flex flex-col justify-between pb-3.5 sm:pb-0 border-b sm:border-b-0 border-[#38BDF8]/15 last:border-b-0"
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <div className="min-w-0">
-                    <span className="text-xs font-semibold text-[#F0F9FF] block truncate">
-                      {item.label}
-                    </span>
-                    <span className="text-[11px] font-medium text-[#94A3B8] tabular-nums">
-                      {item.count} عملية
+              return (
+                <div
+                  key={item.label}
+                  className="flex flex-col justify-between pb-3.5 sm:pb-0 border-b sm:border-b-0 border-[#BAE6FD]/18 last:border-b-0"
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="text-xs font-semibold text-[#F8FAFC] block truncate">
+                        {item.label}
+                      </span>
+                      <span className="text-[11px] font-medium text-[#4ADE80] tabular-nums">
+                        {item.count} عملية
+                      </span>
+                    </div>
+                    <span
+                      dir="ltr"
+                      className="text-sm font-bold text-[#FFFFFF] system-title-glow tabular-nums shrink-0"
+                    >
+                      {formatCurrency(item.total)}
                     </span>
                   </div>
-                  <span
-                    dir="ltr"
-                    className="text-sm font-bold text-[#38BDF8] system-title-glow tabular-nums shrink-0"
-                  >
-                    {formatCurrency(item.total)}
-                  </span>
+                  <div className="mt-2.5 system-mana-track">
+                    <div
+                      className="system-mana-fill"
+                      style={{ width: `${sharePercent}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="mt-2.5 system-mana-track">
-                  <div
-                    className="system-mana-fill"
-                    style={{ width: `${sharePercent}%` }}
-                  />
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

@@ -65,10 +65,10 @@ function FallbackConfigScreen() {
   return (
     <div className="min-h-screen system-backdrop text-[#F0F9FF] flex items-center justify-center px-4 py-10">
       <div className="system-window w-full max-w-md p-6 sm:p-7 space-y-5">
-        <div className="flex items-start gap-3 border-b border-[#38BDF8]/25 pb-4">
+        <div className="flex items-start gap-3 border-b border-[#BAE6FD]/30 pb-4">
           <AlertTriangle className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" />
           <div>
-            <h1 className="text-lg font-extrabold text-[#F0F9FF] system-title-glow leading-[1.2]">
+            <h1 className="text-lg font-extrabold text-[#FFFFFF] system-title-glow leading-[1.2]">
               Config missing
             </h1>
             <p className="mt-1 text-xs font-medium text-[#94A3B8] leading-[1.4]">
@@ -254,9 +254,9 @@ export default function App() {
 
   if (view === 'booting') {
     return (
-      <div className="min-h-screen system-backdrop text-[#F0F9FF] flex flex-col items-center justify-center gap-4 px-4">
+      <div className="min-h-screen system-backdrop text-[#F8FAFC] flex flex-col items-center justify-center gap-4 px-4">
         <div className="system-window px-8 py-6 flex flex-col items-center gap-3">
-          <Loader2 className="w-7 h-7 animate-spin text-[#38BDF8]" />
+          <Loader2 className="w-7 h-7 animate-spin text-[#C084FC]" />
           <p className="text-sm font-semibold text-[#BAE6FD]">جاري التحقق من اشتراك المحل...</p>
         </div>
       </div>

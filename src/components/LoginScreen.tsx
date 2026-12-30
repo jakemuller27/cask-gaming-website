@@ -56,19 +56,20 @@ export function LoginScreen({
   const displayError = localError || errorMessage;
 
   return (
-    <div className="relative min-h-screen bg-[#020611] text-[#F0F9FF] flex items-center justify-center px-4 sm:px-8 pt-[calc(2rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] overflow-hidden">
-      {/* Dark holographic command chamber backdrop */}
-      <div className="fixed inset-0 z-0 pointer-events-none select-none system-backdrop">
+    <div className="relative min-h-screen bg-[#03020A] text-[#F8FAFC] flex items-center justify-center px-4 sm:px-8 pt-[calc(2.5rem+env(safe-area-inset-top))] pb-[calc(2.5rem+env(safe-area-inset-bottom))] overflow-x-clip">
+      {/* Dark Shadow Monarch obsidian-violet chamber backdrop */}
+      <div className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden system-backdrop">
         {!backdropFailed && (
           <img
             src={portalBackdrop}
-            alt="خلفية قاعة تحكم إلكترونية داكنة بإضاءة زرقاء"
+            alt="خلفية قاعة تحكم إلكترونية داكنة بإضاءة بنفسجية وزرقاء"
             referrerPolicy="no-referrer"
             onError={() => setBackdropFailed(true)}
-            className="w-full h-full object-cover object-center opacity-70"
+            className="w-full h-full object-cover object-center opacity-55 hue-rotate-[38deg] saturate-125"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#030712]/90 via-[#030712]/45 to-[#030712]/75" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_50%_18%,rgba(168,85,247,0.34),transparent_68%)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#03020A]/94 via-[#060318]/60 to-[#03020A]/82" />
       </div>
 
       {/* Two-Column Layout */}
@@ -76,19 +77,19 @@ export function LoginScreen({
         {/* Brand & System Overview */}
         <div className="lg:col-span-6 space-y-6 text-right">
           <div className="flex items-center gap-4">
-            <div className="relative p-1 border border-[#38BDF8]/45 bg-[#061024]/90 shrink-0 shadow-[0_0_20px_-6px_rgba(14,165,233,0.5)]">
+            <div className="relative p-1 border border-[#BAE6FD]/60 bg-[#08041C]/90 shrink-0 shadow-[0_0_22px_-6px_rgba(168,85,247,0.75)]">
               <img
                 src={BRAND_LOGO}
                 alt="شعار نظام البشتي"
                 referrerPolicy="no-referrer"
-                className="w-20 h-20 sm:w-24 sm:h-24 object-cover bg-[#050B18]"
+                className="w-20 h-20 sm:w-24 sm:h-24 object-cover bg-[#03020A]"
               />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-bold text-[#38BDF8]">
+              <p className="text-xs font-bold text-[#C084FC] system-violet-glow">
                 نظام البشتي لإدارة صالات الألعاب
               </p>
-              <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#F0F9FF] system-title-glow text-balance leading-[1.2]">
+              <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] system-title-glow text-balance leading-[1.2]">
                 بوابة أصحاب صالات الألعاب
               </h1>
             </div>
@@ -101,42 +102,40 @@ export function LoginScreen({
           <div className="system-divider max-w-xl" />
 
           <div className="hidden sm:grid grid-cols-3 gap-6 max-w-xl">
-            <div>
-              <p className="text-xs font-bold text-[#38BDF8]">متابعة الأجهزة</p>
-              <p className="mt-1 text-xs text-[#94A3B8] leading-[1.5]">
+            <div className="system-inner-frame p-3.5">
+              <p className="text-xs font-bold text-[#4ADE80] system-emerald-glow">متابعة الأجهزة</p>
+              <p className="mt-1 text-xs text-[#CBD5E1] leading-[1.5]">
                 زمن الجلسة والحساب بالدينار الليبي
               </p>
             </div>
-            <div>
-              <p className="text-xs font-bold text-[#38BDF8]">المبيعات واليومية</p>
-              <p className="mt-1 text-xs text-[#94A3B8] leading-[1.5]">
+            <div className="system-inner-frame p-3.5">
+              <p className="text-xs font-bold text-[#BAE6FD]">المبيعات واليومية</p>
+              <p className="mt-1 text-xs text-[#CBD5E1] leading-[1.5]">
                 تحديث مباشر مع حركة الكاشير
               </p>
             </div>
-            <div>
-              <p className="text-xs font-bold text-[#38BDF8]">إيصالات PDF</p>
-              <p className="mt-1 text-xs text-[#94A3B8] leading-[1.5]">
+            <div className="system-inner-frame p-3.5">
+              <p className="text-xs font-bold text-[#C084FC]">إيصالات PDF</p>
+              <p className="mt-1 text-xs text-[#CBD5E1] leading-[1.5]">
                 تحميل ومشاركة فورية للفواتير
               </p>
             </div>
           </div>
         </div>
 
-        {/* Floating Holographic System Login Window */}
-        <div className="lg:col-span-6">
+        {/* Floating Shadow Monarch Status Window Login */}
+        <div className="lg:col-span-6 py-2">
           <div className="system-window system-appear w-full max-w-md mx-auto lg:mr-auto lg:ml-0 p-6 sm:p-8 backdrop-blur-md">
-            <div className="mb-6 pb-4 border-b border-[#38BDF8]/25 flex items-start gap-3">
-              <span className="system-crest-icon mt-1" aria-hidden="true">
-                <ShieldCheck className="w-4 h-4 text-[#38BDF8]" />
-              </span>
-              <div>
-                <h2 className="text-2xl font-extrabold text-[#F0F9FF] system-title-glow">
+            <div className="system-status-plaque mb-6 px-4 py-3 text-center">
+              <div className="inline-flex items-center justify-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#BAE6FD]" />
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#FFFFFF] system-title-glow">
                   تسجيل الدخول
                 </h2>
-                <p className="mt-1 text-sm text-[#94A3B8]">
-                  اكتب اسم المحل ومفتاح الترخيص بش تخش للوحة التحكم.
-                </p>
               </div>
+              <p className="mt-1 text-xs sm:text-sm text-[#CBD5E1]">
+                اكتب اسم المحل ومفتاح الترخيص بش تخش للوحة التحكم.
+              </p>
             </div>
 
             <form onSubmit={handleFormSubmit} className="space-y-5">
@@ -148,7 +147,7 @@ export function LoginScreen({
                   اسم المحل
                 </label>
                 <div className="relative">
-                  <Store className="w-4 h-4 text-[#38BDF8]/80 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Store className="w-4 h-4 text-[#C084FC]/90 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="store-name"
                     type="text"
@@ -170,7 +169,7 @@ export function LoginScreen({
                   مفتاح الترخيص
                 </label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 text-[#38BDF8]/80 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <KeyRound className="w-4 h-4 text-[#C084FC]/90 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="license-key"
                     type="password"
@@ -195,9 +194,9 @@ export function LoginScreen({
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded-[2px] border border-[#38BDF8]/50 bg-[#040B1A] accent-[#0EA5E9] cursor-pointer"
+                    className="w-4 h-4 rounded-[2px] border border-[#BAE6FD]/60 bg-[#060418] accent-[#A855F7] cursor-pointer"
                   />
-                  <span className="text-xs font-semibold text-[#CBD5E1]">تذكرني</span>
+                  <span className="text-xs font-semibold text-[#E2E8F0]">تذكرني</span>
                 </label>
               </div>
 
@@ -217,7 +216,7 @@ export function LoginScreen({
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-[#38BDF8]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#BAE6FD]" />
                     <span>جاري التحقق من المفتاح...</span>
                   </>
                 ) : (

@@ -74,29 +74,29 @@ export function InvoicesSection({
   if (isLoading) {
     return (
       <section aria-label="الفواتير" className="space-y-4">
-        <div className="h-7 w-44 bg-[#0B1C38]/80 animate-pulse" />
-        <div className="h-64 bg-[#08152E]/80 border border-[#38BDF8]/20 animate-pulse" />
+        <div className="h-7 w-44 bg-[#120A2C]/80 animate-pulse" />
+        <div className="h-64 bg-[#0C081F]/80 border border-[#BAE6FD]/25 animate-pulse" />
       </section>
     );
   }
 
   return (
-    <section aria-label="الفواتير" className="space-y-4">
+    <section aria-label="الفواتير" className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2.5">
             <span className="system-diamond-mark" aria-hidden="true" />
-            <h2 className="text-lg sm:text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
+            <h2 className="text-lg sm:text-xl font-bold text-[#FFFFFF] system-title-glow leading-[1.2]">
               الفواتير
             </h2>
           </div>
-          <p className="text-xs font-medium text-[#7DD3FC] tabular-nums mt-1">
+          <p className="text-xs font-medium text-[#BAE6FD] tabular-nums mt-1">
             إيصالات PDF جاهزة للتحميل والمشاركة · {filteredInvoices.length} فاتورة في الوردية
           </p>
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-[#38BDF8]/75 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#C084FC]/85 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             maxLength={80}
@@ -116,34 +116,36 @@ export function InvoicesSection({
       )}
 
       {feedback && (
-        <div className="system-window px-4 py-3 text-xs text-[#E0F2FE] flex items-center justify-between gap-3">
+        <div className="system-window my-2 px-4 py-3 text-xs text-[#E0F2FE] flex items-center justify-between gap-3">
           <span>{feedback}</span>
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-[#38BDF8] font-bold hover:underline cursor-pointer shrink-0"
+            className="text-[#C084FC] font-bold hover:underline cursor-pointer shrink-0"
           >
             إخفاء
           </button>
         </div>
       )}
 
-      <div className="system-window overflow-hidden">
-        <div className="px-4 sm:px-5 py-3 bg-[#0C2144]/75 border-b border-[#38BDF8]/30 flex items-center justify-between gap-2">
+      <div className="system-window my-2 p-3 sm:p-4 space-y-3">
+        <div className="system-status-plaque px-4 py-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <span className="system-crest-icon" aria-hidden="true">
-              <FileText className="w-3.5 h-3.5 text-[#38BDF8]" />
+              <FileText className="w-3.5 h-3.5 text-[#BAE6FD]" />
             </span>
-            <h3 className="text-sm font-bold text-[#F0F9FF] leading-[1.2]">سجل الإيصالات</h3>
+            <h3 className="text-sm font-bold text-[#FFFFFF] system-title-glow leading-[1.2]">
+              سجل الإيصالات
+            </h3>
           </div>
-          <span className="text-xs font-medium text-[#7DD3FC] tabular-nums">
+          <span className="text-xs font-bold text-[#4ADE80] system-emerald-glow tabular-nums">
             {filteredInvoices.length} فاتورة
           </span>
         </div>
 
         {filteredInvoices.length === 0 ? (
-          <div className="px-5 py-12 text-center">
-            <FileText className="w-6 h-6 text-[#38BDF8]/65 mx-auto mb-2" />
+          <div className="system-inner-frame px-5 py-12 text-center">
+            <FileText className="w-6 h-6 text-[#C084FC]/70 mx-auto mb-2" />
             <p className="text-sm text-[#94A3B8]">
               {invoices.length === 0
                 ? 'ما فيش فواتير مسجلة في الوردية هذه توا.'
@@ -151,9 +153,9 @@ export function InvoicesSection({
             </p>
           </div>
         ) : (
-          <>
+          <div className="system-inner-frame">
             {/* Mobile Cards */}
-            <div className="divide-y divide-[#38BDF8]/12 md:hidden">
+            <div className="divide-y divide-[#BAE6FD]/14 md:hidden">
               {filteredInvoices.map((inv, idx) => {
                 const dlBusy = busyId === `dl-${inv.invoice_id}`;
                 const shBusy = busyId === `sh-${inv.invoice_id}`;
@@ -165,10 +167,10 @@ export function InvoicesSection({
                   <div key={`${cleanId}-${idx}`} className="p-4 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p dir="ltr" className="text-xs font-bold text-[#38BDF8] text-right">
+                        <p dir="ltr" className="text-xs font-bold text-[#BAE6FD] text-right">
                           #{cleanId}
                         </p>
-                        <p className="text-sm font-semibold text-[#F0F9FF] truncate mt-0.5">
+                        <p className="text-sm font-semibold text-[#F8FAFC] truncate mt-0.5">
                           {cleanCustomer}
                         </p>
                       </div>
@@ -223,10 +225,10 @@ export function InvoicesSection({
             </div>
 
             {/* Tablet & Desktop Table */}
-            <div className="hidden md:block overflow-x-auto">
+            <div className="hidden md:block table-scroll-x">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="border-b border-[#38BDF8]/25 text-[12px] font-semibold text-[#7DD3FC] bg-[#061229]/85">
+                  <tr className="border-b border-[#BAE6FD]/25 text-[12px] font-semibold text-[#BAE6FD] bg-[#0C081F]/88">
                     <th className="py-3 px-5 font-semibold">رقم الفاتورة</th>
                     <th className="py-3 px-4 font-semibold">الزبون</th>
                     <th className="py-3 px-4 font-semibold">الموظف</th>
@@ -235,7 +237,7 @@ export function InvoicesSection({
                     <th className="py-3 px-5 font-semibold text-left">إجراءات PDF</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#38BDF8]/12 text-sm">
+                <tbody className="divide-y divide-[#BAE6FD]/12 text-sm">
                   {filteredInvoices.map((inv, idx) => {
                     const dlBusy = busyId === `dl-${inv.invoice_id}`;
                     const shBusy = busyId === `sh-${inv.invoice_id}`;
@@ -246,15 +248,15 @@ export function InvoicesSection({
                     return (
                       <tr
                         key={`${cleanId}-${idx}`}
-                        className="hover:bg-[#0EA5E9]/10 transition-colors"
+                        className="hover:bg-[#A855F7]/12 transition-colors"
                       >
                         <td
                           dir="ltr"
-                          className="py-3 px-5 text-xs font-bold text-[#38BDF8] whitespace-nowrap text-right"
+                          className="py-3 px-5 text-xs font-bold text-[#BAE6FD] whitespace-nowrap text-right"
                         >
                           #{cleanId}
                         </td>
-                        <td className="py-3 px-4 font-semibold text-[#F0F9FF] whitespace-nowrap">
+                        <td className="py-3 px-4 font-semibold text-[#F8FAFC] whitespace-nowrap">
                           {cleanCustomer}
                         </td>
                         <td className="py-3 px-4 text-[#CBD5E1] whitespace-nowrap">{cleanEmp}</td>
@@ -307,7 +309,7 @@ export function InvoicesSection({
                 </tbody>
               </table>
             </div>
-          </>
+          </div>
         )}
       </div>
     </section>

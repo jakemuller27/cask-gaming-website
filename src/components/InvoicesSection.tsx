@@ -84,10 +84,13 @@ export function InvoicesSection({
     <section aria-label="الفواتير" className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
-            الفواتير
-          </h2>
-          <p className="text-xs font-medium text-[#7DD3FC] tabular-nums mt-0.5">
+          <div className="flex items-center gap-2.5">
+            <span className="system-diamond-mark" aria-hidden="true" />
+            <h2 className="text-lg sm:text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
+              الفواتير
+            </h2>
+          </div>
+          <p className="text-xs font-medium text-[#7DD3FC] tabular-nums mt-1">
             إيصالات PDF جاهزة للتحميل والمشاركة · {filteredInvoices.length} فاتورة في الوردية
           </p>
         </div>
@@ -101,7 +104,7 @@ export function InvoicesSection({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="دور برقم الفاتورة أو اسم الزبون..."
             aria-label="بحث في الفواتير"
-            className="system-input w-full min-h-[42px] pr-10 pl-3 py-1.5 text-xs"
+            className="system-input w-full min-h-[44px] sm:min-h-[42px] pr-10 pl-3 py-1.5 text-xs"
           />
         </div>
       </div>
@@ -126,6 +129,18 @@ export function InvoicesSection({
       )}
 
       <div className="system-window overflow-hidden">
+        <div className="px-4 sm:px-5 py-3 bg-[#0C2144]/75 border-b border-[#38BDF8]/30 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="system-crest-icon" aria-hidden="true">
+              <FileText className="w-3.5 h-3.5 text-[#38BDF8]" />
+            </span>
+            <h3 className="text-sm font-bold text-[#F0F9FF] leading-[1.2]">سجل الإيصالات</h3>
+          </div>
+          <span className="text-xs font-medium text-[#7DD3FC] tabular-nums">
+            {filteredInvoices.length} فاتورة
+          </span>
+        </div>
+
         {filteredInvoices.length === 0 ? (
           <div className="px-5 py-12 text-center">
             <FileText className="w-6 h-6 text-[#38BDF8]/65 mx-auto mb-2" />
@@ -173,12 +188,12 @@ export function InvoicesSection({
                       <span>{cleanEmp}</span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 pt-1">
+                    <div className="grid grid-cols-2 gap-2.5 pt-1">
                       <button
                         type="button"
                         disabled={dlBusy || shBusy}
                         onClick={() => handleDownload(inv)}
-                        className="system-btn-secondary min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap"
+                        className="system-btn-secondary min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold cursor-pointer whitespace-nowrap"
                       >
                         {dlBusy ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -192,7 +207,7 @@ export function InvoicesSection({
                         type="button"
                         disabled={dlBusy || shBusy}
                         onClick={() => handleShare(inv)}
-                        className="system-btn-primary min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap"
+                        className="system-btn-primary min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold cursor-pointer whitespace-nowrap"
                       >
                         {shBusy ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />

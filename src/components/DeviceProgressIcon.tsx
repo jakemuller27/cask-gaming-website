@@ -92,9 +92,35 @@ export function DeviceProgressIcon({
 
   return (
     <div className="relative w-44 h-36 flex items-center justify-center select-none">
+      {isPlaying && (
+        <svg
+          viewBox="0 0 160 160"
+          className="reticle-spin absolute inset-0 w-full h-full pointer-events-none opacity-45"
+          aria-hidden="true"
+        >
+          <circle
+            cx="80"
+            cy="80"
+            r="68"
+            fill="none"
+            stroke={activeStrokeColor}
+            strokeWidth="0.9"
+            strokeDasharray="6 10"
+          />
+          <circle
+            cx="80"
+            cy="80"
+            r="61"
+            fill="none"
+            stroke={activeStrokeColor}
+            strokeWidth="0.5"
+            strokeDasharray="2 14"
+          />
+        </svg>
+      )}
       <svg
         viewBox={spec.viewBox}
-        className="w-full h-full overflow-visible"
+        className="relative z-10 w-full h-full overflow-visible"
         aria-hidden="true"
       >
         <defs>

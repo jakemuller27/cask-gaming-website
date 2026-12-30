@@ -176,17 +176,20 @@ export function DailySummarySection({
   return (
     <section aria-label="ملخص الوردية" className="space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
-          ملخص دخل الوردية
-        </h2>
+        <div className="flex items-center gap-2.5">
+          <span className="system-diamond-mark" aria-hidden="true" />
+          <h2 className="text-lg sm:text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
+            ملخص دخل الوردية
+          </h2>
+        </div>
         <span className="text-xs font-medium text-[#7DD3FC] tabular-nums">
           {scopeBadge} · {summary.shiftCount} عملية بيع
         </span>
       </div>
 
       {/* Style 4 Diagonal Slanted Panels — Holographic Solo Leveling System Palette */}
-      <div className="slanted-summary-group flex flex-col gap-[4px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[21px]">
-        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#07152E] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
+      <div className="slanted-summary-group flex flex-col gap-[5px] md:flex-row md:gap-0 md:[&>*:not(:first-child)]:-ms-[21px]">
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-gradient-to-b from-[#0C254F] to-[#06132B] pt-[18px] pb-[22px] px-[28px] flex flex-col items-center justify-center text-center border-t border-[#38BDF8]/65">
           <p className="text-[12px] font-semibold text-[#7DD3FC]">إجمالي الوردية</p>
           <p
             dir="ltr"
@@ -196,7 +199,7 @@ export function DailySummarySection({
           </p>
         </div>
 
-        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#0D2347] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-gradient-to-b from-[#103063] to-[#081A3A] pt-[18px] pb-[22px] px-[28px] flex flex-col items-center justify-center text-center border-t border-[#00D4FF]/70">
           <p className="text-[12px] font-semibold text-[#BAE6FD]">إجمالي الألعاب</p>
           <p
             dir="ltr"
@@ -206,11 +209,11 @@ export function DailySummarySection({
           </p>
         </div>
 
-        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-[#F59E0B] pt-[18px] pb-[22px] px-[30px] flex flex-col items-center justify-center text-center">
-          <p className="text-[12px] font-semibold text-[#050A18]">إجمالي المنتجات والمشروبات</p>
+        <div className="slanted-summary-panel md:flex-1 min-w-0 bg-gradient-to-b from-[#FBBF24] to-[#D97706] pt-[18px] pb-[22px] px-[28px] flex flex-col items-center justify-center text-center border-t border-[#FEF3C7]/75">
+          <p className="text-[12px] font-bold text-[#030712]">إجمالي المنتجات والمشروبات</p>
           <p
             dir="ltr"
-            className="mt-1 text-[26px] font-extrabold text-[#050A18] leading-[1.2] tabular-nums"
+            className="mt-1 text-[26px] font-extrabold text-[#030712] leading-[1.2] tabular-nums"
           >
             {formatCurrency(summary.productsTotal)}
           </p>
@@ -218,8 +221,8 @@ export function DailySummarySection({
       </div>
 
       {/* Breakdown by normalized device_type within this shift window */}
-      <div className="system-window p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b border-[#38BDF8]/25">
+      <div className="system-window p-4 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-5 border-b border-[#38BDF8]/25">
           <div>
             <h3 className="text-sm font-bold text-[#F0F9FF] leading-[1.2]">
               تفصيل الدخل حسب نوع الجهاز
@@ -241,7 +244,7 @@ export function DailySummarySection({
             return (
               <div
                 key={item.label}
-                className="flex flex-col justify-between pb-3 sm:pb-0 border-b sm:border-b-0 border-[#38BDF8]/15 last:border-b-0"
+                className="flex flex-col justify-between pb-3.5 sm:pb-0 border-b sm:border-b-0 border-[#38BDF8]/15 last:border-b-0"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <div className="min-w-0">
@@ -254,14 +257,14 @@ export function DailySummarySection({
                   </div>
                   <span
                     dir="ltr"
-                    className="text-sm font-bold text-[#38BDF8] tabular-nums shrink-0"
+                    className="text-sm font-bold text-[#38BDF8] system-title-glow tabular-nums shrink-0"
                   >
                     {formatCurrency(item.total)}
                   </span>
                 </div>
-                <div className="mt-2.5 h-1.5 w-full bg-[#040D1F] border border-[#38BDF8]/20 overflow-hidden">
+                <div className="mt-2.5 system-mana-track">
                   <div
-                    className="h-full bg-[#38BDF8] shadow-[0_0_8px_rgba(56,189,248,0.65)] transition-all duration-300"
+                    className="system-mana-fill"
                     style={{ width: `${sharePercent}%` }}
                   />
                 </div>

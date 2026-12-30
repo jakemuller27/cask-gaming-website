@@ -89,16 +89,19 @@ export function LiveDevicesSection({
     <section aria-label="الأجهزة لايف" className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
-            الأجهزة شغالة لايف
-          </h2>
-          <p className="text-xs font-medium text-[#7DD3FC] tabular-nums mt-0.5">
+          <div className="flex items-center gap-2.5">
+            <span className="system-diamond-mark" aria-hidden="true" />
+            <h2 className="text-lg sm:text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
+              الأجهزة شغالة لايف
+            </h2>
+          </div>
+          <p className="text-xs font-medium text-[#7DD3FC] tabular-nums mt-1">
             {counts.playing} يلعب توا · {counts.available} فاضي · {counts.total} المجموع
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-1 p-1 bg-[#061229] border border-[#38BDF8]/30">
+          <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto items-center gap-1 p-1 bg-[#061229] border border-[#38BDF8]/35">
             {(
               [
                 { id: 'all', label: 'الكل' },
@@ -110,9 +113,9 @@ export function LiveDevicesSection({
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`px-3.5 py-1.5 min-h-[32px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+                className={`px-3.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-[34px] text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 border active:scale-[0.97] ${
                   statusFilter === tab.id
-                    ? 'bg-[#0EA5E9]/25 border-[#38BDF8] text-[#F0F9FF]'
+                    ? 'bg-[#0EA5E9]/28 border-[#00D4FF] text-[#F0F9FF] shadow-[inset_0_0_10px_-4px_#00D4FF]'
                     : 'border-transparent text-[#94A3B8] hover:text-[#F0F9FF]'
                 }`}
               >
@@ -126,7 +129,7 @@ export function LiveDevicesSection({
               aria-label="تصفية حسب نوع الجهاز"
               value={typeFilter}
               onChange={(e) => setTypeFilter(sanitizeText(e.target.value, 50) || 'all')}
-              className="system-input min-h-[40px] px-3 py-1.5 text-xs font-semibold cursor-pointer"
+              className="system-input w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-3 py-1.5 text-xs font-semibold cursor-pointer"
             >
               {deviceTypes.map((type) => (
                 <option key={type} value={type} className="bg-[#061229] text-[#F0F9FF]">

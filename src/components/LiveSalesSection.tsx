@@ -30,9 +30,12 @@ export function LiveSalesSection({ sales, isLoading, error }: LiveSalesSectionPr
   return (
     <section aria-label="حركة المبيعات لايف" className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
-          حركة المبيعات لايف
-        </h2>
+        <div className="flex items-center gap-2.5">
+          <span className="system-diamond-mark" aria-hidden="true" />
+          <h2 className="text-lg sm:text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
+            حركة المبيعات لايف
+          </h2>
+        </div>
         <span className="text-xs font-medium text-[#7DD3FC] tabular-nums">
           الأحدث فوق · {sales.length} عملية في الوردية
         </span>
@@ -45,6 +48,18 @@ export function LiveSalesSection({ sales, isLoading, error }: LiveSalesSectionPr
       )}
 
       <div className="system-window overflow-hidden">
+        <div className="px-4 sm:px-5 py-3 bg-[#0C2144]/75 border-b border-[#38BDF8]/30 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="system-crest-icon" aria-hidden="true">
+              <ReceiptText className="w-3.5 h-3.5 text-[#38BDF8]" />
+            </span>
+            <h3 className="text-sm font-bold text-[#F0F9FF] leading-[1.2]">سجل المبيعات</h3>
+          </div>
+          <span className="text-xs font-medium text-[#7DD3FC] tabular-nums">
+            {sales.length} عملية
+          </span>
+        </div>
+
         {sales.length === 0 ? (
           <div className="px-5 py-12 text-center">
             <ReceiptText className="w-6 h-6 text-[#38BDF8]/65 mx-auto mb-2" />
@@ -52,8 +67,8 @@ export function LiveSalesSection({ sales, isLoading, error }: LiveSalesSectionPr
           </div>
         ) : (
           <>
-            {/* Mobile compact list */}
-            <div className="divide-y divide-[#38BDF8]/12 md:hidden">
+            {/* Mobile compact native list */}
+            <div className="divide-y divide-[#38BDF8]/15 md:hidden">
               {sales.slice(0, 40).map((sale, idx) => {
                 const cleanItem = sanitizeItemName(sale.item_name) || 'صنف كاشير';
                 const cleanEmp = sanitizeEmployeeName(sale.employee_name) || '—';

@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowLeft, KeyRound, Loader2, Store } from 'lucide-react';
+import { ArrowLeft, KeyRound, Loader2, ShieldCheck, Store } from 'lucide-react';
 import portalBackdrop from '../assets/images/system_portal_backdrop_1798651544175.jpg';
 import { sanitizeLicenseKey, sanitizeStoreName } from '../lib/sanitize';
+import { PWAInstallButton } from './PWAInstallButton';
 
 const BRAND_LOGO = '/assets/aistudio/Gemini_Generated_Image_95vt8t95vt8t95vt_3a4f76e9.png';
 
@@ -55,7 +56,7 @@ export function LoginScreen({
   const displayError = localError || errorMessage;
 
   return (
-    <div className="relative min-h-screen bg-[#030712] text-[#F0F9FF] flex items-center justify-center px-4 sm:px-8 py-10 overflow-hidden">
+    <div className="relative min-h-screen bg-[#020611] text-[#F0F9FF] flex items-center justify-center px-4 sm:px-8 pt-[calc(2rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] overflow-hidden">
       {/* Dark holographic command chamber backdrop */}
       <div className="fixed inset-0 z-0 pointer-events-none select-none system-backdrop">
         {!backdropFailed && (
@@ -123,14 +124,19 @@ export function LoginScreen({
 
         {/* Floating Holographic System Login Window */}
         <div className="lg:col-span-6">
-          <div className="system-window w-full max-w-md mx-auto lg:mr-auto lg:ml-0 p-6 sm:p-8 backdrop-blur-md">
-            <div className="mb-6 pb-4 border-b border-[#38BDF8]/25">
-              <h2 className="text-2xl font-extrabold text-[#F0F9FF] system-title-glow">
-                تسجيل الدخول
-              </h2>
-              <p className="mt-1.5 text-sm text-[#94A3B8]">
-                اكتب اسم المحل ومفتاح الترخيص بش تخش للوحة التحكم.
-              </p>
+          <div className="system-window system-appear w-full max-w-md mx-auto lg:mr-auto lg:ml-0 p-6 sm:p-8 backdrop-blur-md">
+            <div className="mb-6 pb-4 border-b border-[#38BDF8]/25 flex items-start gap-3">
+              <span className="system-crest-icon mt-1" aria-hidden="true">
+                <ShieldCheck className="w-4 h-4 text-[#38BDF8]" />
+              </span>
+              <div>
+                <h2 className="text-2xl font-extrabold text-[#F0F9FF] system-title-glow">
+                  تسجيل الدخول
+                </h2>
+                <p className="mt-1 text-sm text-[#94A3B8]">
+                  اكتب اسم المحل ومفتاح الترخيص بش تخش للوحة التحكم.
+                </p>
+              </div>
             </div>
 
             <form onSubmit={handleFormSubmit} className="space-y-5">
@@ -207,7 +213,7 @@ export function LoginScreen({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="system-btn-primary w-full min-h-[46px] inline-flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed px-6 py-2.5 text-sm font-bold cursor-pointer whitespace-nowrap"
+                className="system-btn-primary w-full min-h-[48px] inline-flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed px-6 py-2.5 text-sm font-bold cursor-pointer whitespace-nowrap"
               >
                 {isSubmitting ? (
                   <>
@@ -222,6 +228,10 @@ export function LoginScreen({
                 )}
               </button>
             </form>
+
+            <div className="mt-5 flex justify-center empty:hidden">
+              <PWAInstallButton />
+            </div>
           </div>
         </div>
       </div>

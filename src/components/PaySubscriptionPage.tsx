@@ -137,17 +137,19 @@ export function PaySubscriptionPage({
       : 'ما فيش اشتراك موقع مفعل للمحل هذا توا');
 
   return (
-    <div className="min-h-screen system-backdrop text-[#F0F9FF] overflow-x-hidden">
-      <header className="border-b border-[#38BDF8]/30 bg-[#050C1F]/90 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <img
-              src={safeLogo}
-              alt={safeStoreName}
-              referrerPolicy="no-referrer"
-              className="w-9 h-9 object-cover bg-[#050B18] border border-[#38BDF8]/40 shrink-0"
-            />
-            <span className="font-bold text-base text-[#F0F9FF] truncate whitespace-nowrap">
+    <div className="min-h-screen system-backdrop text-[#F0F9FF] overflow-x-hidden pb-[env(safe-area-inset-bottom)]">
+      <header className="sticky top-0 z-30 pt-safe border-b border-[#38BDF8]/35 bg-[#030A1C]/92 backdrop-blur-xl">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="p-0.5 border border-[#38BDF8]/50 bg-[#050E22] shrink-0">
+              <img
+                src={safeLogo}
+                alt={safeStoreName}
+                referrerPolicy="no-referrer"
+                className="w-8 h-8 object-cover bg-[#030712]"
+              />
+            </div>
+            <span className="font-bold text-sm sm:text-base text-[#F0F9FF] system-title-glow truncate whitespace-nowrap">
               {safeStoreName}
             </span>
           </div>
@@ -155,7 +157,7 @@ export function PaySubscriptionPage({
           <button
             type="button"
             onClick={onSignOut}
-            className="slanted-plan-panel inline-flex items-center gap-2 px-5 py-2 min-h-[38px] bg-[#0B1B38] hover:bg-[#132A52] text-xs sm:text-sm font-semibold text-[#F0F9FF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="slanted-plan-panel inline-flex items-center gap-2 px-4 sm:px-5 py-2 min-h-[40px] bg-[#0B1B38] hover:bg-[#132A52] text-xs sm:text-sm font-semibold text-[#F0F9FF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <LogOut className="w-4 h-4 text-[#38BDF8]" />
             <span>بدّل المحل</span>
@@ -163,7 +165,7 @@ export function PaySubscriptionPage({
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 system-appear">
         <div className="max-w-2xl mb-10">
           <div
             role="alert"
@@ -172,9 +174,12 @@ export function PaySubscriptionPage({
             {blockedMessage}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#F0F9FF] system-title-glow text-balance leading-[1.2]">
-            جدّد اشتراك لوحة التحكم لصالتك
-          </h1>
+          <div className="flex items-center gap-3">
+            <span className="system-diamond-mark" aria-hidden="true" />
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#F0F9FF] system-title-glow text-balance leading-[1.2]">
+              جدّد اشتراك لوحة التحكم لصالتك
+            </h1>
+          </div>
           <p className="mt-3 text-base text-[#CBD5E1] leading-[1.4]">
             اختر الباقة المناسبة لمحل{' '}
             <span className="text-[#38BDF8] font-bold">{safeStoreName}</span> بش تفتح متابعة الأجهزة

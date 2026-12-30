@@ -77,9 +77,12 @@ export function ShiftSection({
   return (
     <section aria-label="الورديات" className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
-          الوردية الحالية وسجل الحضور
-        </h2>
+        <div className="flex items-center gap-2.5">
+          <span className="system-diamond-mark" aria-hidden="true" />
+          <h2 className="text-lg sm:text-xl font-bold text-[#F0F9FF] system-title-glow leading-[1.2]">
+            الوردية الحالية وسجل الحضور
+          </h2>
+        </div>
         <span className="text-xs font-medium text-[#7DD3FC] tabular-nums">
           {sortedShifts.length} سجل
         </span>
@@ -93,7 +96,7 @@ export function ShiftSection({
 
       {/* Style 4 Diagonal Slanted Current Shift Ribbon Bar */}
       <div className="slanted-shift-wrap">
-        <div className="slanted-shift-bar bg-[#0A1E3D] text-[#F0F9FF] py-[14px] px-[28px] border-y border-[#38BDF8]/50">
+        <div className="slanted-shift-bar bg-gradient-to-b from-[#0E2854] to-[#071633] text-[#F0F9FF] py-[14px] px-[26px] border-y border-[#00D4FF]/60">
           {shiftWindow.isOpen && shiftWindow.shift ? (
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
               <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#F0F9FF]">
@@ -158,8 +161,13 @@ export function ShiftSection({
 
       {/* Previous Shifts Table inside Holographic System Window */}
       <div className="system-window overflow-hidden">
-        <div className="px-5 py-3 bg-[#0C1E3D]/70 border-b border-[#38BDF8]/25 flex items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#F0F9FF] leading-[1.2]">سجل الورديات السابقة</h3>
+        <div className="px-4 sm:px-5 py-3 bg-[#0C2144]/75 border-b border-[#38BDF8]/30 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="system-crest-icon" aria-hidden="true">
+              <Clock className="w-3.5 h-3.5 text-[#38BDF8]" />
+            </span>
+            <h3 className="text-sm font-bold text-[#F0F9FF] leading-[1.2]">سجل الورديات السابقة</h3>
+          </div>
           <span className="text-xs font-medium text-[#7DD3FC] tabular-nums">
             {sortedShifts.length} سجل
           </span>

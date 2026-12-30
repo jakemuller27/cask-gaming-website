@@ -1,6 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LogOut, RefreshCw, WifiOff } from 'lucide-react';
+import {
+  Clock,
+  FileText,
+  LayoutGrid,
+  LogOut,
+  MonitorPlay,
+  ReceiptText,
+  RefreshCw,
+  WifiOff,
+} from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { useOnlineStatus } from '../hooks/usePWAInstall';
+import { PWAInstallButton } from './PWAInstallButton';
 import { extractSqlDate, parseTimestampMs } from '../lib/formatters';
 import { sanitizeSafeUrl, sanitizeStoreName } from '../lib/sanitize';
 import {
@@ -33,16 +44,17 @@ interface DashboardProps {
 
 type DashboardTab = 'overview' | 'devices' | 'sales' | 'invoices' | 'shifts';
 
-const NAV_TABS: Array<{ id: DashboardTab; label: string }> = [
-  { id: 'overview', label: 'الكل' },
-  { id: 'devices', label: 'الأجهزة' },
-  { id: 'sales', label: 'المبيعات' },
-  { id: 'invoices', label: 'الفواتير' },
-  { id: 'shifts', label: 'الورديات' },
+const NAV_TABS: Array<{ id: DashboardTab; label: string; icon: typeof LayoutGrid }> = [
+  { id: 'overview', label: 'الكل', icon: LayoutGrid },
+  { id: 'devices', label: 'الأجهزة', icon: MonitorPlay },
+  { id: 'sales', label: 'المبيعات', icon: ReceiptText },
+  { id: 'invoices', label: 'الفواتير', icon: FileText },
+  { id: 'shifts', label: 'الورديات', icon: Clock },
 ];
 
 export function Dashboard({ session, onSignOut }: DashboardProps) {
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
+  const isOnline = useOnlineStatus();
 
   const [shifts, setShifts] = useState<ShiftRecord[]>([]);
   const [devices, setDevices] = useState<LiveDevice[]>([]);
@@ -545,27 +557,29 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
 
   return (
     <div className="min-h-screen system-backdrop text-[#F0F9FF] overflow-x-hidden">
-      {/* Holographic Top Command Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#38BDF8]/30 bg-[#050C1F]/92 backdrop-blur-md shadow-[0_6px_24px_-12px_rgba(14,165,233,0.45)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+      {/* Holographic Top Command Bar (compact native app bar on phones, 3-zone header on desktop) */}
+      <header className="sticky top-0 z-30 pt-safe border-b border-[#38BDF8]/35 bg-[#030A1C]/92 backdrop-blur-xl shadow-[0_8px_28px_-14px_rgba(0,212,255,0.5)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 md:h-16 flex items-center justify-between gap-4 md:gap-6">
           {/* Zone 1: Store Logo + Name */}
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
-            className="flex items-center gap-3 min-w-0 cursor-pointer text-right shrink-0"
+            className="flex items-center gap-2.5 md:gap-3 min-w-0 cursor-pointer text-right shrink-0"
           >
-            <img
-              src={resolvedLogo}
-              alt={storeName}
-              referrerPolicy="no-referrer"
-              className="w-10 h-10 object-cover bg-[#050B18] border border-[#38BDF8]/45 shrink-0"
-            />
-            <span className="font-bold text-base text-[#F0F9FF] system-title-glow truncate whitespace-nowrap">
+            <div className="p-0.5 border border-[#38BDF8]/55 bg-[#050E22] shadow-[0_0_10px_-3px_rgba(0,212,255,0.65)] shrink-0">
+              <img
+                src={resolvedLogo}
+                alt={storeName}
+                referrerPolicy="no-referrer"
+                className="w-8 h-8 md:w-9 md:h-9 object-cover bg-[#030712]"
+              />
+            </div>
+            <span className="font-bold text-sm md:text-base text-[#F0F9FF] system-title-glow truncate whitespace-nowrap max-w-[170px] sm:max-w-[260px]">
               {storeName}
             </span>
           </button>
 
-          {/* Zone 2: Clean Single-Line Nav Links */}
+          {/* Zone 2: Clean Single-Line Nav Links (Desktop) */}
           <nav
             aria-label="أقسام لوحة التحكم"
             className="hidden md:flex items-center gap-7 text-sm font-semibold h-full"
@@ -577,9 +591,9 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`h-full inline-flex items-center border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`relative h-full inline-flex items-center border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'text-[#38BDF8] border-[#38BDF8] font-bold system-title-glow'
+                      ? 'text-[#7DD3FC] border-[#00D4FF] font-bold system-title-glow'
                       : 'text-[#94A3B8] border-transparent hover:text-[#F0F9FF]'
                   }`}
                 >
@@ -589,48 +603,32 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
             })}
           </nav>
 
-          {/* Zone 3: Sign Out Action Button */}
-          <div className="flex items-center shrink-0">
+          {/* Zone 3: Primary Actions (compact icon buttons on phones, labeled button on desktop) */}
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="md:hidden">
+              <PWAInstallButton compact />
+            </div>
+            <div className="hidden md:block">
+              <PWAInstallButton />
+            </div>
+
             <button
               type="button"
               onClick={onSignOut}
-              className="system-btn-secondary inline-flex items-center gap-2 px-4 py-2 min-h-[38px] text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
+              aria-label="تسجيل خروج"
+              className="system-btn-secondary inline-flex items-center justify-center gap-2 w-10 h-10 md:w-auto md:h-auto md:px-4 md:py-2 md:min-h-[38px] text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
             >
               <LogOut className="w-4 h-4 text-[#38BDF8]" />
-              <span>تسجيل خروج</span>
+              <span className="hidden md:inline">تسجيل خروج</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile horizontal nav strip */}
-      <nav
-        aria-label="أقسام الموبايل"
-        className="md:hidden border-b border-[#38BDF8]/25 bg-[#050C1F]/90 px-4 py-2.5 overflow-x-auto flex items-center gap-2"
-      >
-        {NAV_TABS.map((tab) => {
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-1.5 min-h-[34px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
-                isActive
-                  ? 'bg-[#0EA5E9]/25 border-[#38BDF8] text-[#F0F9FF]'
-                  : 'border-transparent text-[#94A3B8] hover:text-[#F0F9FF]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </nav>
-
-      {/* Main Content Workspace */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-8">
-        {/* Non-blocking amber reconnect banner (keeps last good data on screen, never shows red error box) */}
-        {consecutiveFailures > 0 && (
+      {/* Main Content Workspace (extra bottom clearance for fixed mobile tab bar) */}
+      <main className="max-w-7xl mx-auto px-3.5 sm:px-6 pt-5 pb-28 md:py-9 space-y-7 md:space-y-8 system-appear">
+        {/* Non-blocking amber reconnect / offline banner */}
+        {(!isOnline || consecutiveFailures > 0) && (
           <div
             role="status"
             aria-live="polite"
@@ -639,9 +637,11 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
             <div className="inline-flex items-center gap-2">
               <WifiOff className="w-4 h-4 text-[#F59E0B] shrink-0" />
               <span>
-                {consecutiveFailures >= 3
-                  ? 'تأكد من النت - جارٍ المحاولة...'
-                  : 'جارٍ إعادة الاتصال...'}
+                {!isOnline
+                  ? 'غير متصل بالإنترنت - تعرض آخر بيانات محفوظة'
+                  : consecutiveFailures >= 3
+                    ? 'تأكد من النت - جارٍ المحاولة...'
+                    : 'جارٍ إعادة الاتصال...'}
               </span>
             </div>
 
@@ -650,7 +650,7 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
                 type="button"
                 onClick={() => void fetchAllData('manual')}
                 disabled={isRefreshing}
-                className="system-btn-primary inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold cursor-pointer whitespace-nowrap"
+                className="system-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] text-xs font-semibold cursor-pointer whitespace-nowrap"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
                 <span>تحديث البيانات</span>
@@ -660,15 +660,18 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
         )}
 
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F0F9FF] system-title-glow text-balance leading-[1.2]">
-                {activeTab === 'overview' && 'متابعة الصالة لايف'}
-                {activeTab === 'devices' && 'الأجهزة والشاشات الشغالة'}
-                {activeTab === 'sales' && 'حركة المبيعات واليومية'}
-                {activeTab === 'invoices' && 'سجل الفواتير'}
-                {activeTab === 'shifts' && 'الورديات والحضور'}
-              </h1>
+              <div className="flex items-center gap-2.5">
+                <span className="system-diamond-mark" aria-hidden="true" />
+                <h1 className="text-xl sm:text-3xl font-extrabold text-[#F0F9FF] system-title-glow text-balance leading-[1.2]">
+                  {activeTab === 'overview' && 'متابعة الصالة لايف'}
+                  {activeTab === 'devices' && 'الأجهزة والشاشات الشغالة'}
+                  {activeTab === 'sales' && 'حركة المبيعات واليومية'}
+                  {activeTab === 'invoices' && 'سجل الفواتير'}
+                  {activeTab === 'shifts' && 'الورديات والحضور'}
+                </h1>
+              </div>
               <p className="mt-1.5 text-xs sm:text-sm font-medium text-[#94A3B8] leading-[1.4]">
                 {storeName}
                 {session.website_expiry
@@ -683,10 +686,10 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
               type="button"
               onClick={() => void fetchAllData('manual')}
               disabled={isRefreshing}
-              className="system-btn-primary self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2 min-h-[40px] text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
+              className="system-btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] md:min-h-[40px] text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap shrink-0"
             >
               <RefreshCw
-                className={`w-4 h-4 text-[#38BDF8] ${isRefreshing ? 'animate-spin' : ''}`}
+                className={`w-4 h-4 text-[#7DD3FC] ${isRefreshing ? 'animate-spin' : ''}`}
               />
               <span>{isRefreshing ? 'جاري التحديث...' : 'تحديث البيانات'}</span>
             </button>
@@ -736,6 +739,48 @@ export function Dashboard({ session, onSignOut }: DashboardProps) {
           />
         )}
       </main>
+
+      {/* Native Fixed Mobile Bottom App Tab Bar (thumb-zone ergonomic navigation) */}
+      <nav
+        aria-label="تنقل التطبيق"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 pb-safe bg-[#030A1C]/95 backdrop-blur-xl border-t border-[#38BDF8]/40 shadow-[0_-8px_28px_-12px_rgba(0,212,255,0.45)]"
+      >
+        <div className="grid grid-cols-5 items-stretch h-[60px]">
+          {NAV_TABS.map((tab) => {
+            const isActive = activeTab === tab.id;
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative flex flex-col items-center justify-center gap-1 min-h-[48px] transition-colors cursor-pointer active:scale-[0.96] ${
+                  isActive ? 'text-[#00D4FF]' : 'text-[#64748B] hover:text-[#CBD5E1]'
+                }`}
+              >
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-3 right-3 h-[2px] bg-[#00D4FF] shadow-[0_0_10px_#00D4FF]"
+                  />
+                )}
+                <Icon
+                  className={`w-5 h-5 ${
+                    isActive ? 'drop-shadow-[0_0_6px_rgba(0,212,255,0.75)]' : ''
+                  }`}
+                />
+                <span className="text-[11px] font-bold leading-none whitespace-nowrap">
+                  {tab.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }
